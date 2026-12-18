@@ -86,7 +86,11 @@ for name, url, referer, *ua in TESTS:
 # --- Round 3: the `bse` package route used by corpaction-pulse ---
 import subprocess, sys
 try:
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "bse"], check=True, timeout=180)
+    r = subprocess.run([sys.executable, "-m", "pip", "install", "--target", "/tmp/pylibs", "bse"],
+                       capture_output=True, text=True, timeout=180)
+    sys.path.insert(0, "/tmp/pylibs")
+    if r.returncode != 0:
+        raise RuntimeError("pip failed: " + (r.stderr or r.stdout)[-400:])
     from bse import BSE
     from datetime import datetime as _dt
     with BSE(download_folder="./") as bse:
