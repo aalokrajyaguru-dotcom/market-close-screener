@@ -1,0 +1,57 @@
+name: Daily market-close update
+
+on:
+  workflow_dispatch:
+    inputs:
+      backfill_chunk:
+        description: "Companies to backfill fundamentals for"
+        default: "120"
+      price_from:
+        description: "Monthly price aggregation start (YYYY-MM-DD, blank = last 10 days)"
+        default: ""
+  schedule:
+    - cron: "30 11 * * 1-5"
+  push:
+    paths:
+      - ".github/workflows/daily-update.yml"
+      - "scripts/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Generate PWA icons if missing
+        run: |
+          if [ ! -f icon-192.png ]; then python3 scripts/make_icons.py; fi
+      - name: Refresh universe
+        run: python3 scripts/pipeline.py universe || echo "universe refresh failed; keeping previous"
+      - name: Backfill fundamentals chunk (resumable)
+        run: python3 scripts/pipeline.py backfill --chunk "${{ inputs.backfill_chunk || '120' }}"
+      - name: Aggregate recent monthly prices
+        run: |
+          FROM="${{ inputs.price_from }}"
+          if [ -z "$FROM" ]; then FROM=$(date -d '10 days ago' +%F); fi
+          python3 scripts/pipeline.py prices --from "$FROM" --to "$(date +%F)"
+      - name: Rebuild site data (daily prices + rankings)
+        run: python3 scripts/pipeline.py daily
+      - name: Commit data back
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- ':!data/cache'
+          git commit -m "Daily screener update $(date +%F) [skip ci]" || echo "nothing to commit"
+          git push
