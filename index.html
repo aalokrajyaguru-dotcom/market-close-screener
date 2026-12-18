@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Market Close Screener | BSE &amp; NSE Below Nifty 500 / BSE 500 — Created by Aalok Rajyaguru</title>
+  <meta name="description" content="Daily market-close screener of main-board BSE &amp; NSE companies below the Nifty 500 and BSE 500, ranked by market cap vs 3y/5y average PAT, operating cash flow and FCFE. Created by Aalok Rajyaguru." />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <style>
+    :root {
+      --bg: #070b14; --surface: #111a2e; --surface-alt: #18233c;
+      --text: #f1f5f9; --muted: #94a3b8; --border: #23314f;
+      --accent: #14b8a6; --accent-soft: rgba(20,184,166,.14);
+      --warn-bg: rgba(245,158,11,.16); --warn-text: #fcd34d;
+    }
+    body.light {
+      --bg: #f4f7fb; --surface: #ffffff; --surface-alt: #f1f5f9;
+      --text: #0f172a; --muted: #475569; --border: #cbd5e1;
+      --accent: #0f766e; --accent-soft: #ccfbf1;
+      --warn-bg: #fef3c7; --warn-text: #92400e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; }
+    a { color: var(--accent); }
+    button, input { font-family: inherit; font-size: .88rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      padding: 8px 12px; cursor: pointer; }
+    input[type="search"] { cursor: text; min-width: 210px; }
+    button.primary { background: var(--accent); color: #031514; border-color: var(--accent); font-weight: 800; }
+    body.light button.primary { color: #fff; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 16px 20px; position: sticky; top: 0; z-index: 20; }
+    .header-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px; }
+    .brand h1 { font-size: 1.3rem; font-weight: 800; }
+    .brand p { font-size: .82rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .container { max-width: 1440px; margin: 22px auto 40px; padding: 0 20px; }
+    .banner { background: var(--accent-soft); border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 16px; margin-bottom: 16px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 10px; font-size: .88rem; }
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+    table { border-collapse: collapse; width: 100%; font-size: .86rem; white-space: nowrap; }
+    th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+    th { position: sticky; top: 0; background: var(--surface-alt); cursor: pointer; user-select: none; }
+    th.sorted { color: var(--accent); }
+    td.company, th.company { text-align: left; white-space: normal; min-width: 190px; }
+    td.company a { font-weight: 700; text-decoration: none; }
+    .sub { display: block; font-size: .74rem; color: var(--muted); font-weight: 400; }
+    .nm { color: var(--muted); }
+    .tag { display: inline-block; font-size: .68rem; padding: 1px 6px; border-radius: 999px;
+      background: var(--warn-bg); color: var(--warn-text); margin-left: 6px; vertical-align: middle; }
+    .section-box { background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 13px 16px; margin-bottom: 12px; font-size: .9rem; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(2,6,17,.72);
+      z-index: 50; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 24px 14px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      max-width: 980px; width: 100%; padding: 20px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .meta { color: var(--muted); font-size: .84rem; }
+    canvas#chart { width: 100%; height: 460px; background: var(--surface-alt);
+      border: 1px solid var(--border); border-radius: 12px; }
+    .legend { font-size: .8rem; color: var(--muted); margin: 8px 0 14px; }
+    footer { max-width: 1440px; margin: 0 auto; padding: 18px 20px 34px; display: flex;
+      flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: .82rem; color: var(--muted); }
+    details.method { margin-top: 18px; font-size: .88rem; }
+    details.method summary { cursor: pointer; font-weight: 700; }
+    details.method div { margin-top: 10px; color: var(--muted); }
+    details.method li { margin-left: 18px; }
+  </style>
+</head>
+<body class="dark">
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Market Close Screener — Created by Aalok Rajyaguru</h1>
+        <p>Main-board BSE &amp; NSE below Nifty 500 / BSE 500 • No SME • No banks, NBFCs or insurance • Updated weekdays after close</p>
+      </div>
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="Search company or symbol..." />
+        <button id="getAppBtn" type="button" onclick="openAppGuide()">Get the App</button>
+        <button id="themeToggle" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="banner">
+      <div id="statusBanner">Loading screener data...</div>
+      <div id="countLabel"></div>
+    </div>
+    <div class="table-wrap">
+      <table id="screenerTable">
+        <thead><tr id="headRow"></tr></thead>
+        <tbody id="bodyRows"></tbody>
+      </table>
+    </div>
+    <details class="method">
+      <summary>How the rankings work (methodology &amp; disclosures)</summary>
+      <div>
+        <ul>
+          <li><strong>Cheapness = market cap ÷ average earnings/cash flow.</strong> The 3y/5y average of PAT (consolidated, excluding exceptional items), operating cash flow (CFO) or FCFE is computed first, then compared with today's market cap — this is not an average of yearly P/Es.</li>
+          <li><strong>FCFE = CFO − capex + net borrowing</strong> (capex = purchase of PPE + intangible assets; net borrowing = change in balance-sheet debt, falling back to proceeds − repayments where the prior balance sheet is unavailable, e.g. FY22 legacy XBRL).</li>
+          <li><strong>ROCE = EBIT ÷ capital employed</strong> (equity + debt; EBIT = PBT ex-exceptional + finance costs; other income not subtracted; lease liabilities excluded — no XBRL tag). Averaged over the window; the 5y figure may average 4 years where FY22 balance sheets are missing from legacy XBRL.</li>
+          <li><strong>PAT ex-exceptional</strong> subtracts the exceptional item pre-tax (filings disclose no tax-on-exceptional split).</li>
+          <li><strong>NM</strong> = not meaningful: the average for that column is zero/negative (or history is incomplete), so the company is unranked in that column only and sinks to the bottom when sorted by it.</li>
+          <li>Universe: main-board NSE+BSE, no SME, excluding Nifty 500 and BSE 500 constituents, minimum 3 years listed, excluding banks/NBFCs/insurance (AMCs and brokers included). Dual-listed companies appear once, NSE price preferred. Standalone-only filers are included and flagged.</li>
+          <li>Company graph: monthly high–low bars since listing on a log grid, 12-month moving average, dotted relative strength vs Nifty 500, and a valuation line = total PAT ex-exceptional × the company's own median market-cap/PAT multiple since listing, per share. Line above price = cheap vs own history. Prices are unadjusted in v1 (split/bonus adjustment is in the backfill plan), so old bars may show cliffs at corporate actions.</li>
+          <li>Data: BSE, NSE and SEBI public filings only. Prices/market cap refresh each weekday evening; fundamentals refresh when new annual filings appear. Coverage fills in chunk by chunk during backfill — the banner shows how many companies currently have data.</li>
+        </ul>
+      </div>
+    </details>
+  </main>
+
+  <div class="modal-backdrop" id="companyModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="companyTitle"></h2>
+          <p class="meta" id="companyMeta"></p>
+        </div>
+        <button type="button" onclick="closeCompany()">Close (Esc)</button>
+      </div>
+      <canvas id="chart" width="920" height="460"></canvas>
+      <div class="legend" id="chartLegend"></div>
+      <div class="section-box" id="companyStats"></div>
+      <div class="section-box" id="companyDocs"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="appGuideModal" aria-hidden="true">
+    <div class="modal" style="max-width:520px;">
+      <div class="modal-head">
+        <h2>Get Market Close Screener on Home Screen</h2>
+        <button type="button" onclick="closeAppGuide()">Close</button>
+      </div>
+      <div id="nativeInstallWrap" style="display:none; margin-bottom:12px;">
+        <button id="nativeInstallBtn" type="button" class="primary" style="width:100%;">Install App Now</button>
+      </div>
+      <div class="section-box">
+        <strong>iPhone / iPad (Safari):</strong> Tap <strong>Share</strong> → <strong>Add to Home Screen</strong> → <strong>Add</strong>.
+      </div>
+      <div class="section-box">
+        <strong>Android / Desktop (Chrome / Edge):</strong> Tap menu (<strong>⋮</strong>) → <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div><strong>Market Close Screener</strong> — Created by Aalok Rajyaguru</div>
+    <div>BSE, NSE &amp; SEBI public data reference only. Not investment advice. Always verify official exchange filings before trading.</div>
+  </footer>
+
+  <script>
+    const COLUMNS = [
+      { key: "rank", label: "Rank", sortable: false },
+      { key: "name", label: "Company", company: true },
+      { key: "price", label: "Price ₹", fmt: v => fmtNum(v, 2) },
+      { key: "market_cap_cr", label: "Mkt Cap ₹cr", fmt: v => fmtNum(v, 0) },
+      { key: "mcap_pat_3y", label: "MCap ÷ 3y avg PAT", metric: true, fmt: fmtX },
+      { key: "mcap_pat_5y", label: "MCap ÷ 5y avg PAT", metric: true, fmt: fmtX },
+      { key: "mcap_cfo_3y", label: "MCap ÷ 3y avg CFO", metric: true, fmt: fmtX },
+      { key: "mcap_cfo_5y", label: "MCap ÷ 5y avg CFO", metric: true, fmt: fmtX },
+      { key: "mcap_fcfe_3y", label: "MCap ÷ 3y avg FCFE", metric: true, fmt: fmtX },
+      { key: "mcap_fcfe_5y", label: "MCap ÷ 5y avg FCFE", metric: true, fmt: fmtX },
+      { key: "roce_3y", label: "3y avg ROCE", metric: true, desc: true, fmt: fmtPct },
+      { key: "roce_5y", label: "5y avg ROCE", metric: true, desc: true, fmt: fmtPct },
+      { key: "pat_cagr_3y", label: "3y PAT growth", metric: true, desc: true, fmt: fmtPct },
+      { key: "pat_cagr_5y", label: "5y PAT growth", metric: true, desc: true, fmt: fmtPct }
+    ];
+    let DATA = null, COMPANIES = [], sortKey = "mcap_pat_3y", deferredPrompt = null;
+
+    function fmtNum(v, d) { return v == null ? '<span class="nm">NM</span>' :
+      Number(v).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+    function fmtX(v) { return v == null ? '<span class="nm">NM</span>' : Number(v).toFixed(1) + "×"; }
+    function fmtPct(v) { return v == null ? '<span class="nm">NM</span>' : (Number(v) * 100).toFixed(1) + "%"; }
+    function val(c, key) {
+      const col = COLUMNS.find(x => x.key === key);
+      return col && col.metric ? (c.metrics || {})[key] : c[key];
+    }
+
+    function applySavedTheme() {
+      const saved = localStorage.getItem("mcs_theme");
+      const btn = document.getElementById("themeToggle");
+      if (saved === "light") {
+        document.body.classList.remove("dark"); document.body.classList.add("light");
+        btn.textContent = "Dark Mode";
+      } else {
+        document.body.classList.add("dark"); document.body.classList.remove("light");
+        btn.textContent = "Light Mode";
+      }
+    }
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const toLight = !document.body.classList.contains("light");
+      document.body.classList.toggle("light", toLight);
+      document.body.classList.toggle("dark", !toLight);
+      localStorage.setItem("mcs_theme", toLight ? "light" : "dark");
+      document.getElementById("themeToggle").textContent = toLight ? "Dark Mode" : "Light Mode";
+    });
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault(); deferredPrompt = e;
+      document.getElementById("nativeInstallWrap").style.display = "block";
+    });
+    document.getElementById("nativeInstallBtn").addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById("nativeInstallWrap").style.display = "none";
+      closeAppGuide();
+    });
+    function openAppGuide() { const m = document.getElementById("appGuideModal");
+      m.classList.add("open"); m.setAttribute("aria-hidden", "false"); }
+    function closeAppGuide() { const m = document.getElementById("appGuideModal");
+      m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); }
+    function closeCompany() { const m = document.getElementById("companyModal");
+      m.classList.remove("open"); m.setAttribute("aria-hidden", "true");
+      if (location.hash.startsWith("#company/")) history.pushState(null, "", location.pathname); }
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeCompany(); closeAppGuide(); } });
+
+    function renderHead() {
+      document.getElementById("headRow").innerHTML = COLUMNS.map(c =>
+        `<th class="${c.company ? "company" : ""} ${sortKey === c.key ? "sorted" : ""}"
+             ${c.sortable === false ? "" : `onclick="setSort('${c.key}')"`}>${c.label}${sortKey === c.key ? " ▾" : ""}</th>`).join("");
+    }
+    function setSort(key) { sortKey = key; render(); }
+
+    function render() {
+      renderHead();
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const col = COLUMNS.find(c => c.key === sortKey) || {};
+      let rows = COMPANIES.filter(c => !q ||
+        (c.name || "").toLowerCase().includes(q) ||
+        (c.symbol || "").toLowerCase().includes(q) ||
+        (c.bse_code || "").includes(q));
+      rows.sort((a, b) => {
+        const va = val(a, sortKey), vb = val(b, sortKey);
+        if (va == null && vb == null) return (a.name || "").localeCompare(b.name || "");
+        if (va == null) return 1;           // NM always sinks, unranked
+        if (vb == null) return -1;
+        if (typeof va === "string") return va.localeCompare(vb);
+        return col.desc ? vb - va : va - vb; // cheapness ascending = cheapest first
+      });
+      let rank = 0;
+      document.getElementById("bodyRows").innerHTML = rows.map(c => {
+        const ranked = val(c, sortKey) != null;
+        if (ranked) rank += 1;
+        const cells = COLUMNS.map(colDef => {
+          if (colDef.key === "rank") return `<td>${ranked ? rank : '<span class="nm">—</span>'}</td>`;
+          if (colDef.company) return `<td class="company"><a href="#company/${c.isin}">${c.name || c.isin}</a>` +
+            `${c.standalone_only ? '<span class="tag">standalone</span>' : ""}` +
+            `<span class="sub">${[c.symbol, c.bse_code, c.listed_on, c.industry].filter(Boolean).join(" • ")}</span></td>`;
+          const v = val(c, colDef.key);
+          return `<td>${colDef.fmt ? colDef.fmt(v) : (v == null ? '<span class="nm">NM</span>' : v)}</td>`;
+        }).join("");
+        return `<tr>${cells}</tr>`;
+      }).join("");
+      document.getElementById("countLabel").textContent =
+        `${rows.length} companies shown • sorted by ${col.label || sortKey}`;
+    }
+    document.getElementById("searchInput").addEventListener("input", render);
+
+    async function openCompany(isin) {
+      const res = await fetch(`data/company/${isin}.json`);
+      if (!res.ok) return;
+      const c = await res.json();
+      document.getElementById("companyTitle").textContent = c.name || isin;
+      document.getElementById("companyMeta").textContent =
+        [c.symbol, c.bse_code, c.listed_on, c.industry,
+         c.listing_date ? "listed " + c.listing_date : "",
+         c.standalone_only ? "standalone filings only" : ""].filter(Boolean).join(" • ");
+      const m = c.metrics || {};
+      document.getElementById("companyStats").innerHTML =
+        `<strong>Price</strong> ₹${c.price ?? "NM"} (${c.price_exchange || ""}) • ` +
+        `<strong>Market cap</strong> ₹${c.market_cap_cr ?? "NM"} cr • ` +
+        `<strong>MCap ÷ 3y/5y avg PAT</strong> ${fmtX(m.mcap_pat_3y)} / ${fmtX(m.mcap_pat_5y)} • ` +
+        `<strong>÷ avg CFO</strong> ${fmtX(m.mcap_cfo_3y)} / ${fmtX(m.mcap_cfo_5y)} • ` +
+        `<strong>÷ avg FCFE</strong> ${fmtX(m.mcap_fcfe_3y)} / ${fmtX(m.mcap_fcfe_5y)} • ` +
+        `<strong>ROCE 3y/5y</strong> ${fmtPct(m.roce_3y)} / ${fmtPct(m.roce_5y)} • ` +
+        `<strong>PAT CAGR 3y/5y</strong> ${fmtPct(m.pat_cagr_3y)} / ${fmtPct(m.pat_cagr_5y)}` +
+        (c.median_multiple ? ` • <strong>Median mcap/PAT since listing</strong> ${c.median_multiple.toFixed(1)}×` : "");
+      const docs = [];
+      if (c.rhp_url) docs.push(`<a href="${c.rhp_url}" target="_blank" rel="noopener">RHP document</a>`);
+      (c.annual_reports || []).forEach(ar =>
+        docs.push(`<a href="${ar.url}" target="_blank" rel="noopener">Annual report FY${ar.fy}</a>`));
+      document.getElementById("companyDocs").innerHTML =
+        "<strong>Documents:</strong> " + (docs.length ? docs.join(" • ") :
+          "RHP / annual-report links not yet collected for this company.");
+      drawChart(c);
+      const modal = document.getElementById("companyModal");
+      modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
+    }
+
+    function drawChart(c) {
+      const canvas = document.getElementById("chart");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height, padL = 64, padR = 14, padT = 16, padB = 34;
+      const monthly = (c.monthly || []).filter(m => m.high > 0 && m.low > 0);
+      const dark = !document.body.classList.contains("light");
+      const ink = dark ? "#f1f5f9" : "#0f172a", muted = dark ? "#94a3b8" : "#475569";
+      const accent = dark ? "#14b8a6" : "#0f766e";
+      ctx.clearRect(0, 0, W, H);
+      const legend = document.getElementById("chartLegend");
+      if (monthly.length < 2) {
+        ctx.fillStyle = muted; ctx.font = "15px sans-serif";
+        ctx.fillText("Monthly price history backfill has not reached this company yet.", padL, H / 2);
+        legend.textContent = "Value Line-style graph (monthly high–low bars, log scale) appears once price history is backfilled.";
+        return;
+      }
+      const vline = {}; (c.valuation_line || []).forEach(p => vline[p.month] = p.value);
+      const index = (DATA && DATA.nifty500_monthly) || {};
+      const values = [];
+      monthly.forEach(m => { values.push(m.high, m.low); if (vline[m.month]) values.push(vline[m.month]); });
+      const lo = Math.log10(Math.min(...values) * 0.9), hi = Math.log10(Math.max(...values) * 1.1);
+      const x = i => padL + (W - padL - padR) * (monthly.length === 1 ? 0.5 : i / (monthly.length - 1));
+      const y = v => padT + (H - padT - padB) * (1 - (Math.log10(v) - lo) / (hi - lo));
+      // ratio grid: each doubling is the same vertical distance
+      ctx.font = "11px sans-serif";
+      for (let p = Math.ceil(lo); p <= hi; p++) {
+        [1, 2, 5].forEach(mult => {
+          const v = mult * Math.pow(10, p);
+          if (Math.log10(v) < lo || Math.log10(v) > hi) return;
+          ctx.strokeStyle = dark ? "rgba(148,163,184,.18)" : "rgba(71,85,105,.18)";
+          ctx.beginPath(); ctx.moveTo(padL, y(v)); ctx.lineTo(W - padR, y(v)); ctx.stroke();
+          ctx.fillStyle = muted; ctx.fillText("₹" + v.toLocaleString("en-IN"), 8, y(v) + 4);
+        });
+      }
+      // monthly high-low bars
+      ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1, (W - padL - padR) / monthly.length * 0.55);
+      monthly.forEach((m, i) => { ctx.beginPath(); ctx.moveTo(x(i), y(m.high)); ctx.lineTo(x(i), y(m.low)); ctx.stroke(); });
+      // 12-month moving average of closes
+      ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.beginPath();
+      let started = false;
+      monthly.forEach((m, i) => {
+        if (i < 11) return;
+        const avg = monthly.slice(i - 11, i + 1).reduce((s, r) => s + r.close, 0) / 12;
+        if (!started) { ctx.moveTo(x(i), y(avg)); started = true; } else ctx.lineTo(x(i), y(avg));
+      });
+      ctx.stroke();
+      // valuation line: PAT x own median multiple, per share
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2; ctx.beginPath(); started = false;
+      monthly.forEach((m, i) => {
+        const v = vline[m.month]; if (!v) return;
+        if (!started) { ctx.moveTo(x(i), y(v)); started = true; } else ctx.lineTo(x(i), y(v));
+      });
+      ctx.stroke();
+      // relative strength vs Nifty 500 (dotted), normalised to first close
+      const firstIdx = monthly.map(m => index[m.month]).find(v => v);
+      if (firstIdx) {
+        ctx.strokeStyle = muted; ctx.lineWidth = 1.6; ctx.setLineDash([3, 4]); ctx.beginPath(); started = false;
+        monthly.forEach((m, i) => {
+          const idx = index[m.month]; if (!idx) return;
+          const rs = monthly[0].close * (m.close / monthly[0].close) / (idx / firstIdx);
+          if (!started) { ctx.moveTo(x(i), y(rs)); started = true; } else ctx.lineTo(x(i), y(rs));
+        });
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+      ctx.fillStyle = muted;
+      ctx.fillText(monthly[0].month, padL, H - 12);
+      const lastLabel = monthly[monthly.length - 1].month;
+      ctx.fillText(lastLabel, W - padR - ctx.measureText(lastLabel).width, H - 12);
+      legend.innerHTML = "Monthly high–low bars (log scale) • <span style='color:" + accent +
+        "'>12-month moving average</span> • <span style='color:#f59e0b'>valuation line: total PAT ex-exceptional × own median multiple" +
+        (c.median_multiple ? " (" + c.median_multiple.toFixed(1) + "×)" : "") +
+        ", per share — above price = cheap vs own history</span> • dotted: relative strength vs Nifty 500. Prices unadjusted in v1.";
+    }
+
+    async function load() {
+      try {
+        const res = await fetch("data/screener.json");
+        DATA = await res.json();
+        COMPANIES = DATA.companies || [];
+        document.getElementById("statusBanner").innerHTML =
+          `Prices as of <strong>${DATA.as_of || "—"}</strong> • ` +
+          `<strong>${DATA.coverage_count}</strong> companies with data` +
+          (DATA.universe_count ? ` of ~${DATA.universe_count} in universe` : "") +
+          (DATA.coverage_note ? ` • ${DATA.coverage_note}` : "");
+        render();
+        if (location.hash.startsWith("#company/")) openCompany(location.hash.slice(9));
+      } catch (e) {
+        document.getElementById("statusBanner").textContent = "Could not load screener data yet.";
+      }
+    }
+    window.addEventListener("hashchange", () => {
+      if (location.hash.startsWith("#company/")) openCompany(location.hash.slice(9));
+    });
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    applySavedTheme();
+    load();
+  </script>
+</body>
+</html>

@@ -121,3 +121,19 @@ MCap ÷ 3y avg FCFE | MCap ÷ 5y avg FCFE |
    AMCs, brokers and other financials stay in.
 
 4. Valuation line: each company's own median multiple since listing.
+
+## Addendum 2026-12-18 (Aalok's decisions)
+
+- BSE access: use the route from Aalok's corpaction-pulse site — PyPI `bse`
+  package session inside GitHub Actions. Verified 2026-12-18: per-scrip
+  Result announcements, market-wide announcements, resultsSnapshot and
+  equityMetaInfo (incl. Industry) all return 200 from Actions. BSE-only
+  companies are therefore in scope for v1.
+- Dark mode is the default theme, with a toggle to light mode; the choice is
+  remembered. (House style from corpaction-pulse.)
+- "Get the App" install guide like his other websites: native install prompt
+  where available, plus iPhone/iPad Safari (Share -> Add to Home Screen) and
+  Android/Desktop Chrome/Edge (menu -> Install app) instructions, with a web
+  app manifest and icons.
+- Daily update run ~17:00 IST on weekdays (same-day bhavcopies publish
+  ~16:30-16:40 IST).
