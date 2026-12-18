@@ -25,31 +25,46 @@ def bse_bhavcopy(d):
         return []
     return list(csv.DictReader(io.StringIO(body.decode("utf-8", "replace"))))
 
-def nse_mcap(d):
-    """PR bundle -> {symbol: {shares, market_cap, close, last_trade_date}}"""
+def parse_mcap_csv(text):
+    """Parse PR-bundle mcap CSV text -> {symbol: {...}}.
+
+    Headers carry trailing spaces (e.g. "Market Cap(Rs.)              ");
+    normalise keys or every row raises KeyError and market cap silently
+    falls back to paid-up-capital share counts (2026-12-18 audit).
+    Header matching is case/space-insensitive for the known columns.
+    """
+    out = {}
+    for raw in csv.DictReader(io.StringIO(text)):
+        r = {(k or "").strip().lower(): v for k, v in raw.items()}
+        try:
+            out[r["symbol"].strip()] = {
+                "shares": float(r["issue size"]),
+                "market_cap": float(r["market cap(rs.)"]),
+                "close": float(r["close price/paid up value(rs.)"]),
+                "last_trade_date": r.get("last trade date")}
+        except Exception:
+            continue
+    return out
+
+def nse_mcap_with_stats(d):
+    """PR bundle -> ({symbol: {...}}, stats). Stats let validation fail
+    loudly if the file is missing or parses to zero rows instead of
+    silently publishing fallback market caps."""
     url = f"https://nsearchives.nseindia.in/archives/equities/bhavcopy/pr/PR{d:%d%m%y}.zip"
     body, st = get(url, cache_key=f"bhav/pr_{d:%Y%m%d}.zip", retries=2, min_gap=0.8)
-    if st != 200:
-        return {}
+    if st != 200 or not body:
+        return {}, {"file_found": False, "rows_parsed": 0, "status": st}
     zf = zipfile.ZipFile(io.BytesIO(body))
-    out = {}
+    out, found = {}, False
     for name in zf.namelist():
         if name.lower().startswith("mcap"):
-            for raw in csv.DictReader(io.StringIO(zf.read(name).decode("utf-8", "replace"))):
-                # PR bundle headers carry trailing spaces (e.g.
-                # "Market Cap(Rs.)              "); normalise keys or every
-                # row raises KeyError and market cap silently falls back
-                # to paid-up-capital share counts.
-                r = {(k or "").strip(): v for k, v in raw.items()}
-                try:
-                    out[r["Symbol"].strip()] = {
-                        "shares": float(r["Issue Size"]),
-                        "market_cap": float(r["Market Cap(Rs.)"]),
-                        "close": float(r["Close Price/Paid up value(Rs.)"]),
-                        "last_trade_date": r.get("Last Trade Date")}
-                except Exception:
-                    continue
-    return out
+            found = True
+            out.update(parse_mcap_csv(zf.read(name).decode("utf-8", "replace")))
+    return out, {"file_found": found, "rows_parsed": len(out), "status": st}
+
+def nse_mcap(d):
+    """PR bundle -> {symbol: {shares, market_cap, close, last_trade_date}}"""
+    return nse_mcap_with_stats(d)[0]
 
 def latest_session(lookback=10):
     """Most recent date with an NSE bhavcopy (polls back over holidays)."""

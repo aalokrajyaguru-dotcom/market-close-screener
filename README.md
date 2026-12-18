@@ -54,7 +54,16 @@ Chrome/Edge menu → Install app).
 - `index.html` + `manifest.webmanifest` + `sw.js` — static site (Pages, repo root)
 - `data/screener.json`, `data/company/<ISIN>.json` — generated site data
 - `data/fundamentals/<ISIN>.json`, `data/monthly/<ISIN>.json` — cached extracts
-- `scripts/pipeline.py` — universe / backfill / prices / daily / build-data
+- `scripts/pipeline.py` — universe / backfill / prices / daily / build-data / validate
+- `scripts/validate.py` — automatic daily data recheck, run inside every
+  daily/build-data run before publishing: independently recomputes all
+  metrics from fundamentals, checks market cap = price x shares and vs
+  NSE's official mcap file (which must parse to >0 rows), share-count
+  staleness vs split/bonus actions, missing-tag traps (missing debt is
+  never zero), universe rules (index constituents, excluded financials,
+  SME, duplicate ISINs), price vs bhavcopy, and coverage honesty.
+  Hard failures keep the previous `data/screener.json` live and exit
+  non-zero; warnings are recorded in `data/validation.json`.
 - `docs/daily-update-workflow.yml` — production workflow (copy to
   `.github/workflows/daily-update.yml` to activate; see note in file)
 - `SPEC.md` — agreed specification

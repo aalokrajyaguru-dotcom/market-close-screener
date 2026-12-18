@@ -1,0 +1,108 @@
+{
+ "generated_at": "2026-12-18T09:20:03.244017+00:00",
+ "as_of": "2026-12-17",
+ "ok": true,
+ "rows": 39,
+ "coverage_count": 30,
+ "checks_run": [
+  "nse_mcap_parsed",
+  "duplicate_isin",
+  "price_freshness",
+  "coverage_count",
+  "universe_rules",
+  "price_bhavcopy",
+  "mcap_consistency",
+  "mcap_vs_nse_official",
+  "share_count_stale",
+  "missing_inputs",
+  "units_sanity",
+  "basis_mix",
+  "recompute",
+  "no_fundamentals"
+ ],
+ "failure_count": 0,
+ "warning_count": 20,
+ "failures": [],
+ "warnings": [
+  {
+   "check": "basis_mix",
+   "message": "KRBL Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Rossari Biotech Limited FY2023: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "units_sanity",
+   "message": "Siyaram Silk Mills Limited FY2022: pat_ex_exceptional jumped 61x YoY (3.6cr -> 217.8cr) — unit error?"
+  },
+  {
+   "check": "basis_mix",
+   "message": "Siyaram Silk Mills Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Jai Balaji Industries Limited FY2023: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Jai Balaji Industries Limited FY2024: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "basis_mix",
+   "message": "Jai Balaji Industries Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
+  },
+  {
+   "check": "no_fundamentals",
+   "message": "Cff Fluid Control Limited: no fundamentals yet (all NM)"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "SMC Global Securities Limited FY2024: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
+  },
+  {
+   "check": "no_fundamentals",
+   "message": "Titan Biotech Ltd: no fundamentals yet (all NM)"
+  },
+  {
+   "check": "no_fundamentals",
+   "message": "Modern Insulators Ltd: no fundamentals yet (all NM)"
+  },
+  {
+   "check": "no_fundamentals",
+   "message": "Jojo Limited: no fundamentals yet (all NM)"
+  },
+  {
+   "check": "no_fundamentals",
+   "message": "Chandrima Mercantiles Limited: no fundamentals yet (all NM)"
+  },
+  {
+   "check": "no_fundamentals",
+   "message": "Pervasive Commodities Limited: no fundamentals yet (all NM)"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "KNR Constructions Limited FY2026: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "basis_mix",
+   "message": "Hubtown Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
+  },
+  {
+   "check": "no_fundamentals",
+   "message": "Valiant Communications Ltd: no fundamentals yet (all NM)"
+  },
+  {
+   "check": "no_fundamentals",
+   "message": "Hindusthan Insulators And Industries Limited: no fundamentals yet (all NM)"
+  },
+  {
+   "check": "no_fundamentals",
+   "message": "ASM Technologies Ltd: no fundamentals yet (all NM)"
+  },
+  {
+   "check": "basis_mix",
+   "message": "GNA Axles Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
+  }
+ ]
+}

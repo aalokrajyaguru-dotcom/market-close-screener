@@ -10,6 +10,11 @@ Commands:
   daily                    latest session prices/mcap + rebuild site data
   build-data               regenerate data/screener.json + data/company/*.json
                            from cached fundamentals/prices (no network)
+  validate                 re-run the automatic data recheck on the
+                           published screener.json (exit 1 on failure)
+
+Every build-data/daily run validates before publishing (scripts/validate.py);
+hard failures keep the previous screener.json and exit non-zero.
   sample                   fetch the named sample set (see SAMPLE below)
 
 Daily Actions job runs: universe (weekly ok) + backfill chunk + daily.
@@ -21,6 +26,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import DATA, load_json, save_json
 from metrics import compute_metrics, valuation_line
 import fetchers, prices as prices_mod
+import validate as validate_mod
 from universe import build_universe
 
 # Sample proving every route: 2022-23 IPOs, brokers, standalone-only,
@@ -123,11 +129,12 @@ def cmd_prices(args):
 def build_site_data(session=None):
     session = session or prices_mod.latest_session()
     daily = prices_mod.daily_prices(session) if session else {}
-    mcap = prices_mod.nse_mcap(session) if session else {}
+    mcap, mcap_stats = (prices_mod.nse_mcap_with_stats(session)
+                        if session else ({}, {"file_found": False, "rows_parsed": 0}))
     uni = load_json(DATA / "universe.json", {}) or {}
     uni_by_isin = {c["isin"]: c for c in uni.get("companies", [])}
     rhp_links = load_json(DATA / "rhp_links.json", {}) or {}
-    rows, detail_count = [], 0
+    rows, details = [], {}
     for path in sorted((DATA / "fundamentals").glob("*.json")):
         rec = load_json(path)
         if not rec:
@@ -137,18 +144,25 @@ def build_site_data(session=None):
         price_row = daily.get(isin, {})
         price = price_row.get("close")
         shares = market_cap = None
+        shares_source = shares_as_of = None
         sym = rec.get("nse_symbol")
         if sym and sym in mcap:
             shares, market_cap = mcap[sym]["shares"], mcap[sym]["market_cap"]
             price = price or mcap[sym]["close"]
+            shares_source, shares_as_of = "nse_pr_bundle", session.isoformat()
         if not shares:
             shares = rec.get("shares")
+            if shares:
+                shares_source = "bse_shp_or_meta"
+                shares_as_of = rec.get("shares_as_of") or rec.get("fetched_on")
             if not shares:
                 # latest year may carry face_value 0 in XBRL (KNR FY26);
                 # walk back to the newest year with a usable share count
                 for fy in sorted(years, reverse=True):
                     shares = years[fy].get("shares_from_paid_up")
                     if shares:
+                        shares_source = "paid_up_capital"
+                        shares_as_of = years[fy].get("fy_end") or f"{fy}-03-31"
                         break
             if shares and price:
                 market_cap = shares * price  # BSE-only: stored shares x close
@@ -160,7 +174,8 @@ def build_site_data(session=None):
                "industry": rec.get("industry"), "standalone_only": rec.get("standalone_only"),
                "price": price, "price_exchange": price_row.get("exchange"),
                "market_cap_cr": round(market_cap / 1e7, 1) if market_cap else None,
-               "shares": shares, "metrics": metrics,
+               "shares": shares, "shares_source": shares_source,
+               "shares_as_of": shares_as_of, "metrics": metrics,
                "years_available": sorted(years)}
         rows.append(row)
         detail = dict(row)
@@ -175,24 +190,68 @@ def build_site_data(session=None):
             "annual_reports": rec.get("annual_reports", []),
             "rhp_url": rec.get("rhp_url") or rhp_links.get(isin),
             "notes": rec.get("notes", [])})
-        save_json(DATA / "company" / f"{isin}.json", detail)
-        detail_count += 1
+        details[isin] = detail
     months = sorted({m["month"] for r in rows
                      for m in (load_json(DATA / "monthly" / f"{r['isin']}.json", []) or [])})
     index_monthly = prices_mod.nifty500_monthly_close(months[-72:]) if months else {}
     payload = {"as_of": session.isoformat() if session else None,
                "generated_on": date.today().isoformat(),
                "universe_count": len(uni_by_isin) or None,
-               "coverage_count": sum(1 for r in rows if r["metrics"].get("latest_fy")),
+               "coverage_count": validate_mod.coverage_of(rows),
                "coverage_note": ("Sample coverage while backfill runs; universe "
                                  "fills in chunk by chunk." if uni_by_isin and len(rows) < len(uni_by_isin)
                                  else "Full universe coverage."),
                "nifty500_monthly": index_monthly,
                "companies": rows}
+    # Automatic daily recheck: validate BEFORE publishing. Hard failures
+    # keep the previous good screener.json live and exit non-zero so the
+    # Actions run goes red instead of publishing bad data.
+    ctx = validate_mod.load_context(DATA)
+    ca_by_isin = {}
+    for r in rows:
+        if r.get("symbol") in ctx["corporate_actions_by_symbol"]:
+            ca_by_isin[r["isin"]] = ctx["corporate_actions_by_symbol"][r["symbol"]]
+    report = validate_mod.validate(
+        payload, ctx["fundamentals"], universe=ctx["universe"],
+        exclusions=ctx["exclusions"], daily=daily, nse_mcap=mcap,
+        nse_mcap_stats=mcap_stats, index_isins=ctx["index_isins"],
+        index_bse_codes=ctx["index_bse_codes"], corporate_actions=ca_by_isin)
+    save_json(DATA / "validation.json", report)
+    validate_mod.print_report(report)
+    if not report["ok"]:
+        raise SystemExit(
+            f"VALIDATION FAILED ({report['failure_count']} failures) — "
+            "previous screener.json kept; see data/validation.json")
+    for isin, detail in details.items():
+        save_json(DATA / "company" / f"{isin}.json", detail)
     save_json(DATA / "screener.json", payload)
     print(f"site data: {len(rows)} companies, as_of {payload['as_of']}, "
           f"universe {payload['universe_count']}")
     return payload
+
+def cmd_validate(_):
+    """Re-validate the currently published screener.json (no rebuild)."""
+    payload = load_json(DATA / "screener.json", {}) or {}
+    session = None
+    if payload.get("as_of"):
+        from datetime import date as _date
+        session = _date.fromisoformat(payload["as_of"])
+    daily = prices_mod.daily_prices(session) if session else {}
+    mcap, mcap_stats = (prices_mod.nse_mcap_with_stats(session)
+                        if session else ({}, {"file_found": False, "rows_parsed": 0}))
+    ctx = validate_mod.load_context(DATA)
+    ca_by_isin = {r["isin"]: ctx["corporate_actions_by_symbol"][r["symbol"]]
+                  for r in payload.get("companies", [])
+                  if r.get("symbol") in ctx["corporate_actions_by_symbol"]}
+    report = validate_mod.validate(
+        payload, ctx["fundamentals"], universe=ctx["universe"],
+        exclusions=ctx["exclusions"], daily=daily, nse_mcap=mcap,
+        nse_mcap_stats=mcap_stats, index_isins=ctx["index_isins"],
+        index_bse_codes=ctx["index_bse_codes"], corporate_actions=ca_by_isin)
+    save_json(DATA / "validation.json", report)
+    validate_mod.print_report(report)
+    if not report["ok"]:
+        raise SystemExit(1)
 
 def cmd_daily(_):
     build_site_data()
@@ -225,6 +284,7 @@ if __name__ == "__main__":
     p.add_argument("--to", dest="to_date", required=True); p.add_argument("--isins", default="")
     p.set_defaults(fn=cmd_prices)
     sub.add_parser("daily").set_defaults(fn=cmd_daily)
+    sub.add_parser("validate").set_defaults(fn=cmd_validate)
     sub.add_parser("build-data").set_defaults(fn=cmd_build_data)
     p = sub.add_parser("sample"); p.add_argument("--extra-file", default="")
     p.set_defaults(fn=cmd_sample)
