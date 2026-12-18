@@ -82,6 +82,40 @@ for name, url, referer, *ua in TESTS:
             "seconds": round(time.time() - started, 2),
         })
     time.sleep(2)
+
+# --- Round 3: the `bse` package route used by corpaction-pulse ---
+import subprocess, sys
+try:
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "bse"], check=True, timeout=180)
+    from bse import BSE
+    from datetime import datetime as _dt
+    with BSE(download_folder="./") as bse:
+        for name, fn in [
+            ("bse pkg announcements ASMTEC Result 2026", lambda: bse.announcements(
+                page_no=1, from_date=_dt(2026,1,1), to_date=_dt(2026,12,18),
+                scripcode="526433", category="Result")),
+            ("bse pkg announcements market-wide page 1", lambda: bse.announcements(page_no=1)),
+            ("bse pkg resultsSnapshot ASMTEC", lambda: bse.resultsSnapshot("526433")),
+            ("bse pkg equityMetaInfo ASMTEC", lambda: bse.equityMetaInfo("526433")),
+        ]:
+            started = time.time()
+            try:
+                res = fn()
+                table = res.get("Table") if isinstance(res, dict) else None
+                preview = json.dumps(res)[:300] if res is not None else ""
+                results.append({"test": name, "url": "via bse package", "status": 200,
+                                "bytes_read": len(json.dumps(res)) if res is not None else 0,
+                                "content_type": f"rows={len(table) if table is not None else 'n/a'}",
+                                "seconds": round(time.time()-started, 2), "preview": preview})
+            except Exception as e:
+                results.append({"test": name, "url": "via bse package", "status": None,
+                                "error": f"{type(e).__name__}: {e}",
+                                "seconds": round(time.time()-started, 2)})
+            time.sleep(2)
+except Exception as e:
+    results.append({"test": "bse package install/import", "url": "pip", "status": None,
+                    "error": f"{type(e).__name__}: {e}", "seconds": 0})
+
 stamp = datetime.now(timezone.utc).isoformat()
 lines = [f"# BSE access test from GitHub Actions", "",
          f"Run at {stamp} UTC on a GitHub-hosted ubuntu-latest runner.", "",
