@@ -1,0 +1,26 @@
+name: BSE access test
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/bse-access-test.yml"
+      - "scripts/bse_access_test.py"
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe BSE / NSE / SEBI endpoints
+        run: python3 scripts/bse_access_test.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bse-access-test-result.md bse-access-test-result.json
+          git commit -m "BSE access test results from GitHub Actions [skip ci]" || echo "nothing to commit"
+          git push
