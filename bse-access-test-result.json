@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2026-12-18T07:56:01.161652+00:00",
+  "run_at_utc": "2026-12-18T07:57:22.718051+00:00",
   "results": [
     {
       "test": "BSE scrip master (ListofScripData)",
@@ -7,7 +7,7 @@
       "status": 200,
       "bytes_read": 200000,
       "content_type": "application/json; charset=utf-8",
-      "seconds": 1.03,
+      "seconds": 1.13,
       "preview": "[{\"SCRIP_CD\":\"500002\",\"Scrip_Name\":\"ABB India Ltd\",\"Status\":\"Active\",\"GROUP\":\"A\",\"FACE_VALUE\":\"2.00\",\"ISIN_NUMBER\":\"INE117A01022\",\"INDUSTRY\":null,\"scrip_id\":\"ABB\",\"Segment\":\"Equity\",\"NSURL\":\"https://www.bseindia.com/stock-share-price/abb-india-ltd/abb/500002/\",\"Issuer_Name\":\"ABB India Limited\",\"Mktc"
     },
     {
@@ -16,8 +16,8 @@
       "status": 403,
       "bytes_read": 426,
       "content_type": "text/html",
-      "seconds": 0.04,
-      "preview": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access \"http&#58;&#47;&#47;api&#46;bseindia&#46;com&#47;BseIndiaAPI&#47;api&#47;AnnSubCategoryGetData&#47;w&#63;\" on this server.<P> Reference&#32;&#35;18&#46;c65ec817&#46;1797580527&#46;231"
+      "seconds": 0.03,
+      "preview": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access \"http&#58;&#47;&#47;api&#46;bseindia&#46;com&#47;BseIndiaAPI&#47;api&#47;AnnSubCategoryGetData&#47;w&#63;\" on this server.<P> Reference&#32;&#35;18&#46;d85ec817&#46;1797580598&#46;1a0"
     },
     {
       "test": "BSE scrip header (getScripHeaderData, 526433)",
@@ -25,7 +25,7 @@
       "status": 200,
       "bytes_read": 1171,
       "content_type": "application/json; charset=utf-8",
-      "seconds": 0.44,
+      "seconds": 1.55,
       "preview": "{\"CurrRate\":{\"LTP\":\"7032.40\",\"Chg\":\"-148.10\",\"PcChg\":\"-2.06\",\"D_Cpricelink\":\"\",\"IssueChgVal\":\"\",\"IssueChgPC\":\"\"},\"Cmpname\":{\"FullN\":\"ASM Technologies Ltd\",\"ShortN\":\"asmtec\",\"SeriesN\":\"ASM Technologies Ltd\",\"SEOUrlEQ\":\"/stock-share-price/asm-technologies-ltd/asmtec/526433/\",\"SEOUrlDR\":\"/stock-share-p"
     },
     {
@@ -34,7 +34,7 @@
       "status": 200,
       "bytes_read": 200000,
       "content_type": "application/octet-stream",
-      "seconds": 0.47,
+      "seconds": 0.48,
       "preview": "TradDt,BizDt,Sgmt,Src,FinInstrmTp,FinInstrmId,ISIN,TckrSymb,SctySrs,XpryDt,FininstrmActlXpryDt,StrkPric,OptnTp,FinInstrmNm,OpnPric,HghPric,LwPric,ClsPric,LastPric,PrvsClsgPric,UndrlygPric,SttlmPric,OpnIntrst,ChngInOpnIntrst,TtlTradgVol,TtlTrfVal,TtlNbOfTxsExctd,SsnId,NewBrdLotQty,Rmks,Rsvd1,Rsvd2,Rs"
     },
     {
@@ -43,7 +43,7 @@
       "status": 200,
       "bytes_read": 187755,
       "content_type": "text/csv",
-      "seconds": 0.21,
+      "seconds": 0.4,
       "preview": "SYMBOL,NAME OF COMPANY, SERIES, DATE OF LISTING, PAID UP VALUE, MARKET LOT, ISIN NUMBER, FACE VALUE 20MICRONS,20 Microns Limited,EQ,06-OCT-2008,5,1,INE144J01027,5 21STCENMGM,21st Century Management Services Limited,BE,03-MAY-1995,10,1,INE253B01015,10 360ONE,360 ONE WAM LIMITED,EQ,19-SEP-2019,1,1,INE"
     },
     {
@@ -52,7 +52,7 @@
       "status": 200,
       "bytes_read": 999,
       "content_type": "application/json; charset=utf-8",
-      "seconds": 0.51,
+      "seconds": 0.58,
       "preview": "{\"data\":[{\"companyName\":\"Senco Gold Limited\",\"fromYr\":\"2025\",\"toYr\":\"2026\",\"submission_type\":\"New\",\"broadcast_dttm\":\"07-AUG-2026 19:15:02\",\"disseminationDateTime\":\"07-AUG-2026 19:15:06\",\"timeTaken\":\"00:00:04\",\"fileName\":\"https://nsearchives.nseindia.in/annual_reports/AR_30248_SENCO_2025_2026_A_14912"
     },
     {
@@ -61,7 +61,7 @@
       "status": 200,
       "bytes_read": 6035,
       "content_type": "text/html; charset=UTF-8",
-      "seconds": 2.38,
+      "seconds": 0.86,
       "preview": "<!DOCTYPE html> <html lang=\"en\"> <head> \t<meta charset=\"utf-8\" /> \t<meta name=\"lang\" content=\"en\" /> \t<title>SEBI | Filings - Public Issues</title>     <meta name=\"title\" content=\"SEBI | Filings - Public Issues\" />     <meta name=\"description\" content=\"Securities and Exchange Board of India is made "
     },
     {
@@ -70,8 +70,8 @@
       "status": 403,
       "bytes_read": 426,
       "content_type": "text/html",
-      "seconds": 0.04,
-      "preview": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access \"http&#58;&#47;&#47;api&#46;bseindia&#46;com&#47;BseIndiaAPI&#47;api&#47;AnnSubCategoryGetData&#47;w&#63;\" on this server.<P> Reference&#32;&#35;18&#46;c65ec817&#46;1797580543&#46;231"
+      "seconds": 0.03,
+      "preview": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access \"http&#58;&#47;&#47;api&#46;bseindia&#46;com&#47;BseIndiaAPI&#47;api&#47;AnnSubCategoryGetData&#47;w&#63;\" on this server.<P> Reference&#32;&#35;18&#46;d85ec817&#46;1797580614&#46;1a0"
     },
     {
       "test": "NSE equity master, browser UA",
@@ -79,7 +79,7 @@
       "status": 200,
       "bytes_read": 187755,
       "content_type": "text/csv",
-      "seconds": 0.86,
+      "seconds": 0.1,
       "preview": "SYMBOL,NAME OF COMPANY, SERIES, DATE OF LISTING, PAID UP VALUE, MARKET LOT, ISIN NUMBER, FACE VALUE 20MICRONS,20 Microns Limited,EQ,06-OCT-2008,5,1,INE144J01027,5 21STCENMGM,21st Century Management Services Limited,BE,03-MAY-1995,10,1,INE253B01015,10 360ONE,360 ONE WAM LIMITED,EQ,19-SEP-2019,1,1,INE"
     },
     {
@@ -88,7 +88,7 @@
       "status": 200,
       "bytes_read": 999,
       "content_type": "application/json; charset=utf-8",
-      "seconds": 0.68,
+      "seconds": 0.12,
       "preview": "{\"data\":[{\"companyName\":\"Senco Gold Limited\",\"fromYr\":\"2025\",\"toYr\":\"2026\",\"submission_type\":\"New\",\"broadcast_dttm\":\"07-AUG-2026 19:15:02\",\"disseminationDateTime\":\"07-AUG-2026 19:15:06\",\"timeTaken\":\"00:00:04\",\"fileName\":\"https://nsearchives.nseindia.in/annual_reports/AR_30248_SENCO_2025_2026_A_14912"
     },
     {
@@ -106,7 +106,7 @@
       "status": 200,
       "bytes_read": 200000,
       "content_type": "application/zip",
-      "seconds": 0.42,
+      "seconds": 0.13,
       "preview": "PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000\u0683\ufffd]w\ufffd\ufffd\ufffd=,\u0003\u0000\ufffd\ufffd\t\u0000)\u0000\u001c\u0000BhavCopy_NSE_CM_0_0_0_20261217_F_0000.csvUT\t\u0000\u0003\ufffd\ufffd#k\ufffd\ufffd#kux\u000b\u0000\u0001\u0004\ufffd\u0013\u0000\u0000\u0004\ufffd\u0000\u0000\u0000\ufffd[\ufffdv\ufffdH\ufffd\ufffd\u07ef\ufffd\ufffd \ufffd\ufffdc\tR\ufffd\u0004[\"5$\ufffdV\ufffd\ufffd\u01fe\ufffd\u04e7mO\u001f[gfz\ufffd\ufffdFd\u0015\u001e\ufffd-\ufffd\u0018/\ufffdB\ufffd\ufffd\u0002\ufffd\ufffd\u020c\ufffd\ufffd\ufffd\ufffd/\ufffd\ufffd\u001e\ufffd\ufffdo\ufffd\ufffd\ufffd\ufffd\ufffd\u0007\u001c>\ufffdm\ufffd\u007f\ufffd\ufffd\u007f\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdi\u073fk\ufffdc\ufffdkNo\u007f\ufffdt\ufffd\ufffd\ufffd_\ufffd\ufffd\u06c7?\ufffd\ufffd>7\ufffd\u007f|\ufffd\u0013\ufffd\u001b\u001f\ufffdM>\u063e}x_\ufffd\u000f\ufffd~\ufffd\ufffd\ufffd\ufffd\ufffdf\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd>`\ufffd\u073a\ufffd\ufffd\ufffdr\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd?\ufffd\ufffd_>?\ufffd\ufffd\ufffd\ufffd??c\ufffdW\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd?\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdC"
     },
     {
@@ -124,15 +124,44 @@
       "status": 403,
       "bytes_read": 420,
       "content_type": "text/html",
-      "seconds": 0.09,
-      "preview": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access \"http&#58;&#47;&#47;api&#46;bseindia&#46;com&#47;BseIndiaAPI&#47;api&#47;ListofScripData&#47;w&#63;\" on this server.<P> Reference&#32;&#35;18&#46;aa813217&#46;1797580558&#46;2581101a "
+      "seconds": 0.19,
+      "preview": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access \"http&#58;&#47;&#47;api&#46;bseindia&#46;com&#47;BseIndiaAPI&#47;api&#47;ListofScripData&#47;w&#63;\" on this server.<P> Reference&#32;&#35;18&#46;d1ab3717&#46;1797580627&#46;21f099d8 "
     },
     {
-      "test": "bse package install/import",
-      "url": "pip",
-      "status": null,
-      "error": "ModuleNotFoundError: No module named 'bse'",
-      "seconds": 0
+      "test": "bse pkg announcements ASMTEC Result 2026",
+      "url": "via bse package",
+      "status": 200,
+      "bytes_read": 3696,
+      "content_type": "rows=4",
+      "seconds": 0.39,
+      "preview": "{\"Table\": [{\"NEWSID\": \"02bcf2eb-b357-4d22-b2d7-ffcfa020a800\", \"SCRIP_CD\": 526433, \"XML_NAME\": \"ANN_526433_02BCF2EB-B357-4D22-B2D7-FFCFA020A800\", \"NEWSSUB\": \"Results For The Period And Quarter Ended 30Th September 2026\", \"DT_TM\": \"2026-11-07T17:21:26.82\", \"NEWS_DT\": \"2026-11-07T17:21:26.82\", \"CRITICA"
+    },
+    {
+      "test": "bse pkg announcements market-wide page 1",
+      "url": "via bse package",
+      "status": 200,
+      "bytes_read": 57718,
+      "content_type": "rows=50",
+      "seconds": 0.28,
+      "preview": "{\"Table\": [{\"NEWSID\": \"32224a4d-bf24-4ee4-bd73-ef0f6be490c4\", \"SCRIP_CD\": 543263, \"XML_NAME\": \"ANN_543263_32224A4D-BF24-4EE4-BD73-EF0F6BE490C4\", \"NEWSSUB\": \"SMC Global Securities Ltd - 543263 - Board Meeting Outcome for Allotment Of Fully Convertible Warrants\", \"DT_TM\": \"2026-12-18T13:26:58.053\", \"N"
+    },
+    {
+      "test": "bse pkg resultsSnapshot ASMTEC",
+      "url": "via bse package",
+      "status": 200,
+      "bytes_read": 1155,
+      "content_type": "rows=n/a",
+      "seconds": 0.9,
+      "preview": "{\"currency_unit\": \"in Cr.\", \"periods\": [\"Sep-26\", \"Jun-26\", \"FY25-26\"], \"results_in_crores\": {\"fields\": [\"title\", \"Sep-26\", \"Jun-26\", \"FY25-26\"], \"data\": [[\"Revenue\", \"221.44\", \"193.69\", \"479.79\"], [\"Net Profit\", \"27.11\", \"27.04\", \"63.99\"], [\"EPS\", \"18.58\", \"18.53\", \"53.78\"], [\"Cash EPS\", \"21.59\", \""
+    },
+    {
+      "test": "bse pkg equityMetaInfo ASMTEC",
+      "url": "via bse package",
+      "status": 200,
+      "bytes_read": 744,
+      "content_type": "rows=n/a",
+      "seconds": 0.44,
+      "preview": "{\"SecurityId\": \"ASMTEC\", \"Grp_Index\": \"B / BSE 1000\", \"FaceVal\": \"10.00\", \"SecurityCode\": \"526433\", \"ISIN\": \"INE867C01010\", \"Industry\": \"Computers - Software & Consulting\", \"Group\": \"B\", \"Index\": \"BSE 1000\", \"PAIDUP_VALUE\": \"\", \"EPS\": \"-\", \"CEPS\": \"-\", \"PE\": \"-\", \"OPM\": \"21.76\", \"NPM\": \"12.24\", \"PB\""
     }
   ]
 }
