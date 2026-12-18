@@ -35,12 +35,12 @@ def roce_by_year(years):
     out = {}
     for fy in sorted(years):
         y = years[fy]
-        if y.get("ebit") is None or y.get("equity") is None:
-            continue
-        ce = y["equity"] + (y.get("debt") or 0.0)
+        if y.get("ebit") is None or y.get("equity") is None or y.get("debt") is None:
+            continue  # missing debt tag != zero debt; skip year (SMC FY24)
+        ce = y["equity"] + y["debt"]
         prev = years.get(fy - 1, {})
-        if prev.get("equity") is not None:
-            ce = (ce + prev["equity"] + (prev.get("debt") or 0.0)) / 2
+        if prev.get("equity") is not None and prev.get("debt") is not None:
+            ce = (ce + prev["equity"] + prev["debt"]) / 2
         if ce > 0:
             out[fy] = y["ebit"] / ce
     return out

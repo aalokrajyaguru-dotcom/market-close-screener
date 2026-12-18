@@ -142,8 +142,14 @@ def build_site_data(session=None):
             shares, market_cap = mcap[sym]["shares"], mcap[sym]["market_cap"]
             price = price or mcap[sym]["close"]
         if not shares:
-            latest = years[max(years)] if years else {}
-            shares = rec.get("shares") or latest.get("shares_from_paid_up")
+            shares = rec.get("shares")
+            if not shares:
+                # latest year may carry face_value 0 in XBRL (KNR FY26);
+                # walk back to the newest year with a usable share count
+                for fy in sorted(years, reverse=True):
+                    shares = years[fy].get("shares_from_paid_up")
+                    if shares:
+                        break
             if shares and price:
                 market_cap = shares * price  # BSE-only: stored shares x close
         metrics = compute_metrics(years, market_cap) if market_cap else {}
@@ -177,7 +183,7 @@ def build_site_data(session=None):
     payload = {"as_of": session.isoformat() if session else None,
                "generated_on": date.today().isoformat(),
                "universe_count": len(uni_by_isin) or None,
-               "coverage_count": len(rows),
+               "coverage_count": sum(1 for r in rows if r["metrics"].get("latest_fy")),
                "coverage_note": ("Sample coverage while backfill runs; universe "
                                  "fills in chunk by chunk." if uni_by_isin and len(rows) < len(uni_by_isin)
                                  else "Full universe coverage."),

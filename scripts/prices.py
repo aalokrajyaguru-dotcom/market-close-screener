@@ -35,7 +35,12 @@ def nse_mcap(d):
     out = {}
     for name in zf.namelist():
         if name.lower().startswith("mcap"):
-            for r in csv.DictReader(io.StringIO(zf.read(name).decode("utf-8", "replace"))):
+            for raw in csv.DictReader(io.StringIO(zf.read(name).decode("utf-8", "replace"))):
+                # PR bundle headers carry trailing spaces (e.g.
+                # "Market Cap(Rs.)              "); normalise keys or every
+                # row raises KeyError and market cap silently falls back
+                # to paid-up-capital share counts.
+                r = {(k or "").strip(): v for k, v in raw.items()}
                 try:
                     out[r["Symbol"].strip()] = {
                         "shares": float(r["Issue Size"]),
