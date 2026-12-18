@@ -4,6 +4,7 @@ import json, time, urllib.request, urllib.error
 from datetime import datetime, timezone
 
 UA = "MarketCloseScreener-AccessTest/0.1 (personal research)"
+BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 TESTS = [
     ("BSE scrip master (ListofScripData)",
      "https://api.bseindia.com/BseIndiaAPI/api/ListofScripData/w?segment=Equity&status=Active",
@@ -26,10 +27,31 @@ TESTS = [
     ("SEBI public issues page (control)",
      "https://www.sebi.gov.in/filings/public-issues.html",
      None),
+    ("BSE announcements, browser UA",
+     "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w?pageno=1&strCat=Result&strPrevDate=20260401&strScrip=526433&strSearch=P&strToDate=20260731&strType=C&subcategory=-1",
+     "https://www.bseindia.com/corporates/ann.html", BROWSER_UA),
+    ("NSE equity master, browser UA",
+     "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+     "https://www.nseindia.com/", BROWSER_UA),
+    ("NSE annual reports API SENCO, browser UA",
+     "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SENCO",
+     "https://www.nseindia.com/", BROWSER_UA),
+    ("NSE bhavcopy 17 Dec 2026 (archives)",
+     "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261217_F_0000.csv.zip",
+     None),
+    ("NSE bhavcopy 17 Dec 2026, browser UA",
+     "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261217_F_0000.csv.zip",
+     "https://www.nseindia.com/", BROWSER_UA),
+    ("NSE PR bundle mcap 17 Dec 2026",
+     "https://nsearchives.nseindia.in/archives/equities/bhavcopy/pr/PR171226.zip",
+     None),
+    ("BSE scrip master, browser UA (control)",
+     "https://api.bseindia.com/BseIndiaAPI/api/ListofScripData/w?segment=Equity&status=Active",
+     "https://www.bseindia.com/", BROWSER_UA),
 ]
 results = []
-for name, url, referer in TESTS:
-    headers = {"User-Agent": UA, "Accept": "*/*"}
+for name, url, referer, *ua in TESTS:
+    headers = {"User-Agent": ua[0] if ua else UA, "Accept": "*/*", "Accept-Language": "en-IN,en;q=0.9"}
     if referer:
         headers["Referer"] = referer
     req = urllib.request.Request(url, headers=headers)
