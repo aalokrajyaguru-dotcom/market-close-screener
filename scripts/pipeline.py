@@ -20,7 +20,7 @@ hard failures keep the previous screener.json and exit non-zero.
 Daily Actions job runs: universe (weekly ok) + backfill chunk + daily.
 Fundamentals refresh quarterly/on filing via backfill --refresh-stale.
 """
-import argparse, json, pathlib, sys
+import argparse, json, os, pathlib, sys, time
 from datetime import date, timedelta
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import DATA, load_json, save_json
@@ -97,8 +97,23 @@ def cmd_backfill(args):
             and failed.get(c["isin"], {}).get("attempts", 0) < 3]
     # liquid first: NSE-listed before BSE-only within a chunk
     todo.sort(key=lambda c: c.get("listed_on") == "BSE-only")
-    done = 0
+    # Time-box the chunk: the Actions job has a 55-minute limit and only
+    # commits at the end, so an over-long backfill loses ALL its progress
+    # when the job is killed (observed 2026-12-18: two runs timed out at
+    # 55m with no commit). Stop starting new companies once the budget is
+    # spent, leaving time for prices/daily/commit in the same job.
+    budget_min = getattr(args, "budget_min", None)
+    if budget_min is None:
+        budget_min = float(os.environ.get("BACKFILL_BUDGET_MIN", "30"))
+    started = time.monotonic()
+    done = attempted = 0
     for c in todo[:args.chunk]:
+        if attempted and (time.monotonic() - started) / 60 >= budget_min:
+            print(f"backfill budget {budget_min:g} min spent after "
+                  f"{attempted} companies; stopping chunk early so the "
+                  f"job can publish and commit")
+            break
+        attempted += 1
         try:
             rec = fetch_company(c)
             ok = len(rec["years"]) >= 3
@@ -111,10 +126,13 @@ def cmd_backfill(args):
             f["attempts"] += 1
             f["error"] = str(e)[:200]
             print(c["isin"], c.get("name"), "FAILED", e)
-    state["fundamentals_failed"] = failed
-    save_json(DATA / "state.json", state)
-    remaining = len(todo) - min(args.chunk, len(todo))
-    print(f"backfilled {done}; remaining todo ~{remaining}; failed tracked {len(failed)}")
+        # Persist failure state as we go, not only at the end.
+        state["fundamentals_failed"] = failed
+        save_json(DATA / "state.json", state)
+    remaining = len(todo) - attempted
+    elapsed = (time.monotonic() - started) / 60
+    print(f"backfilled {done} of {attempted} attempted in {elapsed:.1f} min; "
+          f"remaining todo ~{remaining}; failed tracked {len(failed)}")
 
 def cmd_prices(args):
     start = date.fromisoformat(args.from_date)
@@ -279,6 +297,9 @@ if __name__ == "__main__":
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("universe").set_defaults(fn=cmd_universe)
     p = sub.add_parser("backfill"); p.add_argument("--chunk", type=int, default=120)
+    p.add_argument("--budget-min", type=float, default=None,
+                   help="stop starting new companies after this many minutes "
+                        "(default: $BACKFILL_BUDGET_MIN or 30)")
     p.set_defaults(fn=cmd_backfill)
     p = sub.add_parser("prices"); p.add_argument("--from", dest="from_date", required=True)
     p.add_argument("--to", dest="to_date", required=True); p.add_argument("--isins", default="")
