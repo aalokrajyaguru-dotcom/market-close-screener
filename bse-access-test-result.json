@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2026-12-18T07:47:08.589824+00:00",
+  "run_at_utc": "2026-12-18T07:56:01.161652+00:00",
   "results": [
     {
       "test": "BSE scrip master (ListofScripData)",
@@ -7,17 +7,17 @@
       "status": 200,
       "bytes_read": 200000,
       "content_type": "application/json; charset=utf-8",
-      "seconds": 1.58,
+      "seconds": 1.03,
       "preview": "[{\"SCRIP_CD\":\"500002\",\"Scrip_Name\":\"ABB India Ltd\",\"Status\":\"Active\",\"GROUP\":\"A\",\"FACE_VALUE\":\"2.00\",\"ISIN_NUMBER\":\"INE117A01022\",\"INDUSTRY\":null,\"scrip_id\":\"ABB\",\"Segment\":\"Equity\",\"NSURL\":\"https://www.bseindia.com/stock-share-price/abb-india-ltd/abb/500002/\",\"Issuer_Name\":\"ABB India Limited\",\"Mktc"
     },
     {
       "test": "BSE announcements/results (AnnSubCategoryGetData, ASM Technologies 526433)",
       "url": "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w?pageno=1&strCat=Result&strPrevDate=20260401&strScrip=526433&strSearch=P&strToDate=20260731&strType=C&subcategory=-1",
       "status": 403,
-      "bytes_read": 424,
+      "bytes_read": 426,
       "content_type": "text/html",
-      "seconds": 0.02,
-      "preview": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access \"http&#58;&#47;&#47;api&#46;bseindia&#46;com&#47;BseIndiaAPI&#47;api&#47;AnnSubCategoryGetData&#47;w&#63;\" on this server.<P> Reference&#32;&#35;18&#46;211fd717&#46;1797579998&#46;3e4"
+      "seconds": 0.04,
+      "preview": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access \"http&#58;&#47;&#47;api&#46;bseindia&#46;com&#47;BseIndiaAPI&#47;api&#47;AnnSubCategoryGetData&#47;w&#63;\" on this server.<P> Reference&#32;&#35;18&#46;c65ec817&#46;1797580527&#46;231"
     },
     {
       "test": "BSE scrip header (getScripHeaderData, 526433)",
@@ -25,8 +25,8 @@
       "status": 200,
       "bytes_read": 1171,
       "content_type": "application/json; charset=utf-8",
-      "seconds": 0.29,
-      "preview": "{\"CurrRate\":{\"LTP\":\"7013.60\",\"Chg\":\"-166.90\",\"PcChg\":\"-2.32\",\"D_Cpricelink\":\"\",\"IssueChgVal\":\"\",\"IssueChgPC\":\"\"},\"Cmpname\":{\"FullN\":\"ASM Technologies Ltd\",\"ShortN\":\"asmtec\",\"SeriesN\":\"ASM Technologies Ltd\",\"SEOUrlEQ\":\"/stock-share-price/asm-technologies-ltd/asmtec/526433/\",\"SEOUrlDR\":\"/stock-share-p"
+      "seconds": 0.44,
+      "preview": "{\"CurrRate\":{\"LTP\":\"7032.40\",\"Chg\":\"-148.10\",\"PcChg\":\"-2.06\",\"D_Cpricelink\":\"\",\"IssueChgVal\":\"\",\"IssueChgPC\":\"\"},\"Cmpname\":{\"FullN\":\"ASM Technologies Ltd\",\"ShortN\":\"asmtec\",\"SeriesN\":\"ASM Technologies Ltd\",\"SEOUrlEQ\":\"/stock-share-price/asm-technologies-ltd/asmtec/526433/\",\"SEOUrlDR\":\"/stock-share-p"
     },
     {
       "test": "BSE bhavcopy 17 Dec 2026 (known-good control)",
@@ -34,7 +34,7 @@
       "status": 200,
       "bytes_read": 200000,
       "content_type": "application/octet-stream",
-      "seconds": 0.38,
+      "seconds": 0.47,
       "preview": "TradDt,BizDt,Sgmt,Src,FinInstrmTp,FinInstrmId,ISIN,TckrSymb,SctySrs,XpryDt,FininstrmActlXpryDt,StrkPric,OptnTp,FinInstrmNm,OpnPric,HghPric,LwPric,ClsPric,LastPric,PrvsClsgPric,UndrlygPric,SttlmPric,OpnIntrst,ChngInOpnIntrst,TtlTradgVol,TtlTrfVal,TtlNbOfTxsExctd,SsnId,NewBrdLotQty,Rmks,Rsvd1,Rsvd2,Rs"
     },
     {
@@ -43,7 +43,7 @@
       "status": 200,
       "bytes_read": 187755,
       "content_type": "text/csv",
-      "seconds": 0.14,
+      "seconds": 0.21,
       "preview": "SYMBOL,NAME OF COMPANY, SERIES, DATE OF LISTING, PAID UP VALUE, MARKET LOT, ISIN NUMBER, FACE VALUE 20MICRONS,20 Microns Limited,EQ,06-OCT-2008,5,1,INE144J01027,5 21STCENMGM,21st Century Management Services Limited,BE,03-MAY-1995,10,1,INE253B01015,10 360ONE,360 ONE WAM LIMITED,EQ,19-SEP-2019,1,1,INE"
     },
     {
@@ -52,7 +52,7 @@
       "status": 200,
       "bytes_read": 999,
       "content_type": "application/json; charset=utf-8",
-      "seconds": 0.55,
+      "seconds": 0.51,
       "preview": "{\"data\":[{\"companyName\":\"Senco Gold Limited\",\"fromYr\":\"2025\",\"toYr\":\"2026\",\"submission_type\":\"New\",\"broadcast_dttm\":\"07-AUG-2026 19:15:02\",\"disseminationDateTime\":\"07-AUG-2026 19:15:06\",\"timeTaken\":\"00:00:04\",\"fileName\":\"https://nsearchives.nseindia.in/annual_reports/AR_30248_SENCO_2025_2026_A_14912"
     },
     {
@@ -61,17 +61,17 @@
       "status": 200,
       "bytes_read": 6035,
       "content_type": "text/html; charset=UTF-8",
-      "seconds": 1.63,
+      "seconds": 2.38,
       "preview": "<!DOCTYPE html> <html lang=\"en\"> <head> \t<meta charset=\"utf-8\" /> \t<meta name=\"lang\" content=\"en\" /> \t<title>SEBI | Filings - Public Issues</title>     <meta name=\"title\" content=\"SEBI | Filings - Public Issues\" />     <meta name=\"description\" content=\"Securities and Exchange Board of India is made "
     },
     {
       "test": "BSE announcements, browser UA",
       "url": "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w?pageno=1&strCat=Result&strPrevDate=20260401&strScrip=526433&strSearch=P&strToDate=20260731&strType=C&subcategory=-1",
       "status": 403,
-      "bytes_read": 424,
+      "bytes_read": 426,
       "content_type": "text/html",
-      "seconds": 0.03,
-      "preview": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access \"http&#58;&#47;&#47;api&#46;bseindia&#46;com&#47;BseIndiaAPI&#47;api&#47;AnnSubCategoryGetData&#47;w&#63;\" on this server.<P> Reference&#32;&#35;18&#46;1f1fd717&#46;1797580013&#46;423"
+      "seconds": 0.04,
+      "preview": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access \"http&#58;&#47;&#47;api&#46;bseindia&#46;com&#47;BseIndiaAPI&#47;api&#47;AnnSubCategoryGetData&#47;w&#63;\" on this server.<P> Reference&#32;&#35;18&#46;c65ec817&#46;1797580543&#46;231"
     },
     {
       "test": "NSE equity master, browser UA",
@@ -79,7 +79,7 @@
       "status": 200,
       "bytes_read": 187755,
       "content_type": "text/csv",
-      "seconds": 0.1,
+      "seconds": 0.86,
       "preview": "SYMBOL,NAME OF COMPANY, SERIES, DATE OF LISTING, PAID UP VALUE, MARKET LOT, ISIN NUMBER, FACE VALUE 20MICRONS,20 Microns Limited,EQ,06-OCT-2008,5,1,INE144J01027,5 21STCENMGM,21st Century Management Services Limited,BE,03-MAY-1995,10,1,INE253B01015,10 360ONE,360 ONE WAM LIMITED,EQ,19-SEP-2019,1,1,INE"
     },
     {
@@ -88,7 +88,7 @@
       "status": 200,
       "bytes_read": 999,
       "content_type": "application/json; charset=utf-8",
-      "seconds": 0.46,
+      "seconds": 0.68,
       "preview": "{\"data\":[{\"companyName\":\"Senco Gold Limited\",\"fromYr\":\"2025\",\"toYr\":\"2026\",\"submission_type\":\"New\",\"broadcast_dttm\":\"07-AUG-2026 19:15:02\",\"disseminationDateTime\":\"07-AUG-2026 19:15:06\",\"timeTaken\":\"00:00:04\",\"fileName\":\"https://nsearchives.nseindia.in/annual_reports/AR_30248_SENCO_2025_2026_A_14912"
     },
     {
@@ -97,7 +97,7 @@
       "status": 200,
       "bytes_read": 200000,
       "content_type": "application/zip",
-      "seconds": 0.39,
+      "seconds": 0.32,
       "preview": "PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000\u0683\ufffd]w\ufffd\ufffd\ufffd=,\u0003\u0000\ufffd\ufffd\t\u0000)\u0000\u001c\u0000BhavCopy_NSE_CM_0_0_0_20261217_F_0000.csvUT\t\u0000\u0003\ufffd\ufffd#k\ufffd\ufffd#kux\u000b\u0000\u0001\u0004\ufffd\u0013\u0000\u0000\u0004\ufffd\u0000\u0000\u0000\ufffd[\ufffdv\ufffdH\ufffd\ufffd\u07ef\ufffd\ufffd \ufffd\ufffdc\tR\ufffd\u0004[\"5$\ufffdV\ufffd\ufffd\u01fe\ufffd\u04e7mO\u001f[gfz\ufffd\ufffdFd\u0015\u001e\ufffd-\ufffd\u0018/\ufffdB\ufffd\ufffd\u0002\ufffd\ufffd\u020c\ufffd\ufffd\ufffd\ufffd/\ufffd\ufffd\u001e\ufffd\ufffdo\ufffd\ufffd\ufffd\ufffd\ufffd\u0007\u001c>\ufffdm\ufffd\u007f\ufffd\ufffd\u007f\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdi\u073fk\ufffdc\ufffdkNo\u007f\ufffdt\ufffd\ufffd\ufffd_\ufffd\ufffd\u06c7?\ufffd\ufffd>7\ufffd\u007f|\ufffd\u0013\ufffd\u001b\u001f\ufffdM>\u063e}x_\ufffd\u000f\ufffd~\ufffd\ufffd\ufffd\ufffd\ufffdf\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd>`\ufffd\u073a\ufffd\ufffd\ufffdr\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd?\ufffd\ufffd_>?\ufffd\ufffd\ufffd\ufffd??c\ufffdW\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd?\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdC"
     },
     {
@@ -106,7 +106,7 @@
       "status": 200,
       "bytes_read": 200000,
       "content_type": "application/zip",
-      "seconds": 0.04,
+      "seconds": 0.42,
       "preview": "PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000\u0683\ufffd]w\ufffd\ufffd\ufffd=,\u0003\u0000\ufffd\ufffd\t\u0000)\u0000\u001c\u0000BhavCopy_NSE_CM_0_0_0_20261217_F_0000.csvUT\t\u0000\u0003\ufffd\ufffd#k\ufffd\ufffd#kux\u000b\u0000\u0001\u0004\ufffd\u0013\u0000\u0000\u0004\ufffd\u0000\u0000\u0000\ufffd[\ufffdv\ufffdH\ufffd\ufffd\u07ef\ufffd\ufffd \ufffd\ufffdc\tR\ufffd\u0004[\"5$\ufffdV\ufffd\ufffd\u01fe\ufffd\u04e7mO\u001f[gfz\ufffd\ufffdFd\u0015\u001e\ufffd-\ufffd\u0018/\ufffdB\ufffd\ufffd\u0002\ufffd\ufffd\u020c\ufffd\ufffd\ufffd\ufffd/\ufffd\ufffd\u001e\ufffd\ufffdo\ufffd\ufffd\ufffd\ufffd\ufffd\u0007\u001c>\ufffdm\ufffd\u007f\ufffd\ufffd\u007f\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdi\u073fk\ufffdc\ufffdkNo\u007f\ufffdt\ufffd\ufffd\ufffd_\ufffd\ufffd\u06c7?\ufffd\ufffd>7\ufffd\u007f|\ufffd\u0013\ufffd\u001b\u001f\ufffdM>\u063e}x_\ufffd\u000f\ufffd~\ufffd\ufffd\ufffd\ufffd\ufffdf\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd>`\ufffd\u073a\ufffd\ufffd\ufffdr\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd?\ufffd\ufffd_>?\ufffd\ufffd\ufffd\ufffd??c\ufffdW\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd?\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdC"
     },
     {
@@ -115,17 +115,24 @@
       "status": 200,
       "bytes_read": 200000,
       "content_type": "application/zip",
-      "seconds": 0.48,
+      "seconds": 0.42,
       "preview": "PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000%\ufffd\ufffd]\ufffd\u0004\ufffd\ufffd~\ufffd\u0000\u0000\ufffdo\u0004\u0000\u000e\u0000\u001c\u0000an17122026.txtUT\t\u0000\u0003m\ufffd#km\ufffd#kux\u000b\u0000\u0001\u0004\ufffd\u0018\u0000\u0000\u0004\ufffd\u0018\u0000\u0000\ufffd\\\ufffdv\u06f6\ufffd\ufffd\ufffds\ufffd\u000e8\u0773\u001b\ufffd\ufffd%\ufffdK\ufffd\ufffd\u0004Q\ufffd\ufffdD\"\ufffd$\u001d\ufffd\ufffd\u0006S\ufffd\u011a\"uA\u048e\ufffd4}\ufffd}\ufffd>\ufffd\ufffd\u0000\ufffd+S\u0012\ufffd\ufffd=\ufffdwo{\ufffdF$0\u0018\f\u00063\ufffd\u0019\f\ufffdY\ufffd\t5\ufffdI\ufffd:\ufffd\u007f\ufffd\ufffdq\ufffd\u001a\ufffd\ufffd~\"\ufffd4\ufffd\u001bS\ufffd\u01fa\ufffd:\ufffd\ufffd~MF\ufffd\ufffdO\ufffd\ufffd\ufffd\ufffdm:\u0019\u001a\ufffd\ufffd\ufffdB\u0016\ufffd\ufffd$>6\ufffd8\ufffd4\ufffd#xB\ufffd\ufffd\ufffd\ufffdI$\u0218\ufffd\ufffdX\ufffd\ufffd\u001e\ufffdX\u0010\ufffd\ufffd\ufffd%<\ufffd\u04e8\u0012\ufffd\ufffd\ufffd\ufffd\ufffdC$\u0016\ufffd#\ufffds\ufffd\u007f\ufffd\ufffd,\ufffdq\ufffd\ufffd4!\ufffd7\ufffd\ufffd4\ufffd$z \u000b\ufffd\ufffd1\u065c\t \ufffd\ufffd\u0013\u0018\ufffd\ufffdSr\ufffd,\ufffd|\ufffd\ufffdp\ufffd"
     },
     {
       "test": "BSE scrip master, browser UA (control)",
       "url": "https://api.bseindia.com/BseIndiaAPI/api/ListofScripData/w?segment=Equity&status=Active",
       "status": 403,
-      "bytes_read": 418,
+      "bytes_read": 420,
       "content_type": "text/html",
-      "seconds": 0.03,
-      "preview": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access \"http&#58;&#47;&#47;api&#46;bseindia&#46;com&#47;BseIndiaAPI&#47;api&#47;ListofScripData&#47;w&#63;\" on this server.<P> Reference&#32;&#35;18&#46;5218d017&#46;1797580026&#46;4e5e42c <"
+      "seconds": 0.09,
+      "preview": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access \"http&#58;&#47;&#47;api&#46;bseindia&#46;com&#47;BseIndiaAPI&#47;api&#47;ListofScripData&#47;w&#63;\" on this server.<P> Reference&#32;&#35;18&#46;aa813217&#46;1797580558&#46;2581101a "
+    },
+    {
+      "test": "bse package install/import",
+      "url": "pip",
+      "status": null,
+      "error": "ModuleNotFoundError: No module named 'bse'",
+      "seconds": 0
     }
   ]
 }
