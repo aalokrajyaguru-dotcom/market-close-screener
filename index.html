@@ -5,87 +5,184 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Market Close Screener | BSE &amp; NSE Below Nifty 500 / BSE 500 — Created by Aalok Rajyaguru</title>
   <meta name="description" content="Daily market-close screener of main-board BSE &amp; NSE companies below the Nifty 500 and BSE 500, ranked by market cap vs 3y/5y average PAT, operating cash flow and FCFE. Created by Aalok Rajyaguru." />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" content="#14110b" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <style>
+/* ===== The Closing-Bell Ledger =====
+       Editorial broadsheet meets market terminal: warm ink, brass rules,
+       serif masthead, mono tabular figures. No webfonts — system stacks. */
     :root {
-      --bg: #070b14; --surface: #111a2e; --surface-alt: #18233c;
-      --text: #f1f5f9; --muted: #94a3b8; --border: #23314f;
-      --accent: #14b8a6; --accent-soft: rgba(20,184,166,.14);
-      --warn-bg: rgba(245,158,11,.16); --warn-text: #fcd34d;
+      --bg:#14110b; --paper:#1c1811; --paper-alt:#241e14; --row-alt:#1f1a12;
+      --ink:#f2e9d8; --muted:#b3a586; --faint:#8a7c5f;
+      --rule:#3d3423; --rule-strong:#6b5a36;
+      --brass:#d9a441; --brass-soft:rgba(217,164,65,.13);
+      --accent:#e0b45c; --up:#9db380; --warn-bg:rgba(217,164,65,.16); --warn-text:#ecc987;
+      --head-bg:#2a2317; --sticky-bg:#1c1811; --sticky-alt:#211b12;
+      --shadow:rgba(0,0,0,.55);
+      --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+      --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+      --rank-w:52px; --company-w:196px;
     }
     body.light {
-      --bg: #f4f7fb; --surface: #ffffff; --surface-alt: #f1f5f9;
-      --text: #0f172a; --muted: #475569; --border: #cbd5e1;
-      --accent: #0f766e; --accent-soft: #ccfbf1;
-      --warn-bg: #fef3c7; --warn-text: #92400e;
+      --bg:#f4edda; --paper:#fbf7ec; --paper-alt:#f1e8d2; --row-alt:#f7f0dd;
+      --ink:#211a0e; --muted:#6d5f43; --faint:#97855f;
+      --rule:#d8c9a3; --rule-strong:#a68d55;
+      --brass:#8a5a12; --brass-soft:rgba(138,90,18,.10);
+      --accent:#7c4d0e; --up:#4c6428; --warn-bg:#f3e3bb; --warn-text:#7c4d0e;
+      --head-bg:#ede1c4; --sticky-bg:#fbf7ec; --sticky-alt:#f7f0dd;
+      --shadow:rgba(90,70,30,.35);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; }
-    a { color: var(--accent); }
-    button, input { font-family: inherit; font-size: .88rem; border-radius: 9px;
-      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
-      padding: 8px 12px; cursor: pointer; }
-    input[type="search"] { cursor: text; min-width: 210px; }
-    button.primary { background: var(--accent); color: #031514; border-color: var(--accent); font-weight: 800; }
-    body.light button.primary { color: #fff; }
-    header { background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 16px 20px; position: sticky; top: 0; z-index: 20; }
-    .header-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap;
-      align-items: center; justify-content: space-between; gap: 12px; }
-    .brand h1 { font-size: 1.3rem; font-weight: 800; }
-    .brand p { font-size: .82rem; color: var(--muted); }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .container { max-width: 1440px; margin: 22px auto 40px; padding: 0 20px; }
-    .banner { background: var(--accent-soft); border: 1px solid var(--border); border-radius: 12px;
-      padding: 13px 16px; margin-bottom: 16px; display: flex; flex-wrap: wrap;
-      justify-content: space-between; align-items: center; gap: 10px; font-size: .88rem; }
-    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
-    table { border-collapse: collapse; width: 100%; font-size: .86rem; white-space: nowrap; }
-    th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--border); }
-    th { position: sticky; top: 0; background: var(--surface-alt); cursor: pointer; user-select: none; }
-    th.sorted { color: var(--accent); }
-    td.company, th.company { text-align: left; white-space: normal; min-width: 190px; }
-    td.company a { font-weight: 700; text-decoration: none; }
-    .sub { display: block; font-size: .74rem; color: var(--muted); font-weight: 400; }
-    .nm { color: var(--muted); }
-    .tag { display: inline-block; font-size: .68rem; padding: 1px 6px; border-radius: 999px;
-      background: var(--warn-bg); color: var(--warn-text); margin-left: 6px; vertical-align: middle; }
-    .section-box { background: var(--surface-alt); border: 1px solid var(--border);
-      border-radius: 12px; padding: 13px 16px; margin-bottom: 12px; font-size: .9rem; }
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(2,6,17,.72);
-      z-index: 50; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 24px 14px; }
-    .modal-backdrop.open { display: flex; }
-    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      max-width: 980px; width: 100%; padding: 20px; }
-    .modal-head { display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-    .meta { color: var(--muted); font-size: .84rem; }
-    canvas#chart { width: 100%; height: 460px; background: var(--surface-alt);
-      border: 1px solid var(--border); border-radius: 12px; }
-    .legend { font-size: .8rem; color: var(--muted); margin: 8px 0 14px; }
-    footer { max-width: 1440px; margin: 0 auto; padding: 18px 20px 34px; display: flex;
-      flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: .82rem; color: var(--muted); }
-    details.method { margin-top: 18px; font-size: .88rem; }
-    details.method summary { cursor: pointer; font-weight: 700; }
-    details.method div { margin-top: 10px; color: var(--muted); }
-    details.method li { margin-left: 18px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:var(--sans); background:var(--bg); color:var(--ink);
+      line-height:1.5; min-height:100vh;
+      background-image:radial-gradient(ellipse 90% 480px at 50% -120px, var(--brass-soft), transparent 70%); }
+    a { color:var(--accent); }
+    ::selection { background:var(--brass); color:#14110b; }
+
+    /* ---- masthead ---- */
+    header { border-bottom:3px double var(--rule-strong); padding:22px 20px 14px; }
+    .header-inner { max-width:1440px; margin:0 auto; }
+    .kicker { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; text-transform:uppercase;
+      color:var(--muted); border-bottom:1px solid var(--rule); padding-bottom:8px; margin-bottom:12px; }
+    .kicker .bell { color:var(--brass); }
+    .masthead-row { display:flex; flex-wrap:wrap; align-items:flex-end;
+      justify-content:space-between; gap:14px; }
+    .brand h1 { font-family:var(--serif); font-weight:700; letter-spacing:-.01em;
+      font-size:clamp(2rem,5.2vw,3.4rem); line-height:1.02; }
+    .brand h1 .amp { color:var(--brass); font-style:italic; }
+    .brand .byline { margin-top:6px; font-family:var(--serif); font-style:italic;
+      font-size:.98rem; color:var(--muted); }
+    .brand .standfirst { margin-top:4px; font-size:.82rem; color:var(--muted); max-width:640px; }
+    .controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding-bottom:4px; }
+    button, input { font-family:var(--mono); font-size:.78rem; letter-spacing:.06em;
+      border:1px solid var(--rule-strong); border-radius:2px;
+      background:var(--paper); color:var(--ink); padding:9px 13px; cursor:pointer; }
+    button { text-transform:uppercase; }
+    button:hover { border-color:var(--brass); color:var(--brass); }
+    input[type="search"] { cursor:text; min-width:220px; text-transform:none; letter-spacing:0;
+      font-family:var(--sans); font-size:.88rem; }
+    input[type="search"]::placeholder { color:var(--faint); font-style:italic; }
+    button.primary { background:var(--brass); color:#1c1508; border-color:var(--brass); font-weight:700; }
+    button.primary:hover { color:#1c1508; filter:brightness(1.08); }
+
+    .container { max-width:1440px; margin:18px auto 40px; padding:0 20px; }
+
+    /* ---- ticker / coverage strip ---- */
+    .banner { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline;
+      gap:6px 18px; border-top:1px solid var(--rule-strong); border-bottom:1px solid var(--rule);
+      padding:9px 2px; margin-bottom:0; font-family:var(--mono); font-size:.8rem; }
+    .banner strong { color:var(--brass); font-weight:700; }
+    #countLabel { color:var(--muted); font-size:.74rem; letter-spacing:.04em; }
+
+    /* ---- ledger table with freeze panes ----
+       The wrap scrolls both ways; header row sticks to its top,
+       Rank + Company stick to its left, corners sit above both. */
+    .table-wrap { overflow:auto; max-height:calc(100dvh - 205px); min-height:380px;
+      background:var(--paper); border:1px solid var(--rule-strong); border-top:none;
+      scrollbar-color:var(--rule-strong) var(--paper); }
+    table { border-collapse:separate; border-spacing:0; width:100%;
+      font-size:.86rem; white-space:nowrap; }
+    th, td { padding:8px 11px; text-align:right;
+      border-bottom:1px solid var(--rule); border-right:1px solid var(--rule); border-right:1px solid color-mix(in srgb, var(--rule) 45%, transparent); }
+    td { font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:.84rem; }
+    tbody tr:nth-child(even) td { background:var(--row-alt); }
+    tbody tr:hover td { background:var(--brass-soft); }
+    thead th { position:sticky; top:0; z-index:3; background:var(--head-bg);
+      font-family:var(--mono); font-size:.68rem; font-weight:700; letter-spacing:.09em;
+      text-transform:uppercase; color:var(--muted); white-space:normal; vertical-align:bottom;
+      min-width:96px; cursor:pointer; user-select:none;
+      border-bottom:3px double var(--rule-strong); padding:10px 11px 8px; }
+    thead th:hover { color:var(--brass); }
+    thead th.sorted { color:var(--brass); box-shadow:inset 0 -3px 0 var(--brass); }
+    /* frozen columns */
+    th.rank, td.rank { position:sticky; left:0; z-index:2; width:var(--rank-w);
+      min-width:var(--rank-w); max-width:var(--rank-w); text-align:center; }
+    th.company, td.company { position:sticky; left:var(--rank-w); z-index:2;
+      width:var(--company-w); min-width:var(--company-w); max-width:var(--company-w);
+      text-align:left; white-space:normal;
+      border-right:2px solid var(--rule-strong);
+      box-shadow:10px 0 12px -10px var(--shadow); }
+    td.rank, td.company { background:var(--sticky-bg); }
+    tbody tr:nth-child(even) td.rank, tbody tr:nth-child(even) td.company { background:var(--sticky-alt); }
+    tbody tr:hover td.rank, tbody tr:hover td.company { background:var(--paper-alt); }
+    thead th.rank, thead th.company { z-index:4; background:var(--head-bg); }
+    td.rank { font-family:var(--serif); font-style:italic; font-size:1rem; color:var(--brass); }
+    td.company a { font-family:var(--serif); font-size:.98rem; font-weight:700;
+      color:var(--ink); text-decoration:none; }
+    td.company a:hover { color:var(--brass); text-decoration:underline; text-underline-offset:3px; }
+    .sub { display:block; font-family:var(--mono); font-size:.68rem; letter-spacing:.02em;
+      color:var(--faint); font-weight:400; margin-top:1px; }
+    .nm { color:var(--faint); }
+    .tag { display:inline-block; font-family:var(--mono); font-size:.62rem; letter-spacing:.06em;
+      text-transform:uppercase; padding:1px 6px; border:1px solid var(--rule-strong); border-radius:2px;
+      background:var(--warn-bg); color:var(--warn-text); margin-left:6px; vertical-align:middle; }
+    .freeze-hint { font-family:var(--mono); font-size:.7rem; color:var(--faint);
+      letter-spacing:.04em; padding:7px 2px 0; }
+
+    .section-box { border:1px solid var(--rule); border-left:3px solid var(--brass);
+      background:var(--paper); padding:13px 16px; margin-bottom:12px; font-size:.9rem; }
+    .modal-backdrop { display:none; position:fixed; inset:0; background:rgba(10,8,4,.78);
+      z-index:50; align-items:flex-start; justify-content:center; overflow-y:auto; padding:24px 14px; }
+    .modal-backdrop.open { display:flex; }
+    .modal { background:var(--paper); color:var(--ink); border:1px solid var(--rule-strong);
+      outline:3px double var(--rule); outline-offset:-8px;
+      max-width:980px; width:100%; padding:26px 28px; }
+    .modal-head { display:flex; justify-content:space-between; align-items:flex-start;
+      gap:12px; margin-bottom:6px; flex-wrap:wrap;
+      border-bottom:3px double var(--rule-strong); padding-bottom:12px; }
+    .modal-head h2 { font-family:var(--serif); font-size:1.9rem; line-height:1.1; }
+    .meta { color:var(--muted); font-family:var(--mono); font-size:.76rem; margin-top:4px; }
+    canvas#chart { width:100%; height:460px; background:var(--paper-alt);
+      border:1px solid var(--rule); margin-top:14px; }
+    .legend { font-size:.8rem; color:var(--muted); margin:8px 0 14px; font-family:var(--serif); font-style:italic; }
+    footer { max-width:1440px; margin:0 auto; padding:16px 20px 36px;
+      border-top:3px double var(--rule-strong);
+      display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;
+      font-size:.82rem; color:var(--muted); }
+    footer .colophon { font-family:var(--serif); font-style:italic; }
+    details.method { margin-top:20px; font-size:.9rem; }
+    details.method summary { cursor:pointer; font-family:var(--serif); font-size:1.05rem; font-weight:700; }
+    details.method summary:hover { color:var(--brass); }
+    details.method div { margin-top:10px; color:var(--muted); max-width:860px; }
+    details.method li { margin-left:18px; margin-bottom:5px; }
+    @media (max-width:640px) {
+      :root { --rank-w:42px; --company-w:138px; }
+      header { padding:16px 14px 12px; }
+      .container { padding:0 10px; }
+      .table-wrap { max-height:calc(100dvh - 230px); }
+      input[type="search"] { min-width:0; flex:1 1 150px; }
+      .controls { width:100%; }
+      th, td { padding:7px 8px; }
+      thead th { min-width:84px; }
+      td.company a { font-size:.9rem; }
+      .modal { padding:20px 16px; }
+      canvas#chart { height:340px; }
+    }
   </style>
 </head>
 <body class="dark">
   <header>
     <div class="header-inner">
-      <div class="brand">
-        <h1>Market Close Screener — Created by Aalok Rajyaguru</h1>
-        <p>Main-board BSE &amp; NSE below Nifty 500 / BSE 500 • No SME • No banks, NBFCs or insurance • Updated weekdays after close</p>
+      <div class="kicker">
+        <span><span class="bell">●</span> After the closing bell</span>
+        <span>BSE &amp; NSE &middot; Main board only</span>
+        <span>Weekday edition</span>
       </div>
-      <div class="controls">
-        <input id="searchInput" type="search" placeholder="Search company or symbol..." />
-        <button id="getAppBtn" type="button" onclick="openAppGuide()">Get the App</button>
-        <button id="themeToggle" type="button">Light Mode</button>
+      <div class="masthead-row">
+        <div class="brand">
+          <h1>The Market Close <span class="amp">Ledger</span></h1>
+          <p class="byline">Market Close Screener — created by Aalok Rajyaguru</p>
+          <p class="standfirst">Every main-board BSE &amp; NSE company below the Nifty 500 / BSE 500 — no SME, no banks, NBFCs or insurance — ranked by what you pay for a rupee of average earnings and cash flow.</p>
+        </div>
+        <div class="controls">
+          <input id="searchInput" type="search" placeholder="Search company or symbol…" />
+          <button id="getAppBtn" type="button" onclick="openAppGuide()">Get the App</button>
+          <button id="themeToggle" type="button">Newsprint</button>
+        </div>
       </div>
     </div>
   </header>
@@ -101,6 +198,7 @@
         <tbody id="bodyRows"></tbody>
       </table>
     </div>
+    <p class="freeze-hint">❄ Rank &amp; Company stay frozen while you scroll — tap any column heading to re-rank.</p>
     <details class="method">
       <summary>How the rankings work (methodology &amp; disclosures)</summary>
       <div>
@@ -153,7 +251,7 @@
   </div>
 
   <footer>
-    <div><strong>Market Close Screener</strong> — Created by Aalok Rajyaguru</div>
+    <div class="colophon"><strong>The Market Close Ledger</strong> — Market Close Screener, created by Aalok Rajyaguru</div>
     <div>BSE, NSE &amp; SEBI public data reference only. Not investment advice. Always verify official exchange filings before trading.</div>
   </footer>
 
@@ -190,10 +288,10 @@
       const btn = document.getElementById("themeToggle");
       if (saved === "light") {
         document.body.classList.remove("dark"); document.body.classList.add("light");
-        btn.textContent = "Dark Mode";
+        btn.textContent = "Ink (dark)";
       } else {
         document.body.classList.add("dark"); document.body.classList.remove("light");
-        btn.textContent = "Light Mode";
+        btn.textContent = "Newsprint";
       }
     }
     document.getElementById("themeToggle").addEventListener("click", () => {
@@ -201,7 +299,7 @@
       document.body.classList.toggle("light", toLight);
       document.body.classList.toggle("dark", !toLight);
       localStorage.setItem("mcs_theme", toLight ? "light" : "dark");
-      document.getElementById("themeToggle").textContent = toLight ? "Dark Mode" : "Light Mode";
+      document.getElementById("themeToggle").textContent = toLight ? "Ink (dark)" : "Newsprint";
     });
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -227,7 +325,7 @@
 
     function renderHead() {
       document.getElementById("headRow").innerHTML = COLUMNS.map(c =>
-        `<th class="${c.company ? "company" : ""} ${sortKey === c.key ? "sorted" : ""}"
+        `<th class="${c.company ? "company" : c.key === "rank" ? "rank" : ""} ${sortKey === c.key ? "sorted" : ""}"
              ${c.sortable === false ? "" : `onclick="setSort('${c.key}')"`}>${c.label}${sortKey === c.key ? " ▾" : ""}</th>`).join("");
     }
     function setSort(key) { sortKey = key; render(); }
@@ -253,7 +351,7 @@
         const ranked = val(c, sortKey) != null;
         if (ranked) rank += 1;
         const cells = COLUMNS.map(colDef => {
-          if (colDef.key === "rank") return `<td>${ranked ? rank : '<span class="nm">—</span>'}</td>`;
+          if (colDef.key === "rank") return `<td class="rank">${ranked ? rank : '<span class="nm">—</span>'}</td>`;
           if (colDef.company) return `<td class="company"><a href="#company/${c.isin}">${c.name || c.isin}</a>` +
             `${c.standalone_only ? '<span class="tag">standalone</span>' : ""}` +
             `<span class="sub">${[c.symbol, c.bse_code, c.listed_on, c.industry].filter(Boolean).join(" • ")}</span></td>`;
@@ -304,8 +402,8 @@
       const W = canvas.width, H = canvas.height, padL = 64, padR = 14, padT = 16, padB = 34;
       const monthly = (c.monthly || []).filter(m => m.high > 0 && m.low > 0);
       const dark = !document.body.classList.contains("light");
-      const ink = dark ? "#f1f5f9" : "#0f172a", muted = dark ? "#94a3b8" : "#475569";
-      const accent = dark ? "#14b8a6" : "#0f766e";
+      const ink = dark ? "#f2e9d8" : "#211a0e", muted = dark ? "#b3a586" : "#6d5f43";
+      const accent = dark ? "#9db380" : "#4c6428";
       ctx.clearRect(0, 0, W, H);
       const legend = document.getElementById("chartLegend");
       if (monthly.length < 2) {
@@ -327,7 +425,7 @@
         [1, 2, 5].forEach(mult => {
           const v = mult * Math.pow(10, p);
           if (Math.log10(v) < lo || Math.log10(v) > hi) return;
-          ctx.strokeStyle = dark ? "rgba(148,163,184,.18)" : "rgba(71,85,105,.18)";
+          ctx.strokeStyle = dark ? "rgba(217,164,65,.16)" : "rgba(138,90,18,.16)";
           ctx.beginPath(); ctx.moveTo(padL, y(v)); ctx.lineTo(W - padR, y(v)); ctx.stroke();
           ctx.fillStyle = muted; ctx.fillText("₹" + v.toLocaleString("en-IN"), 8, y(v) + 4);
         });
@@ -345,7 +443,7 @@
       });
       ctx.stroke();
       // valuation line: PAT x own median multiple, per share
-      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2; ctx.beginPath(); started = false;
+      ctx.strokeStyle = dark ? "#d9a441" : "#8a5a12"; ctx.lineWidth = 2; ctx.beginPath(); started = false;
       monthly.forEach((m, i) => {
         const v = vline[m.month]; if (!v) return;
         if (!started) { ctx.moveTo(x(i), y(v)); started = true; } else ctx.lineTo(x(i), y(v));
@@ -367,7 +465,7 @@
       const lastLabel = monthly[monthly.length - 1].month;
       ctx.fillText(lastLabel, W - padR - ctx.measureText(lastLabel).width, H - 12);
       legend.innerHTML = "Monthly high–low bars (log scale) • <span style='color:" + accent +
-        "'>12-month moving average</span> • <span style='color:#f59e0b'>valuation line: total PAT ex-exceptional × own median multiple" +
+        "'>12-month moving average</span> • <span style='color:" + (dark ? "#d9a441" : "#8a5a12") + "'>valuation line: total PAT ex-exceptional × own median multiple" +
         (c.median_multiple ? " (" + c.median_multiple.toFixed(1) + "×)" : "") +
         ", per share — above price = cheap vs own history</span> • dotted: relative strength vs Nifty 500. Prices unadjusted in v1.";
     }

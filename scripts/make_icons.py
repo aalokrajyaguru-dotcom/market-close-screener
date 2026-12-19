@@ -7,7 +7,7 @@ import pathlib, struct, zlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def png(size):
-    # dark rounded-square-ish background, teal bars, white polyline (approx)
+    # warm-ink background, brass bars, cream polyline (approx)
     px = bytearray()
     bars = [(0.25, 0.41, 0.64), (0.50, 0.29, 0.70), (0.75, 0.21, 0.59)]
     line = [(0.19, 0.70), (0.44, 0.53), (0.69, 0.59), (0.84, 0.33)]
@@ -23,12 +23,12 @@ def png(size):
         px.append(0)
         for i in range(size):
             x, y = i / size, j / size
-            r, g, b = 0x0b, 0x11, 0x20
+            r, g, b = 0x14, 0x11, 0x0b
             for bx, top, bot in bars:
                 if abs(x - bx) < 0.028 and top < y < bot:
-                    r, g, b = 0x14, 0xb8, 0xa6
+                    r, g, b = 0xd9, 0xa4, 0x41
             if near_line(x, y):
-                r, g, b = 0xf1, 0xf5, 0xf9
+                r, g, b = 0xf2, 0xe9, 0xd8
             px += bytes((r, g, b, 255))
     def chunk(tag, data):
         c = struct.pack(">I", len(data)) + tag + data
