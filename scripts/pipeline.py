@@ -263,11 +263,36 @@ def build_site_data(session=None):
     for r in rows:
         if r.get("symbol") in ctx["corporate_actions_by_symbol"]:
             ca_by_isin[r["isin"]] = ctx["corporate_actions_by_symbol"][r["symbol"]]
-    report = validate_mod.validate(
-        payload, ctx["fundamentals"], universe=ctx["universe"],
-        exclusions=ctx["exclusions"], daily=daily, nse_mcap=mcap,
-        nse_mcap_stats=mcap_stats, index_isins=ctx["index_isins"],
-        index_bse_codes=ctx["index_bse_codes"], corporate_actions=ca_by_isin)
+    # Quarantine loop: a company-level hard failure (stale share count,
+    # mcap divergence, universe-rule hit, ...) drops that one row and
+    # revalidates, instead of blocking publication of every other
+    # company and losing the whole backfill chunk (observed
+    # 2026-12-19). Global failures (mcap file missing, stale prices,
+    # coverage miscount) still block everything. Quarantined rows are
+    # listed in validation.json; their fundamentals stay on disk and
+    # they re-enter automatically once the data passes.
+    quarantined = []
+    for _round in range(6):
+        payload["companies"] = rows
+        payload["coverage_count"] = validate_mod.coverage_of(rows)
+        report = validate_mod.validate(
+            payload, ctx["fundamentals"], universe=ctx["universe"],
+            exclusions=ctx["exclusions"], daily=daily, nse_mcap=mcap,
+            nse_mcap_stats=mcap_stats, index_isins=ctx["index_isins"],
+            index_bse_codes=ctx["index_bse_codes"], corporate_actions=ca_by_isin)
+        bad = {f["isin"] for f in report["failures"] if f.get("isin")}
+        if report["ok"] or not bad:
+            break
+        quarantined += [{"isin": r["isin"], "name": r.get("name"),
+                         "reasons": [f["message"] for f in report["failures"]
+                                     if f.get("isin") == r["isin"]]}
+                        for r in rows if r["isin"] in bad]
+        rows = [r for r in rows if r["isin"] not in bad]
+        details = {k: v for k, v in details.items() if k not in bad}
+        print(f"quarantined {len(bad)} companies failing validation; "
+              f"{len(rows)} rows remain", flush=True)
+    report["quarantined"] = quarantined
+    report["quarantined_count"] = len(quarantined)
     save_json(DATA / "validation.json", report)
     validate_mod.print_report(report)
     if not report["ok"]:
@@ -295,11 +320,36 @@ def cmd_validate(_):
     ca_by_isin = {r["isin"]: ctx["corporate_actions_by_symbol"][r["symbol"]]
                   for r in payload.get("companies", [])
                   if r.get("symbol") in ctx["corporate_actions_by_symbol"]}
-    report = validate_mod.validate(
-        payload, ctx["fundamentals"], universe=ctx["universe"],
-        exclusions=ctx["exclusions"], daily=daily, nse_mcap=mcap,
-        nse_mcap_stats=mcap_stats, index_isins=ctx["index_isins"],
-        index_bse_codes=ctx["index_bse_codes"], corporate_actions=ca_by_isin)
+    # Quarantine loop: a company-level hard failure (stale share count,
+    # mcap divergence, universe-rule hit, ...) drops that one row and
+    # revalidates, instead of blocking publication of every other
+    # company and losing the whole backfill chunk (observed
+    # 2026-12-19). Global failures (mcap file missing, stale prices,
+    # coverage miscount) still block everything. Quarantined rows are
+    # listed in validation.json; their fundamentals stay on disk and
+    # they re-enter automatically once the data passes.
+    quarantined = []
+    for _round in range(6):
+        payload["companies"] = rows
+        payload["coverage_count"] = validate_mod.coverage_of(rows)
+        report = validate_mod.validate(
+            payload, ctx["fundamentals"], universe=ctx["universe"],
+            exclusions=ctx["exclusions"], daily=daily, nse_mcap=mcap,
+            nse_mcap_stats=mcap_stats, index_isins=ctx["index_isins"],
+            index_bse_codes=ctx["index_bse_codes"], corporate_actions=ca_by_isin)
+        bad = {f["isin"] for f in report["failures"] if f.get("isin")}
+        if report["ok"] or not bad:
+            break
+        quarantined += [{"isin": r["isin"], "name": r.get("name"),
+                         "reasons": [f["message"] for f in report["failures"]
+                                     if f.get("isin") == r["isin"]]}
+                        for r in rows if r["isin"] in bad]
+        rows = [r for r in rows if r["isin"] not in bad]
+        details = {k: v for k, v in details.items() if k not in bad}
+        print(f"quarantined {len(bad)} companies failing validation; "
+              f"{len(rows)} rows remain", flush=True)
+    report["quarantined"] = quarantined
+    report["quarantined_count"] = len(quarantined)
     save_json(DATA / "validation.json", report)
     validate_mod.print_report(report)
     if not report["ok"]:
@@ -308,6 +358,18 @@ def cmd_validate(_):
 def cmd_daily(_):
     try:
         build_site_data()
+    except SystemExit:
+        # In CI, do not fail the job on a validation block: the commit
+        # step must still run so fetched fundamentals/state and the
+        # validation report persist (otherwise every blocked run loses
+        # its whole backfill chunk). screener.json is NOT updated, so
+        # the previous good data stays live; validation.json shows
+        # ok:false. Locally, keep failing loudly.
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print("VALIDATION BLOCKED publication; keeping previous "
+                  "screener.json, committing progress + report instead")
+        else:
+            raise
     finally:
         clear_cache_in_ci()
 

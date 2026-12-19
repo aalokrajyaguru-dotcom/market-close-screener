@@ -131,8 +131,11 @@ def validate(payload, fundamentals, universe=None, exclusions=None,
     """
     failures, warnings, checks = [], [], []
 
-    def fail(check, msg):
-        failures.append({"check": check, "message": msg})
+    def fail(check, msg, isin=None):
+        entry = {"check": check, "message": msg}
+        if isin:
+            entry["isin"] = isin
+        failures.append(entry)
 
     def warn(check, msg):
         warnings.append({"check": check, "message": msg})
@@ -195,8 +198,11 @@ def validate(payload, fundamentals, universe=None, exclusions=None,
     index_isins = index_isins or set()
     index_bse_codes = index_bse_codes or set()
 
+    _base_fail = fail
     for r in rows:
         isin, name = r.get("isin"), r.get("name") or r.get("isin")
+        def fail(check, msg, _isin=isin):  # noqa: F811
+            _base_fail(check, msg, isin=_isin)
         rec = fundamentals.get(isin) or {}
         years = {int(fy): y for fy, y in (rec.get("years") or {}).items()}
         price, shares = r.get("price"), r.get("shares")
@@ -231,7 +237,9 @@ def validate(payload, fundamentals, universe=None, exclusions=None,
         # 7. Market cap consistency: mcap = price x shares
         if price and shares and mcap:
             implied = price * shares
-            if not _close(implied, mcap, tol=0.002):
+            # mcap_cr is rounded to 0.1cr; allow that rounding for
+            # small caps (0.05cr on a Rs10cr mcap is already 0.5%).
+            if not _close(implied, mcap, tol=max(0.002, 0.06 / mcap_cr)):
                 fail("mcap_consistency",
                      f"{name}: price x shares = Rs{implied/1e7:,.1f}cr but "
                      f"published mcap Rs{mcap_cr:,.1f}cr")
