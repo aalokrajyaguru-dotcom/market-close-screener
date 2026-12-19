@@ -9,7 +9,7 @@
 # bhavcopies exist (they publish ~16:30-16:40 IST).
 #
 # Each run: refresh universe (cheap), backfill fundamentals for the next
-# chunk of companies (resumable; ~120/run), aggregate the last 10 days of
+# chunk of companies (resumable; parallel, 32-min budget/run), aggregate the last 10 days of
 # monthly prices, rebuild site data, generate PWA icons if missing, and
 # commit data back to main. GitHub Pages serves the repo root.
 
@@ -20,7 +20,7 @@ on:
     inputs:
       backfill_chunk:
         description: "Companies to backfill fundamentals for"
-        default: "120"
+        default: "600"
       price_from:
         description: "Monthly price aggregation start (YYYY-MM-DD, blank = last 10 days)"
         default: ""
@@ -67,6 +67,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- ':!data/cache'
+          git add -A -- ':!data/cache'  # data/cache must NOT be gitignored or this exits 1
           git commit -m "Daily screener update $(date +%F) [skip ci]" || echo "nothing to commit"
           git push

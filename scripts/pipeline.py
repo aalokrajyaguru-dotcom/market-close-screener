@@ -23,7 +23,7 @@ Fundamentals refresh quarterly/on filing via backfill --refresh-stale.
 import argparse, json, os, pathlib, sys, time
 from datetime import date, timedelta
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from common import DATA, load_json, save_json
+from common import DATA, load_json, save_json, clear_cache_in_ci
 from metrics import compute_metrics, valuation_line
 import fetchers, prices as prices_mod
 import validate as validate_mod
@@ -61,7 +61,10 @@ def fetch_company(c):
     years, ar_links, meta, notes = {}, [], {}, []
     if c.get("nse_symbol"):
         years, ar_links = fetchers.fetch_nse_company(c["nse_symbol"])
-    if (not years or c.get("listed_on") == "BSE-only") and c.get("bse_code"):
+    # BSE PDF fallback is slow and rarely parses; reserve it for
+    # BSE-only companies. Dual-listed names with an NSE miss retry
+    # NSE on a later run instead of burning minutes on PDFs.
+    if c.get("listed_on") == "BSE-only" and c.get("bse_code"):
         byears, meta, bar, bnotes = fetchers.bse_company(c["bse_code"])
         notes += bnotes
         for fy, y in byears.items():
@@ -99,40 +102,71 @@ def cmd_backfill(args):
     todo.sort(key=lambda c: c.get("listed_on") == "BSE-only")
     # Time-box the chunk: the Actions job has a 55-minute limit and only
     # commits at the end, so an over-long backfill loses ALL its progress
-    # when the job is killed (observed 2026-12-18: two runs timed out at
-    # 55m with no commit). Stop starting new companies once the budget is
-    # spent, leaving time for prices/daily/commit in the same job.
+    # when the job is killed (observed 2026-12-18). Stop starting new
+    # companies once the budget is spent, leaving time for
+    # prices/daily/commit in the same job.
     budget_min = getattr(args, "budget_min", None)
     if budget_min is None:
-        budget_min = float(os.environ.get("BACKFILL_BUDGET_MIN", "30"))
+        budget_min = float(os.environ.get("BACKFILL_BUDGET_MIN", "32"))
+    # The workflow's default chunk (120) was sized for serial fetching;
+    # with parallel workers the budget, not the chunk, is the limiter.
+    chunk = args.chunk
+    if chunk <= 120:
+        chunk = int(os.environ.get("BACKFILL_CHUNK", "600"))
+    workers = int(os.environ.get("BACKFILL_WORKERS", "6"))
     started = time.monotonic()
+    deadline = started + budget_min * 60
     done = attempted = 0
-    for c in todo[:args.chunk]:
-        if attempted and (time.monotonic() - started) / 60 >= budget_min:
-            print(f"backfill budget {budget_min:g} min spent after "
-                  f"{attempted} companies; stopping chunk early so the "
-                  f"job can publish and commit")
-            break
-        attempted += 1
-        try:
-            rec = fetch_company(c)
-            ok = len(rec["years"]) >= 3
-            print(c["isin"], c.get("name"), "years", sorted(rec["years"]), "OK" if ok else "THIN")
-            if not ok:
-                raise RuntimeError(f"only {len(rec['years'])} years")
-            done += 1
-        except Exception as e:
-            f = failed.setdefault(c["isin"], {"attempts": 0})
-            f["attempts"] += 1
-            f["error"] = str(e)[:200]
-            print(c["isin"], c.get("name"), "FAILED", e)
-        # Persist failure state as we go, not only at the end.
-        state["fundamentals_failed"] = failed
-        save_json(DATA / "state.json", state)
+    from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+    queue = list(todo[:chunk])
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        inflight = {}
+        def submit_next():
+            if queue and time.monotonic() < deadline:
+                c = queue.pop(0)
+                inflight[pool.submit(fetch_company, c)] = c
+                return True
+            return False
+        for _ in range(workers):
+            submit_next()
+        while inflight:
+            finished, _ = wait(inflight, timeout=5,
+                               return_when=FIRST_COMPLETED)
+            for fut in finished:
+                c = inflight.pop(fut)
+                attempted += 1
+                try:
+                    rec = fut.result()
+                    ok = len(rec["years"]) >= 3
+                    print(c["isin"], c.get("name"), "years",
+                          sorted(rec["years"]), "OK" if ok else "THIN",
+                          flush=True)
+                    if not ok:
+                        # Remove the thin file or todo would treat the
+                        # company as done forever and never retry it.
+                        (DATA / "fundamentals" / f"{c['isin']}.json").unlink(
+                            missing_ok=True)
+                        raise RuntimeError(f"only {len(rec['years'])} years")
+                    done += 1
+                except Exception as e:
+                    f = failed.setdefault(c["isin"], {"attempts": 0})
+                    f["attempts"] += 1
+                    f["error"] = str(e)[:200]
+                    print(c["isin"], c.get("name"), "FAILED", e, flush=True)
+                # Persist failure state as we go, not only at the end.
+                state["fundamentals_failed"] = failed
+                save_json(DATA / "state.json", state)
+                submit_next()
+            if time.monotonic() >= deadline and queue:
+                print(f"backfill budget {budget_min:g} min spent; "
+                      f"{len(queue)} queued companies deferred to next run",
+                      flush=True)
+                queue.clear()
     remaining = len(todo) - attempted
     elapsed = (time.monotonic() - started) / 60
-    print(f"backfilled {done} of {attempted} attempted in {elapsed:.1f} min; "
-          f"remaining todo ~{remaining}; failed tracked {len(failed)}")
+    print(f"backfilled {done} of {attempted} attempted in {elapsed:.1f} min "
+          f"({workers} workers); remaining todo ~{remaining}; "
+          f"failed tracked {len(failed)}")
 
 def cmd_prices(args):
     start = date.fromisoformat(args.from_date)
@@ -272,7 +306,10 @@ def cmd_validate(_):
         raise SystemExit(1)
 
 def cmd_daily(_):
-    build_site_data()
+    try:
+        build_site_data()
+    finally:
+        clear_cache_in_ci()
 
 def cmd_build_data(_):
     build_site_data()
@@ -299,7 +336,7 @@ if __name__ == "__main__":
     p = sub.add_parser("backfill"); p.add_argument("--chunk", type=int, default=120)
     p.add_argument("--budget-min", type=float, default=None,
                    help="stop starting new companies after this many minutes "
-                        "(default: $BACKFILL_BUDGET_MIN or 30)")
+                        "(default: $BACKFILL_BUDGET_MIN or 35)")
     p.set_defaults(fn=cmd_backfill)
     p = sub.add_parser("prices"); p.add_argument("--from", dest="from_date", required=True)
     p.add_argument("--to", dest="to_date", required=True); p.add_argument("--isins", default="")

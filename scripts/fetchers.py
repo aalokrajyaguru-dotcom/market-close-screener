@@ -26,7 +26,12 @@ def nse_annual_filings(symbol):
             rows.append({"fy": fy, "basis": r.get("consolidated"),
                          "xbrl_url": r["xbrl"], "filing_date": r.get("filingDate"),
                          "source": "NSE legacy results"})
-    for page in (1, 2, 3):
+    # Integrated filing is only needed when legacy lacks recent years
+    # (it carries the newest annual filing first); skip it otherwise
+    # to save a request per company during backfill.
+    legacy_years = {r["fy"] for r in rows if r["fy"]}
+    pages = (1, 2, 3) if not legacy_years or max(legacy_years) < 2026 else ()
+    for page in pages:
         data, st = get_json("https://www.nseindia.com/api/integrated-filing-results",
                             params={"index": "equities", "symbol": symbol, "page": page, "size": 50},
                             referer="https://www.nseindia.com/companies-listing/corporate-filings-integrated-filing",
@@ -104,21 +109,29 @@ BSE_HEADERS = {
     "sec-ch-ua": '"Chromium";v="131", "Not-A.Brand";v="24"',
     "sec-ch-ua-mobile": "?0", "sec-ch-ua-platform": '"Windows"',
 }
-_bse_session = None
+import threading as _threading
+_bse_local = _threading.local()
 def bse_get(url, params=None):
-    global _bse_session
     import requests
-    if _bse_session is None:
-        _bse_session = requests.Session()
-        _bse_session.headers.update(BSE_HEADERS)
+    sess = getattr(_bse_local, "session", None)
+    if sess is None:
+        sess = requests.Session()
+        sess.headers.update(BSE_HEADERS)
+        _bse_local.session = sess
     import time as _time
     r = None
-    for attempt in range(4):
-        pace(1.4)
-        r = _bse_session.get(url, params=params, timeout=40)
-        if r.status_code == 200:
+    for attempt in range(3):
+        pace(0.7)
+        try:
+            r = sess.get(url, params=params, timeout=30)
+        except requests.RequestException:
+            r = None
+        if r is not None and r.status_code == 200:
             return r
-        _time.sleep(3 * (attempt + 1))
+        if attempt < 2:
+            _time.sleep(2 * (attempt + 1))
+    if r is None:
+        raise RuntimeError("BSE request failed (network)")
     return r
 
 def bse_announcements(scripcode, category, subcategory, year):
@@ -211,7 +224,7 @@ def parse_results_pdf(pdf_bytes, fy):
         out["equity"] = equity
     return out
 
-def bse_company(scripcode, fys=range(2021, 2027)):
+def bse_company(scripcode, fys=range(2021, 2027), include_ar=False):
     """Returns (years, meta, annual_report_links, notes). meta may carry
     Industry/shares. Annual PDF links are recorded in notes/meta even
     when parsing fails, so backfill QA can revisit them."""
@@ -265,7 +278,11 @@ def bse_company(scripcode, fys=range(2021, 2027)):
                 notes.append(f"FY{fy} annual PDF unparsed ({url})")
             except Exception as e:
                 notes.append(f"FY{fy} annual PDF failed: {e}")
-    for year in range(2024, __import__('datetime').date.today().year + 1):
+    # Annual-report link search costs one announcement query per year;
+    # deferred during backfill (include_ar=False) so fundamentals land
+    # first. Links can be filled by a later refresh pass.
+    for year in (range(2024, __import__('datetime').date.today().year + 1)
+                 if include_ar else ()):
         try:
             rows = bse_announcements(scripcode, "Others", "Reg. 34 (1) Annual Report", year)
         except Exception as e:

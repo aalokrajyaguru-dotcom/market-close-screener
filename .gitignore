@@ -1,3 +1,7 @@
-data/cache/
+# NOTE: do NOT gitignore data/cache/. The workflow commit step runs
+# `git add -A -- ':!data/cache'`, and git exits 1 when an exclusion
+# pathspec matches an ignored path (observed 2026-12-18: a good run
+# published nothing). The exclusion alone keeps cache out of commits;
+# the pipeline also clears the cache at the end of CI daily runs.
 __pycache__/
 *.pyc
