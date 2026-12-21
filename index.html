@@ -146,7 +146,7 @@
       margin:8px 0 14px; font-family:var(--serif); font-style:italic; }
     .legend .sw { display:inline-block; width:18px; height:0; vertical-align:middle;
       margin-right:6px; border-top:3px solid var(--ink); }
-    .legend .sw.earn { border-top-color:var(--up); }
+    .legend .sw.earn { height:11px; border:1px solid var(--up); background:var(--up); opacity:.75; }
     .legend .sw.medpe { border-top-color:var(--brass); }
     .legend .chip { cursor:pointer; border:1px solid var(--rule); border-radius:20px;
       padding:2px 10px 3px; font-style:normal; font-family:var(--mono); font-size:.72rem;
@@ -222,7 +222,7 @@
           <li><strong>PAT ex-exceptional</strong> subtracts the exceptional item pre-tax (filings disclose no tax-on-exceptional split).</li>
           <li><strong>NM</strong> = not meaningful: the average for that column is zero/negative (or history is incomplete), so the company is unranked in that column only and sinks to the bottom when sorted by it.</li>
           <li>Universe: main-board NSE+BSE, no SME, excluding Nifty 500 and BSE 500 constituents, minimum 3 years listed, excluding banks/NBFCs/insurance (AMCs and brokers included). Dual-listed companies appear once, NSE price preferred. Standalone-only filers are included and flagged.</li>
-          <li>Company graph (Screener.in-style): three series on one ₹-crore log axis — <strong>Market Cap</strong> (monthly close × current share count), <strong>Earnings</strong> (annual total PAT ex-exceptional, smoothed between financial years) and <strong>Median PE fair value</strong> (smoothed earnings × one constant median PE multiple since listing). Vertical gaps are multiples: market cap below the fair-value line means cheaper than its own median PE; equal slopes mean earnings and market cap grew at the same rate. Legend chips toggle series; tap/drag reads a month. History backfills backwards from Jan 2024 in chunks each weekday run towards listing; prices unadjusted for splits/bonus in v1, and historical market cap uses today's share count, so buybacks/dilution are not reflected in old points.</li>
+          <li>Company graph (Screener.in-style): three series on one ₹-crore log axis — <strong>Market Cap</strong> (monthly close × current share count), <strong>Earnings (PAT bars)</strong> (one bar per financial year = that year's total PAT ex-exceptional, spanning Apr–Mar, with a smoothed earnings line through them) and <strong>Median PE fair value</strong> (smoothed earnings × one constant median PE multiple since listing). Vertical gaps are multiples: market cap below the fair-value line means cheaper than its own median PE; equal slopes mean earnings and market cap grew at the same rate. Legend chips toggle series; tap/drag reads a month. History backfills backwards from Jan 2024 in chunks each weekday run towards listing; prices unadjusted for splits/bonus in v1, and historical market cap uses today's share count, so buybacks/dilution are not reflected in old points.</li>
           <li>Data: BSE, NSE and SEBI public filings only. Prices/market cap refresh each weekday evening; fundamentals refresh when new annual filings appear. Coverage fills in chunk by chunk during backfill — the banner shows how many companies currently have data.</li>
         </ul>
       </div>
@@ -239,7 +239,7 @@
         <button type="button" onclick="closeCompany()">Close (Esc)</button>
       </div>
       <canvas id="chart" role="img"
-        aria-label="Growth chart: market cap, earnings (PAT) and median PE lines on a logarithmic rupee-crore axis"></canvas>
+        aria-label="Growth chart: market cap line, annual earnings (PAT) bars with smoothed earnings line, and median PE fair value line on a logarithmic rupee-crore axis"></canvas>
       <div class="chart-readout" id="chartReadout"></div>
       <div class="legend" id="chartLegend"></div>
       <div class="section-box" id="companyStats"></div>
@@ -417,8 +417,10 @@
        Three series on ONE ₹-crore log axis, like Screener's price / PE /
        median-PE view but in market-cap terms:
          1. Market Cap   — monthly close x shares (cream line)
-         2. Earnings     — annual total PAT ex-exceptional, smoothed
-                            between FY-end points (green line, no steps)
+         2. Earnings     — one BAR per financial year: height = that
+                            FY's total PAT ex-exceptional (1-yr earnings),
+                            spanning Apr-Mar, plus a smoothed green line
+                            through FY-end points (no steps)
          3. Median PE    — ONE constant median multiple since listing;
                             fair value = smoothed earnings x that multiple
                             (brass line, parallel to earnings on log scale)
@@ -444,7 +446,7 @@
       const dark = !document.body.classList.contains("light");
       const ink = dark ? "#f2e9d8" : "#211a0e", muted = dark ? "#b3a586" : "#6d5f43";
       const faint = dark ? "#8a7c5f" : "#97855f", brass = dark ? "#d9a441" : "#8a5a12";
-      const sage = dark ? "#9db380" : "#4c6428";
+      const sage = dark ? "#9db380" : "#4c6428", rust = dark ? "#c96f4a" : "#a34a24";
       const grid = dark ? "rgba(217,164,65,.14)" : "rgba(138,90,18,.15)";
       const gridStrong = dark ? "rgba(217,164,65,.34)" : "rgba(138,90,18,.38)";
       const yearRule = dark ? "rgba(242,233,216,.13)" : "rgba(33,26,14,.14)";
@@ -582,6 +584,49 @@
         return [x(p.month), pat ? y(pat.v * scale) : null];
       });
 
+
+      // Earnings BARS: one bar per financial year, height = that FY's
+      // total PAT ex-exceptional (1-year earnings), spanning Apr-Mar
+      // on the same log axis. Drawn first so lines glide over them.
+      if (!chartHidden.has("pat") && (patFys.length || negFys.length)) {
+        const plotBottom = padT + plotH;
+        fys.forEach(fy => {
+          const tA = monthIndex((fy - 1) + "-04"), tB = monthIndex(fy + "-03");
+          if (tB < t0 || tA > t1) return;
+          const bx0 = Math.max(padL, xT(tA) - monthW / 2);
+          const bx1 = Math.min(W - padR, xT(tB) + monthW / 2);
+          const gap = Math.min(3, (bx1 - bx0) * 0.09);
+          const bx = bx0 + gap, bw = Math.max(2, bx1 - bx0 - gap * 2);
+          const v = patOf(fy);
+          ctx.font = "700 9px ui-monospace, Menlo, monospace"; ctx.textAlign = "center";
+          if (v > 0) {
+            if (!showPat) return;
+            const by = y(v);
+            ctx.fillStyle = dark ? "rgba(157,179,128,.42)" : "rgba(76,100,40,.34)";
+            ctx.fillRect(bx, by, bw, plotBottom - by);
+            ctx.strokeStyle = sage; ctx.lineWidth = 1.4;
+            ctx.strokeRect(bx, by, bw, plotBottom - by);
+            if (bw >= 17) { // value above bar, FY inside foot of bar
+              ctx.fillStyle = sage;
+              ctx.fillText(Math.round(v).toLocaleString("en-IN"), bx + bw / 2, by - 4);
+              ctx.fillText("FY" + String(fy).slice(2), bx + bw / 2, plotBottom - 5);
+            }
+          } else {
+            // PAT <= 0 cannot sit on a log axis: rust block at the foot
+            // of the FY span, named here and in the legend/readout.
+            ctx.fillStyle = dark ? "rgba(201,111,74,.55)" : "rgba(163,74,36,.45)";
+            ctx.fillRect(bx, plotBottom - 16, bw, 16);
+            ctx.strokeStyle = rust; ctx.lineWidth = 1.4;
+            ctx.strokeRect(bx, plotBottom - 16, bw, 16);
+            if (bw >= 17) {
+              ctx.fillStyle = rust;
+              ctx.fillText("FY" + String(fy).slice(2) + " loss", bx + bw / 2, plotBottom - 21);
+            }
+          }
+          ctx.textAlign = "left";
+        });
+      }
+
       // Gap shading between mcap and median-PE line (cheap/expensive zone)
       if (showMcap && showMed) {
         ctx.fillStyle = dark ? "rgba(217,164,65,.07)" : "rgba(138,90,18,.07)";
@@ -623,7 +668,7 @@
         if (showPat) {
           ctx.fillStyle = sage;
           ctx.fillText("Earnings ≈" + fmtCr(pv),
-            ex, Math.max(padT + 12, y(pv) - 7));
+            ex, Math.max(padT + 12, y(pv) - 22));
         }
       }
       ctx.textAlign = "left";
@@ -644,15 +689,15 @@
       const growth = (a, b) => a > 0 && b > 0 ? (b / a).toFixed(b / a < 3 ? 2 : 1) + "×" : "—";
       legend.innerHTML =
         chip("mcap", "mcap", "Market Cap") +
-        chip("pat", "earn", "Earnings (PAT)") +
+        chip("pat", "earn", "Earnings (PAT bars)") +
         (median ? chip("median", "medpe", "Median PE fair value " + median.toFixed(1) + "×") : "") +
-        "<span>One constant median PE since listing · mcap below fair-value line = cheap vs own history · earnings smoothed between FYs</span>" +
+        "<span>One constant median PE since listing · mcap below fair-value line = cheap vs own history · each earnings bar = 1 financial year of PAT (Apr–Mar); line smooths between FYs</span>" +
         "<span>Growth shown: mcap " + growth(mcap[0].v, lastM.v) +
         (patFys.length > 1 ? " · PAT FY" + String(patFys[0]).slice(2) + "→FY" +
           String(patFys[patFys.length - 1]).slice(2) + " " +
           growth(patOf(patFys[0]), patOf(patFys[patFys.length - 1])) : "") + "</span>" +
         (negFys.length ? "<span>PAT ≤ 0 in FY" + negFys.map(f => String(f).slice(2)).join(", FY") +
-          " — not plotted (log scale)</span>" : "") +
+          " — rust block at chart foot (log scale cannot plot ≤ 0)</span>" : "") +
         "<span>Monthly mcap uses current share count; splits/bonus unadjusted in v1</span>";
       legend.querySelectorAll(".chip").forEach(el => {
         el.onclick = () => {
@@ -665,7 +710,10 @@
       const show = i => {
         const p = mcap[i]; if (!p) return;
         const pat = patForMonth(p.month);
+        const fyOfMonth = +p.month.slice(5, 7) >= 4 ? +p.month.slice(0, 4) + 1 : +p.month.slice(0, 4);
         let s = "<strong>" + monthLabel(p.month) + "</strong> · Market Cap " + fmtCr(p.v);
+        if (fys.includes(fyOfMonth))
+          s += " · FY" + String(fyOfMonth).slice(2) + " earnings (bar) " + fmtCr(patOf(fyOfMonth));
         if (pat) {
           s += " · Earnings ≈" + fmtCr(pat.v) + " (smoothed)" +
             " · PE " + (p.v / pat.v).toFixed(1) + "×";
