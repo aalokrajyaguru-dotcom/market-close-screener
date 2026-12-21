@@ -16,32 +16,31 @@
   "latest_fy": 2026,
   "coverage": {
    "pat3": 3,
-   "pat5": 5,
+   "pat5": 4,
    "cfo3": 3,
-   "cfo5": 5,
+   "cfo5": 4,
    "fcfe3": 3,
-   "fcfe5": 5,
+   "fcfe5": 4,
    "roce3": 3,
    "roce5": 4
   },
-  "avg_pat_3y": 156413333.33333334,
-  "mcap_pat_3y": 9.423442199514108,
-  "avg_pat_5y": 108642000.0,
-  "mcap_pat_5y": 13.567055152703375,
+  "avg_pat_3y": 159043333.33333334,
+  "mcap_pat_3y": 9.267612637436338,
+  "avg_pat_5y": null,
+  "mcap_pat_5y": null,
   "avg_cfo_3y": 361093333.3333333,
   "mcap_cfo_3y": 4.081914202883834,
-  "avg_cfo_5y": 219784000.0,
-  "mcap_cfo_5y": 6.70636627734503,
+  "avg_cfo_5y": null,
+  "mcap_cfo_5y": null,
   "avg_fcfe_3y": 201080000.0,
   "mcap_fcfe_3y": 7.330177073304158,
-  "avg_fcfe_5y": 114854000.0,
-  "mcap_fcfe_5y": 12.833266633290961,
+  "avg_fcfe_5y": 110407500.0,
+  "mcap_fcfe_5y": 13.350107609537396,
   "roce_3y": 0.2877269729762989,
-  "pat_cagr_3y": 0.44494965781537443,
+  "pat_cagr_3y": 0.4598473793537239,
   "roce_5y": 0.28024512380309513,
   "pat_cagr_5y": null,
   "fcfe_methods": {
-   "2022": "flows-fallback",
    "2023": "flows-fallback",
    "2024": "bs-delta",
    "2025": "bs-delta",
@@ -49,8 +48,6 @@
   }
  },
  "years_available": [
-  2021,
-  2022,
   2023,
   2024,
   2025,
@@ -58,36 +55,12 @@
  ],
  "listing_date": "10-MAR-2021",
  "years": {
-  "2021": {
-   "pat": -4790000.0,
-   "exceptional": 0.0,
-   "pat_ex_exceptional": -4790000.0,
-   "cfo": null,
-   "capex": null,
-   "equity": null,
-   "debt": null,
-   "ebit": -5600000.0,
-   "basis": "Non-Consolidated",
-   "source": "NSE legacy results",
-   "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_69970_447940_14052021042701_WEB.xml"
-  },
-  "2022": {
-   "pat": 7030000.0,
-   "exceptional": 0.0,
-   "pat_ex_exceptional": 7030000.0,
-   "cfo": -10700000.0,
-   "capex": 8160000.0,
-   "equity": null,
-   "debt": null,
-   "ebit": 12800000.0,
-   "basis": "Non-Consolidated",
-   "source": "NSE legacy results",
-   "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_83533_638324_18042022030247_WEB.xml"
-  },
   "2023": {
    "pat": 66940000.0,
+   "pat_continuing": 68010000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
-   "pat_ex_exceptional": 66940000.0,
+   "pat_ex_exceptional": 68010000.0,
    "cfo": 26340000.0,
    "capex": 36450000.0,
    "equity": 344570000.0,
@@ -99,8 +72,10 @@
   },
   "2024": {
    "pat": 116540000.0,
+   "pat_continuing": 116070000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
-   "pat_ex_exceptional": 116540000.0,
+   "pat_ex_exceptional": 116070000.0,
    "cfo": 277970000.0,
    "capex": 244810000.0,
    "equity": 478310000.0,
@@ -112,8 +87,10 @@
   },
   "2025": {
    "pat": 150750000.0,
+   "pat_continuing": 149470000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
-   "pat_ex_exceptional": 150750000.0,
+   "pat_ex_exceptional": 149470000.0,
    "cfo": 329280000.0,
    "capex": 234020000.0,
    "equity": 645910000.0,
@@ -125,8 +102,10 @@
   },
   "2026": {
    "pat": 193220000.0,
+   "pat_continuing": 202860000.0,
+   "pat_discontinued": 0.0,
    "exceptional": -8730000.0,
-   "pat_ex_exceptional": 201950000.0,
+   "pat_ex_exceptional": 211590000.0,
    "cfo": 476030000.0,
    "capex": 1210000.0,
    "equity": 1125460000.0,
@@ -139,6 +118,48 @@
  },
  "monthly": [
   {
+   "month": "2023-07",
+   "high": 40.6,
+   "low": 35.05,
+   "close": 39.75,
+   "last": "2023-07-31"
+  },
+  {
+   "month": "2023-08",
+   "high": 45.3,
+   "low": 36.75,
+   "close": 42.55,
+   "last": "2023-08-31"
+  },
+  {
+   "month": "2023-09",
+   "high": 46.45,
+   "low": 37.35,
+   "close": 42.85,
+   "last": "2023-09-29"
+  },
+  {
+   "month": "2023-10",
+   "high": 45.95,
+   "low": 37.0,
+   "close": 39.8,
+   "last": "2023-10-31"
+  },
+  {
+   "month": "2023-11",
+   "high": 68.0,
+   "low": 38.35,
+   "close": 53.3,
+   "last": "2023-11-30"
+  },
+  {
+   "month": "2023-12",
+   "high": 55.5,
+   "low": 38.0,
+   "close": 40.95,
+   "last": "2023-12-29"
+  },
+  {
    "month": "2026-12",
    "high": 10.64,
    "low": 10.15,
@@ -146,8 +167,74 @@
    "last": "2026-12-18"
   }
  ],
- "valuation_line": [],
- "median_multiple": null,
+ "valuation_line": [
+  {
+   "month": "2023-07",
+   "value": 40.95,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-08",
+   "value": 40.95,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-09",
+   "value": 40.95,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-10",
+   "value": 40.95,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-11",
+   "value": 40.95,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-12",
+   "value": 40.95,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2026-12",
+   "value": 40.95,
+   "pat_fy": 2026
+  }
+ ],
+ "mcap_monthly": [
+  {
+   "month": "2023-07",
+   "market_cap_cr": 572.7
+  },
+  {
+   "month": "2023-08",
+   "market_cap_cr": 613.1
+  },
+  {
+   "month": "2023-09",
+   "market_cap_cr": 617.4
+  },
+  {
+   "month": "2023-10",
+   "market_cap_cr": 573.4
+  },
+  {
+   "month": "2023-11",
+   "market_cap_cr": 768.0
+  },
+  {
+   "month": "2023-12",
+   "market_cap_cr": 590.0
+  },
+  {
+   "month": "2026-12",
+   "market_cap_cr": 147.4
+  }
+ ],
+ "median_multiple": 27.884732092726498,
  "annual_reports": [
   {
    "fy": "2026",

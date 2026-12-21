@@ -16,41 +16,39 @@
   "latest_fy": 2026,
   "coverage": {
    "pat3": 3,
-   "pat5": 5,
+   "pat5": 4,
    "cfo3": 3,
-   "cfo5": 5,
+   "cfo5": 4,
    "fcfe3": 3,
-   "fcfe5": 5,
+   "fcfe5": 4,
    "roce3": 3,
-   "roce5": 4
+   "roce5": 3
   },
   "avg_pat_3y": 292863333.3333333,
   "mcap_pat_3y": 48.86179881952902,
-  "avg_pat_5y": 538474000.0,
-  "mcap_pat_5y": 26.57478220851889,
+  "avg_pat_5y": null,
+  "mcap_pat_5y": null,
   "avg_cfo_3y": 1118070000.0,
   "mcap_cfo_3y": 12.798688163487082,
-  "avg_cfo_5y": 988974000.0,
-  "mcap_cfo_5y": 14.469368532388112,
-  "avg_fcfe_3y": 485960000.0,
-  "mcap_fcfe_3y": 29.446516739958025,
-  "avg_fcfe_5y": 120354000.0,
-  "mcap_fcfe_5y": 118.89782869659506,
-  "roce_3y": 0.06927433915679686,
-  "pat_cagr_3y": -0.42369750352319535,
-  "roce_5y": 0.09357204923893998,
+  "avg_cfo_5y": null,
+  "mcap_cfo_5y": null,
+  "avg_fcfe_3y": 485360000.0,
+  "mcap_fcfe_3y": 29.482918400671668,
+  "avg_fcfe_5y": 213192500.0,
+  "mcap_fcfe_5y": 67.12163549350939,
+  "roce_3y": 0.06594813580333284,
+  "pat_cagr_3y": null,
+  "roce_5y": null,
   "pat_cagr_5y": null,
   "fcfe_methods": {
    "2022": "flows-fallback",
-   "2023": "flows-fallback",
-   "2024": "bs-delta",
+   "2024": "flows-fallback",
    "2025": "bs-delta",
    "2026": "bs-delta"
   }
  },
  "years_available": [
   2022,
-  2023,
   2024,
   2025,
   2026
@@ -59,6 +57,8 @@
  "years": {
   "2022": {
    "pat": 1006640000.0,
+   "pat_continuing": 1006640000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": 1006640000.0,
    "cfo": 834670000.0,
@@ -70,21 +70,10 @@
    "source": "NSE legacy results",
    "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_85940_664329_27052022083025_WEB.xml"
   },
-  "2023": {
-   "pat": 807140000.0,
-   "exceptional": 0.0,
-   "pat_ex_exceptional": 807140000.0,
-   "cfo": 755990000.0,
-   "capex": 1899680000.0,
-   "equity": 5693030000.0,
-   "debt": 1106410000.0,
-   "ebit": 1131870000.0,
-   "basis": "Non-Consolidated",
-   "source": "NSE legacy results",
-   "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_93253_855862_28052023052744.xml"
-  },
   "2024": {
    "pat": 426400000.0,
+   "pat_continuing": 426400000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": 426400000.0,
    "cfo": 1027050000.0,
@@ -98,6 +87,8 @@
   },
   "2025": {
    "pat": 297700000.0,
+   "pat_continuing": 297700000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": 297700000.0,
    "cfo": 1142380000.0,
@@ -111,6 +102,8 @@
   },
   "2026": {
    "pat": 143220000.0,
+   "pat_continuing": 143220000.0,
+   "pat_discontinued": 0.0,
    "exceptional": -11270000.0,
    "pat_ex_exceptional": 154490000.0,
    "cfo": 1184780000.0,
@@ -125,6 +118,48 @@
  },
  "monthly": [
   {
+   "month": "2023-07",
+   "high": 646.4,
+   "low": 587.05,
+   "close": 599.55,
+   "last": "2023-07-31"
+  },
+  {
+   "month": "2023-08",
+   "high": 615.5,
+   "low": 504.8,
+   "close": 513.15,
+   "last": "2023-08-31"
+  },
+  {
+   "month": "2023-09",
+   "high": 568.95,
+   "low": 516.45,
+   "close": 526.0,
+   "last": "2023-09-29"
+  },
+  {
+   "month": "2023-10",
+   "high": 540.0,
+   "low": 444.15,
+   "close": 469.15,
+   "last": "2023-10-31"
+  },
+  {
+   "month": "2023-11",
+   "high": 504.5,
+   "low": 451.25,
+   "close": 453.4,
+   "last": "2023-11-30"
+  },
+  {
+   "month": "2023-12",
+   "high": 574.4,
+   "low": 459.0,
+   "close": 527.3,
+   "last": "2023-12-29"
+  },
+  {
    "month": "2026-12",
    "high": 276.55,
    "low": 261.85,
@@ -133,6 +168,36 @@
   }
  ],
  "valuation_line": [],
+ "mcap_monthly": [
+  {
+   "month": "2023-07",
+   "market_cap_cr": 3190.0
+  },
+  {
+   "month": "2023-08",
+   "market_cap_cr": 2730.3
+  },
+  {
+   "month": "2023-09",
+   "market_cap_cr": 2798.7
+  },
+  {
+   "month": "2023-10",
+   "market_cap_cr": 2496.2
+  },
+  {
+   "month": "2023-11",
+   "market_cap_cr": 2412.4
+  },
+  {
+   "month": "2023-12",
+   "market_cap_cr": 2805.6
+  },
+  {
+   "month": "2026-12",
+   "market_cap_cr": 1431.0
+  }
+ ],
  "median_multiple": null,
  "annual_reports": [
   {

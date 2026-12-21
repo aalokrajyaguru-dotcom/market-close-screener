@@ -24,9 +24,9 @@
    "roce3": 3,
    "roce5": 4
   },
-  "avg_pat_3y": 144461000.0,
-  "mcap_pat_3y": 8.938709063345817,
-  "avg_pat_5y": -4363200.0,
+  "avg_pat_3y": 139738666.66666666,
+  "mcap_pat_3y": 9.240784106522652,
+  "avg_pat_5y": -7196600.0,
   "mcap_pat_5y": null,
   "avg_cfo_3y": 137120000.0,
   "mcap_cfo_3y": 9.417261158109685,
@@ -39,7 +39,7 @@
   "roce_3y": 0.0982573415486764,
   "pat_cagr_3y": null,
   "roce_5y": 0.02242698533931987,
-  "pat_cagr_5y": 0.053375743338686554,
+  "pat_cagr_5y": 0.05112916695280689,
   "fcfe_methods": {
    "2022": "flows-fallback",
    "2023": "flows-fallback",
@@ -60,6 +60,8 @@
  "years": {
   "2021": {
    "pat": 108342000.0,
+   "pat_continuing": 108342000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": 108342000.0,
    "cfo": null,
@@ -73,6 +75,8 @@
   },
   "2022": {
    "pat": 142308000.0,
+   "pat_continuing": 142308000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": 142308000.0,
    "cfo": 406027000.0,
@@ -86,6 +90,8 @@
   },
   "2023": {
    "pat": -717602000.0,
+   "pat_continuing": -717602000.0,
+   "pat_discontinued": 0.0,
    "exceptional": -120095000.0,
    "pat_ex_exceptional": -597507000.0,
    "cfo": 759000.0,
@@ -99,8 +105,10 @@
   },
   "2024": {
    "pat": 46354000.0,
+   "pat_continuing": 45843000.0,
+   "pat_discontinued": 0.0,
    "exceptional": -54698000.0,
-   "pat_ex_exceptional": 101052000.0,
+   "pat_ex_exceptional": 100541000.0,
    "cfo": 197986000.0,
    "capex": 372210000.0,
    "equity": 1967748000.0,
@@ -112,8 +120,10 @@
   },
   "2025": {
    "pat": 191819000.0,
+   "pat_continuing": 179655000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
-   "pat_ex_exceptional": 191819000.0,
+   "pat_ex_exceptional": 179655000.0,
    "cfo": 203452000.0,
    "capex": 116140000.0,
    "equity": 2148554000.0,
@@ -125,8 +135,10 @@
   },
   "2026": {
    "pat": 140512000.0,
+   "pat_continuing": 139020000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
-   "pat_ex_exceptional": 140512000.0,
+   "pat_ex_exceptional": 139020000.0,
    "cfo": 9922000.0,
    "capex": 127296000.0,
    "equity": 2289571000.0,
@@ -139,6 +151,48 @@
  },
  "monthly": [
   {
+   "month": "2023-07",
+   "high": 61.05,
+   "low": 55.2,
+   "close": 56.35,
+   "last": "2023-07-31"
+  },
+  {
+   "month": "2023-08",
+   "high": 89.35,
+   "low": 56.2,
+   "close": 77.0,
+   "last": "2023-08-31"
+  },
+  {
+   "month": "2023-09",
+   "high": 78.0,
+   "low": 66.5,
+   "close": 67.4,
+   "last": "2023-09-29"
+  },
+  {
+   "month": "2023-10",
+   "high": 83.0,
+   "low": 67.05,
+   "close": 72.15,
+   "last": "2023-10-31"
+  },
+  {
+   "month": "2023-11",
+   "high": 87.9,
+   "low": 67.4,
+   "close": 71.6,
+   "last": "2023-11-30"
+  },
+  {
+   "month": "2023-12",
+   "high": 81.4,
+   "low": 69.0,
+   "close": 73.4,
+   "last": "2023-12-29"
+  },
+  {
    "month": "2026-12",
    "high": 44.99,
    "low": 44.01,
@@ -147,6 +201,36 @@
   }
  ],
  "valuation_line": [],
+ "mcap_monthly": [
+  {
+   "month": "2023-07",
+   "market_cap_cr": 164.5
+  },
+  {
+   "month": "2023-08",
+   "market_cap_cr": 224.8
+  },
+  {
+   "month": "2023-09",
+   "market_cap_cr": 196.8
+  },
+  {
+   "month": "2023-10",
+   "market_cap_cr": 210.6
+  },
+  {
+   "month": "2023-11",
+   "market_cap_cr": 209.0
+  },
+  {
+   "month": "2023-12",
+   "market_cap_cr": 214.3
+  },
+  {
+   "month": "2026-12",
+   "market_cap_cr": 129.1
+  }
+ ],
  "median_multiple": null,
  "annual_reports": [
   {

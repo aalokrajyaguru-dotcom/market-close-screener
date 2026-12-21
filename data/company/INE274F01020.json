@@ -55,6 +55,8 @@
  "years": {
   "2024": {
    "pat": 692107000.0,
+   "pat_continuing": 692107000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": 692107000.0,
    "cfo": 3395531000.0,
@@ -68,6 +70,8 @@
   },
   "2025": {
    "pat": 121467000.0,
+   "pat_continuing": 121467000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": 121467000.0,
    "cfo": 3449035000.0,
@@ -81,6 +85,8 @@
   },
   "2026": {
    "pat": 323320000.0,
+   "pat_continuing": 323320000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 431202000.0,
    "pat_ex_exceptional": -107882000.0,
    "cfo": 3519893000.0,
@@ -95,6 +101,48 @@
  },
  "monthly": [
   {
+   "month": "2023-07",
+   "high": 966.9,
+   "low": 847.1,
+   "close": 936.15,
+   "last": "2023-07-31"
+  },
+  {
+   "month": "2023-08",
+   "high": 993.0,
+   "low": 893.95,
+   "close": 938.25,
+   "last": "2023-08-31"
+  },
+  {
+   "month": "2023-09",
+   "high": 1024.95,
+   "low": 923.25,
+   "close": 934.85,
+   "last": "2023-09-29"
+  },
+  {
+   "month": "2023-10",
+   "high": 974.95,
+   "low": 786.75,
+   "close": 793.6,
+   "last": "2023-10-31"
+  },
+  {
+   "month": "2023-11",
+   "high": 907.0,
+   "low": 792.55,
+   "close": 899.8,
+   "last": "2023-11-30"
+  },
+  {
+   "month": "2023-12",
+   "high": 928.3,
+   "low": 795.9,
+   "close": 816.85,
+   "last": "2023-12-29"
+  },
+  {
    "month": "2026-12",
    "high": 591.1,
    "low": 565.6,
@@ -103,6 +151,36 @@
   }
  ],
  "valuation_line": [],
+ "mcap_monthly": [
+  {
+   "month": "2023-07",
+   "market_cap_cr": 14598.0
+  },
+  {
+   "month": "2023-08",
+   "market_cap_cr": 14630.7
+  },
+  {
+   "month": "2023-09",
+   "market_cap_cr": 14577.7
+  },
+  {
+   "month": "2023-10",
+   "market_cap_cr": 12375.1
+  },
+  {
+   "month": "2023-11",
+   "market_cap_cr": 14031.1
+  },
+  {
+   "month": "2023-12",
+   "market_cap_cr": 12737.6
+  },
+  {
+   "month": "2026-12",
+   "market_cap_cr": 8972.6
+  }
+ ],
  "median_multiple": null,
  "annual_reports": [
   {

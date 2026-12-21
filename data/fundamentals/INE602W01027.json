@@ -4,14 +4,17 @@
  "nse_symbol": "SENCO",
  "bse_code": "543936",
  "listed_on": "NSE+BSE",
- "listing_date": null,
+ "listing_date": "14-JUL-2023",
  "industry": null,
  "standalone_only": false,
+ "shares": null,
  "years": {
   "2024": {
    "fy_end": "2024-03-31",
    "fy": 2024,
    "pat": 1810040000.0,
+   "pat_continuing": 1810040000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pbt_before_exceptional": 2495380000.0,
    "tax": 685340000.0,
@@ -43,6 +46,8 @@
    "fy_end": "2025-03-31",
    "fy": 2025,
    "pat": 1593090000.0,
+   "pat_continuing": 1593090000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pbt_before_exceptional": 2178610000.0,
    "tax": 585520000.0,
@@ -74,6 +79,8 @@
    "fy_end": "2026-03-31",
    "fy": 2026,
    "pat": 5743190000.0,
+   "pat_continuing": 5743190000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pbt_before_exceptional": 7627370000.0,
    "tax": 1884180000.0,
@@ -118,5 +125,6 @@
  ],
  "rhp_url": null,
  "notes": [],
- "fetched_on": "2026-12-18"
+ "fetched_on": "2026-12-21",
+ "fundamentals_version": 2
 }

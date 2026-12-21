@@ -55,6 +55,8 @@
  "years": {
   "2024": {
    "pat": 40600000.0,
+   "pat_continuing": 40600000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": 40600000.0,
    "cfo": 76300000.0,
@@ -68,6 +70,8 @@
   },
   "2025": {
    "pat": 79100000.0,
+   "pat_continuing": 79100000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": 79100000.0,
    "cfo": -80100000.0,
@@ -81,6 +85,8 @@
   },
   "2026": {
    "pat": 53800000.0,
+   "pat_continuing": 53800000.0,
+   "pat_discontinued": 0.0,
    "exceptional": -7000000.0,
    "pat_ex_exceptional": 60800000.0,
    "cfo": -43800000.0,
@@ -103,6 +109,12 @@
   }
  ],
  "valuation_line": [],
+ "mcap_monthly": [
+  {
+   "month": "2026-12",
+   "market_cap_cr": 62.5
+  }
+ ],
  "median_multiple": null,
  "annual_reports": [
   {

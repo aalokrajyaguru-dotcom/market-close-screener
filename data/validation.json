@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-19T14:22:04.259661+00:00",
+ "generated_at": "2026-12-21T10:51:37.493667+00:00",
  "as_of": "2026-12-18",
  "ok": true,
- "rows": 582,
- "coverage_count": 573,
+ "rows": 419,
+ "coverage_count": 410,
  "checks_run": [
   "nse_mcap_parsed",
   "duplicate_isin",
@@ -17,80 +17,23 @@
   "missing_inputs",
   "units_sanity",
   "basis_mix",
+  "consolidated_only",
+  "continuing_pat",
+  "pat_ebit_sanity",
   "recompute",
   "no_fundamentals"
  ],
  "failure_count": 0,
- "warning_count": 147,
+ "warning_count": 54,
  "failures": [],
  "warnings": [
-  {
-   "check": "basis_mix",
-   "message": "KRBL Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Amd Industries Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "missing_inputs",
-   "message": "Shree Vasu Logistics Limited FY2026: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Shree Vasu Logistics Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "missing_inputs",
-   "message": "Hariom Pipe Industries Limited FY2024: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Hariom Pipe Industries Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Stove Kraft Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Sterling And Wilson Renewable Energy Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Dharmaj Crop Guard Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Synergy Green Industries Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Manorama Industries Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
   {
    "check": "missing_inputs",
    "message": "Akg Exim Limited FY2023: face value 0 in filing; share count must come from another year/source"
   },
   {
-   "check": "missing_inputs",
-   "message": "Kshitij Polyline Limited FY2023: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Kshitij Polyline Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Ritco Logistics Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Silgo Retail Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Emudhra Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
+   "check": "pat_ebit_sanity",
+   "message": "Health X Platform Limited FY2025: PAT ex-exceptional Rs68cr is >3x EBIT Rs-2cr — discontinued/other-income pollution?"
   },
   {
    "check": "missing_inputs",
@@ -101,20 +44,12 @@
    "message": "Rossari Biotech Limited FY2023: face value 0 in filing; share count must come from another year/source"
   },
   {
-   "check": "basis_mix",
-   "message": "Axita Cotton Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Wonder Electricals Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
    "check": "missing_inputs",
    "message": "Prime Securities Limited FY2023: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
   },
   {
-   "check": "basis_mix",
-   "message": "Savita Oil Technologies Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
+   "check": "pat_ebit_sanity",
+   "message": "Reliance Infrastructure Limited FY2026: PAT ex-exceptional Rs3,889cr is >3x EBIT Rs-41cr — discontinued/other-income pollution?"
   },
   {
    "check": "missing_inputs",
@@ -125,24 +60,8 @@
    "message": "Gujarat Ambuja Exports Limited FY2023: face value 0 in filing; share count must come from another year/source"
   },
   {
-   "check": "basis_mix",
-   "message": "Tv Today Network Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Jhs Svendgaard Retail Ventures Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Drc Systems India Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Gtl Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Ador Welding Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
+   "check": "pat_ebit_sanity",
+   "message": "Viceroy Hotels Limited FY2025: PAT ex-exceptional Rs77cr is >3x EBIT Rs25cr — discontinued/other-income pollution?"
   },
   {
    "check": "missing_inputs",
@@ -157,32 +76,8 @@
    "message": "Rane (Madras) Limited FY2024: debt jumped 106x YoY (6.6cr -> 700.7cr) — unit error?"
   },
   {
-   "check": "basis_mix",
-   "message": "Vardhman Special Steels Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
    "check": "units_sanity",
    "message": "Refex Industries Limited FY2025: cfo jumped -93x YoY (2.9cr -> -264.8cr) — unit error?"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Refex Industries Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "missing_inputs",
-   "message": "La Opala Rg Limited FY2024: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Ratnaveer Precision Engineering Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Hindprakash Industries Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Likhitha Infrastructure Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
   },
   {
    "check": "missing_inputs",
@@ -197,58 +92,6 @@
    "message": "Bil Vyapar Limited FY2023: pat_ex_exceptional jumped 117x YoY (-1.3cr -> -150.7cr) — unit error?"
   },
   {
-   "check": "basis_mix",
-   "message": "Bil Vyapar Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Menon Bearings Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "The Ugar Sugar Works Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Anjani Portland Cement Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Associated Alcohols & Breweries Ltd.: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Gm Breweries Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "units_sanity",
-   "message": "Siyaram Silk Mills Limited FY2022: pat_ex_exceptional jumped 61x YoY (3.6cr -> 217.8cr) — unit error?"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Siyaram Silk Mills Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "missing_inputs",
-   "message": "Plastiblends India Limited FY2023: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Race Eco Chain Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Aakash Exploration Services Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Dcm Nouvelle Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Greenpanel Industries Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
    "check": "missing_inputs",
    "message": "Jai Balaji Industries Limited FY2023: face value 0 in filing; share count must come from another year/source"
   },
@@ -257,48 +100,20 @@
    "message": "Jai Balaji Industries Limited FY2024: face value 0 in filing; share count must come from another year/source"
   },
   {
-   "check": "basis_mix",
-   "message": "Jai Balaji Industries Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Lloyds Engineering Works Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
    "check": "missing_inputs",
    "message": "Kolte - Patil Developers Limited FY2023: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Indigo Paints Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Dc Infotech And Communication Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Atal Realtech Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
   },
   {
    "check": "missing_inputs",
    "message": "Mangalam Global Enterprise Limited FY2023: face value 0 in filing; share count must come from another year/source"
   },
   {
-   "check": "basis_mix",
-   "message": "Dj Mediaprint & Logistics Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Hp Adhesives Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
+   "check": "pat_ebit_sanity",
+   "message": "Deep Industries Limited FY2021: PAT ex-exceptional Rs65cr is >3x EBIT Rs-1cr — discontinued/other-income pollution?"
   },
   {
    "check": "units_sanity",
    "message": "Dcx Systems Limited FY2025: cfo jumped 112x YoY (4.4cr -> 495.9cr) — unit error?"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Bajel Projects Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
   },
   {
    "check": "no_fundamentals",
@@ -313,48 +128,12 @@
    "message": "Srm Contractors Limited FY2026: cfo jumped 86x YoY (1.1cr -> 92.3cr) — unit error?"
   },
   {
-   "check": "basis_mix",
-   "message": "Allied Digital Services Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
    "check": "missing_inputs",
-   "message": "SMC Global Securities Limited FY2024: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Rpg Life Sciences Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
+   "message": "Smc Global Securities Limited FY2024: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
   },
   {
    "check": "units_sanity",
    "message": "Hi-Tech Pipes Limited FY2023: cfo jumped -126x YoY (-1.1cr -> 133.7cr) — unit error?"
-  },
-  {
-   "check": "units_sanity",
-   "message": "Tamil Nadu Newsprint & Papers Limited FY2026: pat_ex_exceptional jumped 66x YoY (3.7cr -> 247.8cr) — unit error?"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Wanbury Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Mahalaxmi Rubtech Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Sikko Industries Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "missing_inputs",
-   "message": "Apcotex Industries Limited FY2026: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Hitech Corporation Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Apollo Pipes Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
   },
   {
    "check": "missing_inputs",
@@ -365,16 +144,8 @@
    "message": "Tilaknagar Industries Limited FY2026: debt jumped 54x YoY (42.4cr -> 2,294.9cr) — unit error?"
   },
   {
-   "check": "missing_inputs",
-   "message": "Tamilnadu Telecommunication Limited FY2022: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Aurus Gem Corporation Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Tarsons Products Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
+   "check": "units_sanity",
+   "message": "Oswal Agro Mills Limited FY2025: pat_ex_exceptional jumped 61x YoY (1.8cr -> 108.8cr) — unit error?"
   },
   {
    "check": "no_fundamentals",
@@ -385,48 +156,12 @@
    "message": "Indo Rama Synthetics (India) Limited FY2026: pat_ex_exceptional jumped 109x YoY (1.4cr -> 152.9cr) — unit error?"
   },
   {
-   "check": "basis_mix",
-   "message": "Eimco Elecon (India) Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Morarjee Textiles Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "missing_inputs",
-   "message": "Paras Petrofils Limited FY2024: face value 0 in filing; share count must come from another year/source"
-  },
-  {
    "check": "units_sanity",
    "message": "Balmer Lawrie & Company Limited FY2023: cfo jumped 90x YoY (2.3cr -> 207.8cr) — unit error?"
   },
   {
    "check": "units_sanity",
-   "message": "Standard Industries Limited FY2022: pat_ex_exceptional jumped 102x YoY (1.8cr -> 184.7cr) — unit error?"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Standard Industries Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Marathon Nextgen Realty Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "missing_inputs",
-   "message": "Celebrity Fashions Limited FY2023: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "units_sanity",
    "message": "Bannari Amman Spinning Mills Limited FY2024: cfo jumped 122x YoY (1.0cr -> 125.4cr) — unit error?"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Styrenix Performance Materials Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Aym Syntex Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
   },
   {
    "check": "units_sanity",
@@ -435,10 +170,6 @@
   {
    "check": "missing_inputs",
    "message": "Jindal Poly Films Limited FY2022: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Jagran Prakashan Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
   },
   {
    "check": "missing_inputs",
@@ -453,48 +184,16 @@
    "message": "Williamson Magor & Company Limited: price 20.85 has no bhavcopy row for the session (not traded / suspended?)"
   },
   {
-   "check": "basis_mix",
-   "message": "Williamson Magor & Company Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
    "check": "units_sanity",
    "message": "Zuari Industries Limited FY2026: cfo jumped -112x YoY (-1.3cr -> 143.8cr) — unit error?"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Equippp Social Impact Technologies Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
   },
   {
    "check": "no_fundamentals",
    "message": "Modern Insulators Ltd: no fundamentals yet (all NM)"
   },
   {
-   "check": "basis_mix",
-   "message": "Credo Brands Marketing Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Gacm Technologies Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Gacm Technologies Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
    "check": "missing_inputs",
    "message": "Orbit Exports Limited FY2024: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Sun Pharma Advanced Research Company Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Kaushalya Infrastructure Development Corporation Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "missing_inputs",
-   "message": "Nagreeka Capital & Infrastructure Limited FY2025: face value 0 in filing; share count must come from another year/source"
   },
   {
    "check": "missing_inputs",
@@ -505,72 +204,12 @@
    "message": "Gulshan Polyols Limited FY2024: face value 0 in filing; share count must come from another year/source"
   },
   {
-   "check": "basis_mix",
-   "message": "Gulshan Polyols Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "missing_inputs",
-   "message": "E2E Networks Limited FY2023: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Laxmi Goldorna House Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
    "check": "missing_inputs",
    "message": "Entertainment Network (India) Limited FY2023: face value 0 in filing; share count must come from another year/source"
   },
   {
-   "check": "basis_mix",
-   "message": "D. P. Abhushan Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "missing_inputs",
-   "message": "Surana Solar Limited FY2022: face value 0 in filing; share count must come from another year/source"
-  },
-  {
    "check": "missing_inputs",
    "message": "Sandhar Technologies Limited FY2021: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Dharan Infra-Epc Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Campus Activewear Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Mic Electronics Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "missing_inputs",
-   "message": "Team India Guaranty Limited FY2023: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Global Education Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "The Anup Engineering Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "missing_inputs",
-   "message": "Fiberweb (India) Limited FY2026: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Fiberweb (India) Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "The Ruby Mills Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Energy Development Company Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
   },
   {
    "check": "missing_inputs",
@@ -590,11 +229,7 @@
   },
   {
    "check": "missing_inputs",
-   "message": "KNR Constructions Limited FY2026: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "basis_mix",
-   "message": "Hubtown Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
+   "message": "Knr Constructions Limited FY2026: face value 0 in filing; share count must come from another year/source"
   },
   {
    "check": "no_fundamentals",
@@ -607,10 +242,6 @@
   {
    "check": "no_fundamentals",
    "message": "ASM Technologies Ltd: no fundamentals yet (all NM)"
-  },
-  {
-   "check": "basis_mix",
-   "message": "GNA Axles Limited: mixed filing bases ['consolidated', 'standalone'] inside one series"
   }
  ],
  "quarantined": [

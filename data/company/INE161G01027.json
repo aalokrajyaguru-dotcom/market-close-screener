@@ -13,51 +13,51 @@
  "shares_source": "nse_pr_bundle",
  "shares_as_of": "2026-12-18",
  "metrics": {
-  "latest_fy": 2024,
+  "latest_fy": 2023,
   "coverage": {
    "pat3": 3,
-   "pat5": 4,
-   "cfo3": 3,
-   "cfo5": 3,
-   "fcfe3": 3,
-   "fcfe5": 3,
-   "roce3": 2,
-   "roce5": 2
+   "pat5": 3,
+   "cfo3": 2,
+   "cfo5": 2,
+   "fcfe3": 2,
+   "fcfe5": 2,
+   "roce3": 1,
+   "roce5": 1
   },
-  "avg_pat_3y": -1420566666.6666667,
+  "avg_pat_3y": -1007500000.0,
   "mcap_pat_3y": null,
   "avg_pat_5y": null,
   "mcap_pat_5y": null,
-  "avg_cfo_3y": 94633333.33333333,
-  "mcap_cfo_3y": 1.8812452634730539,
+  "avg_cfo_3y": null,
+  "mcap_cfo_3y": null,
   "avg_cfo_5y": null,
   "mcap_cfo_5y": null,
-  "avg_fcfe_3y": 31333333.333333332,
-  "mcap_fcfe_3y": 5.6817609606382975,
+  "avg_fcfe_3y": 79150000.0,
+  "mcap_fcfe_3y": 2.249254707517372,
   "avg_fcfe_5y": null,
   "mcap_fcfe_5y": null,
-  "roce_3y": -0.28445465556455324,
+  "roce_3y": null,
   "pat_cagr_3y": null,
   "roce_5y": null,
   "pat_cagr_5y": null,
   "fcfe_methods": {
    "2022": "flows-fallback",
-   "2023": "flows-fallback",
-   "2024": "bs-delta"
+   "2023": "flows-fallback"
   }
  },
  "years_available": [
   2021,
   2022,
-  2023,
-  2024
+  2023
  ],
  "listing_date": "14-SEP-2012",
  "years": {
   "2021": {
    "pat": -616700000.0,
+   "pat_continuing": -616300000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
-   "pat_ex_exceptional": -616700000.0,
+   "pat_ex_exceptional": -616300000.0,
    "cfo": null,
    "capex": null,
    "equity": null,
@@ -69,8 +69,10 @@
   },
   "2022": {
    "pat": -881300000.0,
+   "pat_continuing": -881100000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
-   "pat_ex_exceptional": -881300000.0,
+   "pat_ex_exceptional": -881100000.0,
    "cfo": 178500000.0,
    "capex": 3000000.0,
    "equity": null,
@@ -82,8 +84,10 @@
   },
   "2023": {
    "pat": -1852800000.0,
+   "pat_continuing": -1852500000.0,
+   "pat_discontinued": 0.0,
    "exceptional": -327400000.0,
-   "pat_ex_exceptional": -1525400000.0,
+   "pat_ex_exceptional": -1525100000.0,
    "cfo": 74900000.0,
    "capex": 900000.0,
    "equity": -2783400000.0,
@@ -92,22 +96,51 @@
    "basis": "Consolidated",
    "source": "NSE legacy results",
    "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_93576_858224_30052023051728.xml"
-  },
-  "2024": {
-   "pat": -2012800000.0,
-   "exceptional": -157800000.0,
-   "pat_ex_exceptional": -1855000000.0,
-   "cfo": 30500000.0,
-   "capex": 100000.0,
-   "equity": -4797500000.0,
-   "debt": 5056600000.0,
-   "ebit": -343100000.0,
-   "basis": "Non-Consolidated",
-   "source": "NSE legacy results",
-   "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113964_1293932_30102024022454.xml"
   }
  },
  "monthly": [
+  {
+   "month": "2023-07",
+   "high": 19.45,
+   "low": 17.55,
+   "close": 18.3,
+   "last": "2023-07-31"
+  },
+  {
+   "month": "2023-08",
+   "high": 24.75,
+   "low": 18.0,
+   "close": 21.45,
+   "last": "2023-08-31"
+  },
+  {
+   "month": "2023-09",
+   "high": 24.05,
+   "low": 19.65,
+   "close": 21.2,
+   "last": "2023-09-29"
+  },
+  {
+   "month": "2023-10",
+   "high": 25.8,
+   "low": 19.85,
+   "close": 23.85,
+   "last": "2023-10-31"
+  },
+  {
+   "month": "2023-11",
+   "high": 27.0,
+   "low": 22.8,
+   "close": 24.1,
+   "last": "2023-11-30"
+  },
+  {
+   "month": "2023-12",
+   "high": 26.8,
+   "low": 20.3,
+   "close": 22.9,
+   "last": "2023-12-29"
+  },
   {
    "month": "2026-12",
    "high": 4.9,
@@ -117,6 +150,36 @@
   }
  ],
  "valuation_line": [],
+ "mcap_monthly": [
+  {
+   "month": "2023-07",
+   "market_cap_cr": 66.5
+  },
+  {
+   "month": "2023-08",
+   "market_cap_cr": 77.9
+  },
+  {
+   "month": "2023-09",
+   "market_cap_cr": 77.0
+  },
+  {
+   "month": "2023-10",
+   "market_cap_cr": 86.7
+  },
+  {
+   "month": "2023-11",
+   "market_cap_cr": 87.6
+  },
+  {
+   "month": "2023-12",
+   "market_cap_cr": 83.2
+  },
+  {
+   "month": "2026-12",
+   "market_cap_cr": 17.8
+  }
+ ],
  "median_multiple": null,
  "annual_reports": [
   {

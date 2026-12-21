@@ -2,7 +2,7 @@
  "isin": "INE785M01021",
  "name": "Pc Jeweller Limited",
  "symbol": "PCJEWELLER",
- "bse_code": "",
+ "bse_code": "534809",
  "listed_on": "NSE+BSE",
  "industry": null,
  "standalone_only": false,
@@ -56,10 +56,12 @@
   2025,
   2026
  ],
- "listing_date": null,
+ "listing_date": "27-DEC-2012",
  "years": {
   "2021": {
    "pat": 620060000.0,
+   "pat_continuing": 620060000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": 620060000.0,
    "cfo": null,
@@ -73,6 +75,8 @@
   },
   "2022": {
    "pat": -3910000000.0,
+   "pat_continuing": -3910000000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": -3910000000.0,
    "cfo": -7193800000.0,
@@ -86,6 +90,8 @@
   },
   "2023": {
    "pat": -2032000000.0,
+   "pat_continuing": -2032000000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": -2032000000.0,
    "cfo": 989500000.0,
@@ -99,6 +105,8 @@
   },
   "2024": {
    "pat": -6293600000.0,
+   "pat_continuing": -6293600000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": -6293600000.0,
    "cfo": 638600000.0,
@@ -112,6 +120,8 @@
   },
   "2025": {
    "pat": 5777000000.0,
+   "pat_continuing": 5777000000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": 5777000000.0,
    "cfo": -6327200000.0,
@@ -125,6 +135,8 @@
   },
   "2026": {
    "pat": 7144600000.0,
+   "pat_continuing": 7144600000.0,
+   "pat_discontinued": 0.0,
    "exceptional": -6700000.0,
    "pat_ex_exceptional": 7151300000.0,
    "cfo": -774600000.0,
@@ -138,6 +150,48 @@
   }
  },
  "monthly": [
+  {
+   "month": "2023-07",
+   "high": 39.57,
+   "low": 26.67,
+   "close": 29.34,
+   "last": "2023-07-31"
+  },
+  {
+   "month": "2023-08",
+   "high": 30.8,
+   "low": 25.78,
+   "close": 26.61,
+   "last": "2023-08-31"
+  },
+  {
+   "month": "2023-09",
+   "high": 28.25,
+   "low": 26.0,
+   "close": 26.3,
+   "last": "2023-09-29"
+  },
+  {
+   "month": "2023-10",
+   "high": 35.79,
+   "low": 25.45,
+   "close": 29.49,
+   "last": "2023-10-31"
+  },
+  {
+   "month": "2023-11",
+   "high": 31.69,
+   "low": 28.0,
+   "close": 28.16,
+   "last": "2023-11-30"
+  },
+  {
+   "month": "2023-12",
+   "high": 52.36,
+   "low": 27.66,
+   "close": 46.58,
+   "last": "2023-12-29"
+  },
   {
    "month": "2024-12",
    "high": 19.3,
@@ -315,6 +369,132 @@
   }
  ],
  "valuation_line": [],
+ "mcap_monthly": [
+  {
+   "month": "2023-07",
+   "market_cap_cr": 28612.8
+  },
+  {
+   "month": "2023-08",
+   "market_cap_cr": 25950.4
+  },
+  {
+   "month": "2023-09",
+   "market_cap_cr": 25648.1
+  },
+  {
+   "month": "2023-10",
+   "market_cap_cr": 28759.0
+  },
+  {
+   "month": "2023-11",
+   "market_cap_cr": 27462.0
+  },
+  {
+   "month": "2023-12",
+   "market_cap_cr": 45425.4
+  },
+  {
+   "month": "2024-12",
+   "market_cap_cr": 15476.6
+  },
+  {
+   "month": "2025-01",
+   "market_cap_cr": 14082.1
+  },
+  {
+   "month": "2025-02",
+   "market_cap_cr": 11029.7
+  },
+  {
+   "month": "2025-03",
+   "market_cap_cr": 12736.3
+  },
+  {
+   "month": "2025-04",
+   "market_cap_cr": 11926.9
+  },
+  {
+   "month": "2025-05",
+   "market_cap_cr": 12209.7
+  },
+  {
+   "month": "2025-06",
+   "market_cap_cr": 12014.6
+  },
+  {
+   "month": "2025-07",
+   "market_cap_cr": 15262.1
+  },
+  {
+   "month": "2025-08",
+   "market_cap_cr": 12785.0
+  },
+  {
+   "month": "2025-09",
+   "market_cap_cr": 12034.1
+  },
+  {
+   "month": "2025-10",
+   "market_cap_cr": 11332.0
+  },
+  {
+   "month": "2025-11",
+   "market_cap_cr": 9654.6
+  },
+  {
+   "month": "2025-12",
+   "market_cap_cr": 9293.8
+  },
+  {
+   "month": "2026-01",
+   "market_cap_cr": 10366.5
+  },
+  {
+   "month": "2026-02",
+   "market_cap_cr": 9674.1
+  },
+  {
+   "month": "2026-03",
+   "market_cap_cr": 7382.4
+  },
+  {
+   "month": "2026-04",
+   "market_cap_cr": 9137.8
+  },
+  {
+   "month": "2026-05",
+   "market_cap_cr": 9362.0
+  },
+  {
+   "month": "2026-06",
+   "market_cap_cr": 8542.9
+  },
+  {
+   "month": "2026-07",
+   "market_cap_cr": 9030.5
+  },
+  {
+   "month": "2026-08",
+   "market_cap_cr": 10717.6
+  },
+  {
+   "month": "2026-09",
+   "market_cap_cr": 12872.8
+  },
+  {
+   "month": "2026-10",
+   "market_cap_cr": 15096.3
+  },
+  {
+   "month": "2026-11",
+   "market_cap_cr": 13809.0
+  },
+  {
+   "month": "2026-12",
+   "market_cap_cr": 13448.2
+  }
+ ],
  "median_multiple": null,
  "annual_reports": [
   {

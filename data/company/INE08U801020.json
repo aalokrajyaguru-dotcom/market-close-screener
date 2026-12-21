@@ -24,8 +24,8 @@
    "roce3": 3,
    "roce5": 3
   },
-  "avg_pat_3y": 1341820000.0,
-  "mcap_pat_3y": 25.969194228063376,
+  "avg_pat_3y": 1359990000.0,
+  "mcap_pat_3y": 25.62223560401179,
   "avg_pat_5y": null,
   "mcap_pat_5y": null,
   "avg_cfo_3y": 3462356666.6666665,
@@ -55,6 +55,8 @@
  "years": {
   "2024": {
    "pat": -2346180000.0,
+   "pat_continuing": -2346180000.0,
+   "pat_discontinued": 0.0,
    "exceptional": -732100000.0,
    "pat_ex_exceptional": -1614080000.0,
    "cfo": 2746910000.0,
@@ -68,6 +70,8 @@
   },
   "2025": {
    "pat": 855000000.0,
+   "pat_continuing": 855000000.0,
+   "pat_discontinued": 0.0,
    "exceptional": -194350000.0,
    "pat_ex_exceptional": 1049350000.0,
    "cfo": 3570370000.0,
@@ -81,8 +85,10 @@
   },
   "2026": {
    "pat": 5665450000.0,
+   "pat_continuing": 5719960000.0,
+   "pat_discontinued": -54510000.0,
    "exceptional": 1075260000.0,
-   "pat_ex_exceptional": 4590190000.0,
+   "pat_ex_exceptional": 4644700000.0,
    "cfo": 4069790000.0,
    "capex": 3359570000.0,
    "equity": 22864250000.0,
@@ -95,6 +101,34 @@
  },
  "monthly": [
   {
+   "month": "2023-09",
+   "high": 155.9,
+   "low": 127.25,
+   "close": 149.85,
+   "last": "2023-09-29"
+  },
+  {
+   "month": "2023-10",
+   "high": 170.85,
+   "low": 137.0,
+   "close": 148.9,
+   "last": "2023-10-31"
+  },
+  {
+   "month": "2023-11",
+   "high": 178.8,
+   "low": 147.95,
+   "close": 175.25,
+   "last": "2023-11-30"
+  },
+  {
+   "month": "2023-12",
+   "high": 186.3,
+   "low": 155.0,
+   "close": 166.45,
+   "last": "2023-12-29"
+  },
+  {
    "month": "2026-12",
    "high": 159.06,
    "low": 156.0,
@@ -103,6 +137,28 @@
   }
  ],
  "valuation_line": [],
+ "mcap_monthly": [
+  {
+   "month": "2023-09",
+   "market_cap_cr": 3332.1
+  },
+  {
+   "month": "2023-10",
+   "market_cap_cr": 3310.9
+  },
+  {
+   "month": "2023-11",
+   "market_cap_cr": 3896.9
+  },
+  {
+   "month": "2023-12",
+   "market_cap_cr": 3701.2
+  },
+  {
+   "month": "2026-12",
+   "market_cap_cr": 3484.6
+  }
+ ],
  "median_multiple": null,
  "annual_reports": [
   {

@@ -2,7 +2,7 @@
  "isin": "INE358U01012",
  "name": "Zota Health Care Limited",
  "symbol": "ZOTA",
- "bse_code": "",
+ "bse_code": null,
  "listed_on": "NSE",
  "industry": null,
  "standalone_only": false,
@@ -56,10 +56,12 @@
   2025,
   2026
  ],
- "listing_date": null,
+ "listing_date": "19-AUG-2019",
  "years": {
   "2021": {
    "pat": -2089000.0,
+   "pat_continuing": -2089000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 10288000.0,
    "pat_ex_exceptional": -12377000.0,
    "cfo": null,
@@ -73,6 +75,8 @@
   },
   "2022": {
    "pat": 89076000.0,
+   "pat_continuing": 89076000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": 89076000.0,
    "cfo": 133320000.0,
@@ -86,6 +90,8 @@
   },
   "2023": {
    "pat": -57728000.0,
+   "pat_continuing": -57728000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 5379000.0,
    "pat_ex_exceptional": -63107000.0,
    "cfo": -20061000.0,
@@ -99,6 +105,8 @@
   },
   "2024": {
    "pat": -143479000.0,
+   "pat_continuing": -143479000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": -143479000.0,
    "cfo": -59842000.0,
@@ -112,6 +120,8 @@
   },
   "2025": {
    "pat": -567389000.0,
+   "pat_continuing": -567389000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": -567389000.0,
    "cfo": -499643000.0,
@@ -125,6 +135,8 @@
   },
   "2026": {
    "pat": -740774000.0,
+   "pat_continuing": -740774000.0,
+   "pat_discontinued": 0.0,
    "exceptional": -59998000.0,
    "pat_ex_exceptional": -680776000.0,
    "cfo": -844254000.0,
@@ -138,6 +150,48 @@
   }
  },
  "monthly": [
+  {
+   "month": "2023-07",
+   "high": 429.25,
+   "low": 373.5,
+   "close": 398.4,
+   "last": "2023-07-31"
+  },
+  {
+   "month": "2023-08",
+   "high": 495.0,
+   "low": 395.1,
+   "close": 441.95,
+   "last": "2023-08-31"
+  },
+  {
+   "month": "2023-09",
+   "high": 452.1,
+   "low": 380.0,
+   "close": 385.55,
+   "last": "2023-09-29"
+  },
+  {
+   "month": "2023-10",
+   "high": 443.9,
+   "low": 372.0,
+   "close": 415.15,
+   "last": "2023-10-31"
+  },
+  {
+   "month": "2023-11",
+   "high": 480.0,
+   "low": 398.0,
+   "close": 472.0,
+   "last": "2023-11-30"
+  },
+  {
+   "month": "2023-12",
+   "high": 532.9,
+   "low": 452.2,
+   "close": 472.45,
+   "last": "2023-12-29"
+  },
   {
    "month": "2024-01",
    "high": 520.0,
@@ -392,6 +446,176 @@
   }
  ],
  "valuation_line": [],
+ "mcap_monthly": [
+  {
+   "month": "2023-07",
+   "market_cap_cr": 1379.8
+  },
+  {
+   "month": "2023-08",
+   "market_cap_cr": 1530.6
+  },
+  {
+   "month": "2023-09",
+   "market_cap_cr": 1335.3
+  },
+  {
+   "month": "2023-10",
+   "market_cap_cr": 1437.8
+  },
+  {
+   "month": "2023-11",
+   "market_cap_cr": 1634.7
+  },
+  {
+   "month": "2023-12",
+   "market_cap_cr": 1636.2
+  },
+  {
+   "month": "2024-01",
+   "market_cap_cr": 1756.4
+  },
+  {
+   "month": "2024-02",
+   "market_cap_cr": 1808.5
+  },
+  {
+   "month": "2024-03",
+   "market_cap_cr": 1643.3
+  },
+  {
+   "month": "2024-04",
+   "market_cap_cr": 1668.3
+  },
+  {
+   "month": "2024-05",
+   "market_cap_cr": 1608.0
+  },
+  {
+   "month": "2024-06",
+   "market_cap_cr": 1960.6
+  },
+  {
+   "month": "2024-07",
+   "market_cap_cr": 2096.1
+  },
+  {
+   "month": "2024-08",
+   "market_cap_cr": 2290.3
+  },
+  {
+   "month": "2024-09",
+   "market_cap_cr": 2135.8
+  },
+  {
+   "month": "2024-10",
+   "market_cap_cr": 2091.6
+  },
+  {
+   "month": "2024-11",
+   "market_cap_cr": 1994.5
+  },
+  {
+   "month": "2024-12",
+   "market_cap_cr": 2774.4
+  },
+  {
+   "month": "2025-01",
+   "market_cap_cr": 3280.6
+  },
+  {
+   "month": "2025-02",
+   "market_cap_cr": 2876.8
+  },
+  {
+   "month": "2025-03",
+   "market_cap_cr": 2789.1
+  },
+  {
+   "month": "2025-04",
+   "market_cap_cr": 3010.6
+  },
+  {
+   "month": "2025-05",
+   "market_cap_cr": 3461.4
+  },
+  {
+   "month": "2025-06",
+   "market_cap_cr": 3374.9
+  },
+  {
+   "month": "2025-07",
+   "market_cap_cr": 4204.9
+  },
+  {
+   "month": "2025-08",
+   "market_cap_cr": 4155.9
+  },
+  {
+   "month": "2025-09",
+   "market_cap_cr": 4874.5
+  },
+  {
+   "month": "2025-10",
+   "market_cap_cr": 5233.0
+  },
+  {
+   "month": "2025-11",
+   "market_cap_cr": 5452.2
+  },
+  {
+   "month": "2025-12",
+   "market_cap_cr": 5349.7
+  },
+  {
+   "month": "2026-01",
+   "market_cap_cr": 4462.4
+  },
+  {
+   "month": "2026-02",
+   "market_cap_cr": 4208.2
+  },
+  {
+   "month": "2026-03",
+   "market_cap_cr": 3687.7
+  },
+  {
+   "month": "2026-04",
+   "market_cap_cr": 4541.0
+  },
+  {
+   "month": "2026-05",
+   "market_cap_cr": 3896.9
+  },
+  {
+   "month": "2026-06",
+   "market_cap_cr": 4906.7
+  },
+  {
+   "month": "2026-07",
+   "market_cap_cr": 4430.5
+  },
+  {
+   "month": "2026-08",
+   "market_cap_cr": 3649.6
+  },
+  {
+   "month": "2026-09",
+   "market_cap_cr": 4483.9
+  },
+  {
+   "month": "2026-10",
+   "market_cap_cr": 4602.0
+  },
+  {
+   "month": "2026-11",
+   "market_cap_cr": 4518.5
+  },
+  {
+   "month": "2026-12",
+   "market_cap_cr": 4591.9
+  }
+ ],
  "median_multiple": null,
  "annual_reports": [
   {

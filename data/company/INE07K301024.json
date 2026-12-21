@@ -24,8 +24,8 @@
    "roce3": 3,
    "roce5": 3
   },
-  "avg_pat_3y": 902243333.3333334,
-  "mcap_pat_3y": 23.492586186801045,
+  "avg_pat_3y": 887260000.0,
+  "mcap_pat_3y": 23.889310089263574,
   "avg_pat_5y": null,
   "mcap_pat_5y": null,
   "avg_cfo_3y": -381706666.6666667,
@@ -55,6 +55,8 @@
  "years": {
   "2024": {
    "pat": 440200000.0,
+   "pat_continuing": 440200000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
    "pat_ex_exceptional": 440200000.0,
    "cfo": -827460000.0,
@@ -68,8 +70,10 @@
   },
   "2025": {
    "pat": 878980000.0,
+   "pat_continuing": 878150000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
-   "pat_ex_exceptional": 878980000.0,
+   "pat_ex_exceptional": 878150000.0,
    "cfo": 197020000.0,
    "capex": 674850000.0,
    "equity": 12489630000.0,
@@ -81,8 +85,10 @@
   },
   "2026": {
    "pat": 1387550000.0,
+   "pat_continuing": 1343430000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
-   "pat_ex_exceptional": 1387550000.0,
+   "pat_ex_exceptional": 1343430000.0,
    "cfo": -514680000.0,
    "capex": 1071140000.0,
    "equity": 14067960000.0,
@@ -95,6 +101,34 @@
  },
  "monthly": [
   {
+   "month": "2023-09",
+   "high": 209.7,
+   "low": 155.3,
+   "close": 200.55,
+   "last": "2023-09-29"
+  },
+  {
+   "month": "2023-10",
+   "high": 247.8,
+   "low": 181.3,
+   "close": 206.7,
+   "last": "2023-10-31"
+  },
+  {
+   "month": "2023-11",
+   "high": 266.2,
+   "low": 210.0,
+   "close": 237.1,
+   "last": "2023-11-30"
+  },
+  {
+   "month": "2023-12",
+   "high": 252.5,
+   "low": 212.5,
+   "close": 222.85,
+   "last": "2023-12-29"
+  },
+  {
    "month": "2026-12",
    "high": 160.32,
    "low": 156.31,
@@ -103,6 +137,28 @@
   }
  ],
  "valuation_line": [],
+ "mcap_monthly": [
+  {
+   "month": "2023-09",
+   "market_cap_cr": 2696.6
+  },
+  {
+   "month": "2023-10",
+   "market_cap_cr": 2779.3
+  },
+  {
+   "month": "2023-11",
+   "market_cap_cr": 3188.0
+  },
+  {
+   "month": "2023-12",
+   "market_cap_cr": 2996.4
+  },
+  {
+   "month": "2026-12",
+   "market_cap_cr": 2119.6
+  }
+ ],
  "median_multiple": null,
  "annual_reports": [
   {
