@@ -135,3 +135,27 @@ assert not report["ok"], report["failures"]
 print("mcap divergence + universe rules ok")
 
 print("validate ok")
+
+# Consolidated-only + continuing PAT gate
+def _payload(years):
+    rec = {"isin": "INE000000001", "years": {str(fy): y for fy, y in years.items()}}
+    row = {"isin": "INE000000001", "name": "Test Ltd", "symbol": None,
+           "price": 100.0, "shares": 1e7, "market_cap_cr": 100.0,
+           "metrics": {}}
+    return {"as_of": "2026-12-18", "coverage_count": 0, "companies": [row]}, \
+           {"INE000000001": rec}
+
+y = {2026: {"basis": "Standalone", "pat_ex_exceptional": 1e8, "cfo": 1e8,
+            "capex": 1e7, "debt": 0.0, "equity": 1e9, "ebit": 1e8}}
+payload, funds = _payload(y)
+rep = validate(payload, funds, today=date(2026, 12, 19))
+assert any(f["check"] == "consolidated_only" for f in rep["failures"]), rep
+
+y = {2026: {"basis": "Consolidated", "pat": 7636e7, "pat_continuing": 52e7,
+            "pat_discontinued": 7584e7, "exceptional": 0.0,
+            "pat_ex_exceptional": 7636e7, "cfo": 1e8, "capex": 1e7,
+            "debt": 0.0, "equity": 1e9, "ebit": 189e7}}
+payload, funds = _payload(y)
+rep = validate(payload, funds, today=date(2026, 12, 19))
+assert any(f["check"] == "continuing_pat" for f in rep["failures"]), rep
+print("validate consolidated/continuing ok")

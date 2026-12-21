@@ -315,9 +315,29 @@ def validate(payload, fundamentals, universe=None, exclusions=None,
                     warn("units_sanity",
                          f"{name} FY{fy}: {field} jumped {b/a:.0f}x YoY "
                          f"({a/1e7:,.1f}cr -> {b/1e7:,.1f}cr) — unit error?")
+        if "standalone" in bases:
+            fail("consolidated_only",
+                 f"{name}: standalone year(s) in series — consolidated only")
         if len(bases) > 1:
-            warn("basis_mix", f"{name}: mixed filing bases {sorted(bases)} "
+            fail("basis_mix", f"{name}: mixed filing bases {sorted(bases)} "
                               "inside one series")
+        for fy in sorted(years):
+            y = years[fy]
+            cont, pat_ex = y.get("pat_continuing"), y.get("pat_ex_exceptional")
+            if cont is not None and pat_ex is not None:
+                expected = cont - (y.get("exceptional") or 0.0)
+                if not _close(pat_ex, expected, tol=0.01):
+                    fail("continuing_pat",
+                         f"{name} FY{fy}: pat_ex_exceptional "
+                         f"Rs{pat_ex/1e7:,.1f}cr != continuing PAT "
+                         f"Rs{cont/1e7:,.1f}cr - exceptional "
+                         f"(discontinued gain included?)")
+            ebit = y.get("ebit")
+            if pat_ex and ebit and pat_ex > 3 * abs(ebit) and pat_ex > 5e8:
+                warn("pat_ebit_sanity",
+                     f"{name} FY{fy}: PAT ex-exceptional Rs{pat_ex/1e7:,.0f}cr "
+                     f"is >3x EBIT Rs{ebit/1e7:,.0f}cr — discontinued/"
+                     "other-income pollution?")
 
         # 11. Independent recomputation of every published metric
         published = r.get("metrics") or {}
@@ -347,7 +367,8 @@ def validate(payload, fundamentals, universe=None, exclusions=None,
 
     for extra in ("price_bhavcopy", "mcap_consistency", "mcap_vs_nse_official",
                   "share_count_stale", "missing_inputs", "units_sanity",
-                  "basis_mix", "recompute", "no_fundamentals"):
+                  "basis_mix", "consolidated_only", "continuing_pat",
+                  "pat_ebit_sanity", "recompute", "no_fundamentals"):
         if extra not in checks:
             checks.append(extra)
 

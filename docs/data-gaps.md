@@ -35,3 +35,5 @@
   browser download.
 - **Access fragility**: NSE/BSE Akamai behaviour varies by runner IP;
   retries + caching + chunked resumable backfill are the mitigation.
+
+- Consolidated only (2026-12-21): standalone years are dropped at fetch and at build; standalone-only companies rank NM. PAT is continuing-operations ex-exceptional; discontinued-ops profit (demerger gains, e.g. Raymond FY25) is excluded. CFO is total operating cash flow as filed (discontinued CFO subtracted only when separately tagged — often not), so CFO/FCFE can include discontinued cash flows in demerger years; disclosed. Pre-v2 cached PAT is blanked until refetched (fundamentals_version=2, stale records refetch first in backfill).

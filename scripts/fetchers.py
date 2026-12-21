@@ -14,8 +14,9 @@ def _fy_from_todate(s):
     return int(m.group(1)) if m else None
 
 def nse_annual_filings(symbol):
-    """Return {fy: {basis, xbrl_url, filing_date}} preferring consolidated,
-    latest revision. Standalone-only filers keep standalone (flagged)."""
+    """Return {fy: {basis, xbrl_url, filing_date}} CONSOLIDATED ONLY
+    (Aalok 2026-12-21: never standalone figures). Companies filing
+    only standalone get no years and rank NM."""
     rows = []
     legacy, st = get_json("https://www.nseindia.com/api/corporates-financial-results",
                           params={"index": "equities", "symbol": symbol, "period": "Annual"},
@@ -49,7 +50,7 @@ def nse_annual_filings(symbol):
             break
     best = {}
     for r in rows:
-        if not r["fy"]:
+        if not r["fy"] or (r["basis"] or "").lower() != "consolidated":
             continue
         cur = best.get(r["fy"])
         score = (r["basis"] == "Consolidated", r["filing_date"] or "")
@@ -206,8 +207,14 @@ def parse_results_pdf(pdf_bytes, fy):
             if m:
                 return float(m.group(1).replace(",", "")) * unit
         return None
+    pat_cont = first_number([r"profit\s+(?:for\s+the\s+)?(?:year|period)\s+from\s+continuing\s+operations",
+                             r"profit\s+from\s+continuing\s+operations\s+after\s+tax"])
+    pat_disc = first_number([r"profit\s+from\s+discontinued\s+operations\s+after\s+tax",
+                             r"profit\s+from\s+discontinuing\s+operations\s+after\s+tax"]) or 0.0
     pat = first_number([r"profit\s+(?:for\s+the\s+)?(?:year|period)\s+after\s+tax",
                         r"profit\s+after\s+tax", r"net\s+profit\s+for\s+the\s+year"])
+    if pat_cont is not None:
+        pat = pat_cont + pat_disc
     cfo = first_number([r"net\s+cash\s+(?:flow\s+)?(?:from|generated\s+from)\s+operating\s+activities",
                         r"cash\s+flow\s+from\s+operating\s+activities"])
     if pat is None or cfo is None:
@@ -215,8 +222,10 @@ def parse_results_pdf(pdf_bytes, fy):
     capex = first_number([r"purchase\s+of\s+property,?\s+plant\s+(?:and|&)\s+equipment"])
     exceptional = first_number([r"exceptional\s+items?"]) or 0.0
     equity = first_number([r"total\s+equity"])
+    continuing = pat_cont if pat_cont is not None else pat - pat_disc
     out = {"fy": fy, "fy_end": f"{fy}-03-31", "pat": pat, "exceptional": exceptional,
-           "pat_ex_exceptional": pat - exceptional, "cfo": cfo,
+           "pat_continuing": continuing, "pat_discontinued": pat_disc,
+           "pat_ex_exceptional": continuing - exceptional, "cfo": cfo,
            "source": "BSE annual-results PDF (parsed, validated PAT+CFO)"}
     if capex is not None:
         out["capex"] = abs(capex)
@@ -270,8 +279,8 @@ def bse_company(scripcode, fys=range(2021, 2027), include_ar=False):
                 r = bse_get(url)
                 if r.status_code == 200 and r.content[:4] == b"%PDF":
                     parsed = parse_results_pdf(r.content, fy)
-                    if parsed:
-                        parsed.update({"basis": "Consolidated" if "consolidat" in subject.lower() else "unknown",
+                    if parsed and "consolidat" in subject.lower():
+                        parsed.update({"basis": "Consolidated",
                                        "xbrl_url": url, "filing_date": row.get("DT_TM")})
                         years[fy] = parsed
                         continue

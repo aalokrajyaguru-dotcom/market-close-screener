@@ -7,6 +7,15 @@ from datetime import date
 
 FLOW_TAGS = {
     "pat": ["ProfitLossForPeriod"],
+    "pat_continuing": ["ProfitLossFromContinuingOperations",
+                       "ProfitLossForPeriodFromContinuingOperations",
+                       "ProfitLossFromContinuingOperationsAfterTax"],
+    "pat_discontinued": ["ProfitLossFromDiscontinuedOperationsAfterTax",
+                         "ProfitLossFromDiscontinuedOperations",
+                         "ProfitLossFromDiscontinuingOperationsAfterTax",
+                         "ProfitLossFromDiscontinuingOperations"],
+    "cfo_discontinued": ["CashFlowsFromUsedInOperatingActivitiesDiscontinuedOperations",
+                         "NetCashFlowsFromUsedInOperatingActivitiesDiscontinuedOperations"],
     "exceptional": ["ExceptionalItemsBeforeTax"],
     "pbt_before_exceptional": ["ProfitBeforeExceptionalItemsAndTax"],
     "tax": ["TaxExpense"],
@@ -114,9 +123,23 @@ def parse_annual_xbrl(xml_bytes, fy_end_year=None):
     if "pat" not in out:
         return None
     out.setdefault("exceptional", 0.0)
-    # PAT ex-exceptional: exceptional item subtracted pre-tax (disclosed
-    # convention; XBRL has no tax-on-exceptional tag).
-    out["pat_ex_exceptional"] = out["pat"] - out["exceptional"]
+    # PAT ex-exceptional = CONTINUING operations only. Demerger gains
+    # sit in discontinued operations (Raymond FY25: total PAT
+    # Rs7,636cr, continuing ~Rs52cr) and must never enter earnings.
+    # Exceptional items are in continuing PBT, subtracted pre-tax
+    # (disclosed convention; XBRL has no tax-on-exceptional tag).
+    if out.get("pat_continuing") is None and out.get("pat_discontinued") is not None:
+        out["pat_continuing"] = out["pat"] - out["pat_discontinued"]
+    if out.get("pat_discontinued") is None and out.get("pat_continuing") is not None:
+        out["pat_discontinued"] = out["pat"] - out["pat_continuing"]
+    if out.get("pat_continuing") is None:
+        # No discontinued split filed => all profit is continuing.
+        out["pat_continuing"] = out["pat"]
+        out["pat_discontinued"] = 0.0
+    out["pat_ex_exceptional"] = out["pat_continuing"] - out["exceptional"]
+    if out.get("cfo") is not None and out.get("cfo_discontinued"):
+        out["cfo_total_incl_discontinued"] = out["cfo"]
+        out["cfo"] = out["cfo"] - out["cfo_discontinued"]
     if "capex_ppe" in out or "capex_intangible" in out:
         out["capex"] = abs(out.get("capex_ppe", 0.0)) + abs(out.get("capex_intangible", 0.0))
     if "debt_noncurrent" in out or "debt_current" in out:

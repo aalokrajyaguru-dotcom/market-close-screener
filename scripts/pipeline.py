@@ -29,6 +29,27 @@ import fetchers, prices as prices_mod
 import validate as validate_mod
 from universe import build_universe
 
+# Bump when fundamental definitions change: cached records below this
+# version are refetched first in backfill, and their PAT is not trusted
+# for rankings until refetched (v2: consolidated-only + continuing-ops
+# PAT; pre-v2 cache may hold standalone years / discontinued gains).
+FUNDAMENTALS_VERSION = 2
+
+def sanitize_years(years, version):
+    """Consolidated only, always — even from old cache. PAT from a
+    pre-v2 record is untrusted (may include discontinued gains), so
+    pat_ex_exceptional is blanked until the company is refetched;
+    CFO/FCFE/ROCE from consolidated years remain usable."""
+    out = {}
+    for fy, y in years.items():
+        if (y.get("basis") or "").lower() != "consolidated":
+            continue
+        y = dict(y)
+        if version < FUNDAMENTALS_VERSION or y.get("pat_continuing") is None:
+            y["pat_ex_exceptional"] = None
+        out[fy] = y
+    return out
+
 # Sample proving every route: 2022-23 IPOs, brokers, standalone-only,
 # NSE-only migrant, old listings, BSE-only names.
 SAMPLE = [
@@ -70,9 +91,9 @@ def fetch_company(c):
         for fy, y in byears.items():
             years.setdefault(fy, y)  # reported NSE figure wins on overlap
         ar_links = ar_links or bar
-    standalone_only = bool(years) and all(
-        (y.get("basis") or "").lower().startswith(("standalone", "non-consol"))
-        for y in years.values())
+    years = {fy: y for fy, y in years.items()
+             if (y.get("basis") or "").lower() == "consolidated"}
+    standalone_only = False  # standalone figures are never stored/used
     rec = {"isin": isin, "name": c.get("name"), "nse_symbol": c.get("nse_symbol"),
            "bse_code": c.get("bse_code"), "listed_on": c.get("listed_on"),
            "listing_date": c.get("listing_date_iso") or c.get("listing_date"),
@@ -80,7 +101,8 @@ def fetch_company(c):
            "standalone_only": standalone_only, "shares": (meta or {}).get("shares"),
            "years": {str(fy): years[fy] for fy in sorted(years)},
            "annual_reports": ar_links, "rhp_url": c.get("rhp_url"),
-           "notes": notes, "fetched_on": date.today().isoformat()}
+           "notes": notes, "fetched_on": date.today().isoformat(),
+           "fundamentals_version": FUNDAMENTALS_VERSION}
     save_json(DATA / "fundamentals" / f"{isin}.json", rec)
     return rec
 
@@ -95,11 +117,19 @@ def cmd_backfill(args):
     companies = uni.get("companies", [])
     state = load_json(DATA / "state.json", {}) or {}
     failed = state.get("fundamentals_failed", {})
+    def _stale(c):
+        path = DATA / "fundamentals" / f"{c['isin']}.json"
+        if not path.exists():
+            return False
+        rec = load_json(path, {}) or {}
+        return (rec.get("fundamentals_version") or 1) < FUNDAMENTALS_VERSION
     todo = [c for c in companies
-            if not (DATA / "fundamentals" / f"{c['isin']}.json").exists()
+            if (not (DATA / "fundamentals" / f"{c['isin']}.json").exists()
+                or _stale(c))
             and failed.get(c["isin"], {}).get("attempts", 0) < 3]
-    # liquid first: NSE-listed before BSE-only within a chunk
-    todo.sort(key=lambda c: c.get("listed_on") == "BSE-only")
+    # stale-definition refetch first (wrong PAT must not stay live),
+    # then liquid first: NSE-listed before BSE-only within a chunk
+    todo.sort(key=lambda c: (not _stale(c), c.get("listed_on") == "BSE-only"))
     # Time-box the chunk: the Actions job has a 55-minute limit and only
     # commits at the end, so an over-long backfill loses ALL its progress
     # when the job is killed (observed 2026-12-18). Stop starting new
@@ -207,7 +237,9 @@ def build_site_data(session=None):
         if not rec:
             continue  # companies with no fundamentals yet still list (NM)
         isin = rec["isin"]
-        years = {int(fy): y for fy, y in (rec.get("years") or {}).items()}
+        years = sanitize_years(
+            {int(fy): y for fy, y in (rec.get("years") or {}).items()},
+            rec.get("fundamentals_version") or 1)
         price_row = daily.get(isin, {})
         price = price_row.get("close")
         shares = market_cap = None
@@ -249,7 +281,8 @@ def build_site_data(session=None):
         detail.update({
             "listing_date": rec.get("listing_date"),
             "years": {str(fy): {k: y.get(k) for k in
-                                ("pat", "exceptional", "pat_ex_exceptional", "cfo", "capex",
+                                ("pat", "pat_continuing", "pat_discontinued",
+                                 "exceptional", "pat_ex_exceptional", "cfo", "capex",
                                  "equity", "debt", "ebit", "basis", "source", "xbrl_url")}
                       for fy, y in sorted(years.items())},
             "monthly": monthly, "valuation_line": vline,
@@ -277,6 +310,11 @@ def build_site_data(session=None):
     # keep the previous good screener.json live and exit non-zero so the
     # Actions run goes red instead of publishing bad data.
     ctx = validate_mod.load_context(DATA)
+    ctx["fundamentals"] = {
+        isin: {**rec, "years": {str(fy): y for fy, y in sanitize_years(
+            {int(fy): y for fy, y in (rec.get("years") or {}).items()},
+            rec.get("fundamentals_version") or 1).items()}}
+        for isin, rec in ctx["fundamentals"].items()}
     ca_by_isin = {}
     for r in rows:
         if r.get("symbol") in ctx["corporate_actions_by_symbol"]:

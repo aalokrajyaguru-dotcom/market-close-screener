@@ -11,3 +11,18 @@ xml = b'''<xbrl xmlns:in="urn:x">
 out = parse_annual_xbrl(xml, 2026)
 assert out["pat_ex_exceptional"] == 800 and out["equity"] == 5000, out
 print("xbrl ok")
+
+# Raymond FY25-like: total PAT 7636cr incl. discontinued demerger gain
+# 7584cr; continuing PAT only 52cr. PAT ex-exceptional must be 52cr.
+xml = b'''<xbrl xmlns:in="urn:x">
+<in:ProfitLossForPeriod contextRef="FourD">76360000000</in:ProfitLossForPeriod>
+<in:ProfitLossFromContinuingOperations contextRef="FourD">520000000</in:ProfitLossFromContinuingOperations>
+<in:ProfitLossFromDiscontinuedOperationsAfterTax contextRef="FourD">75840000000</in:ProfitLossFromDiscontinuedOperationsAfterTax>
+<in:ExceptionalItemsBeforeTax contextRef="FourD">0</in:ExceptionalItemsBeforeTax>
+<in:CashFlowsFromUsedInOperatingActivities contextRef="FourD">500</in:CashFlowsFromUsedInOperatingActivities>
+<in:Equity contextRef="OneI">5000</in:Equity>
+</xbrl>'''
+out = parse_annual_xbrl(xml, 2025)
+assert out["pat_continuing"] == 520000000, out
+assert out["pat_ex_exceptional"] == 520000000, out
+print("xbrl continuing-ops ok")
