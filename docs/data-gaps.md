@@ -18,6 +18,17 @@
 - **Price adjustment**: monthly bars are unadjusted in v1;
   `prices.corporate_action_factors` parses split/bonus factors for the
   adjustment phase. Demergers have no clean factor.
+- **Graph history depth**: v1 monthly bars only reached Jan 2024
+  (36 months) for every company, whatever its listing age. The daily
+  job now extends history backwards ~126 trading days per run towards
+  2010 via the legacy bhavcopy archives (NSE cmDDMMMYYYYbhav with ISIN;
+  BSE EQDDMMYY without ISIN, mapped by scrip code from the universe —
+  a company whose BSE code changed over the years will miss its oldest
+  BSE-only bars). The chart head always states the months actually
+  covered. Valuation steps and the median multiple recompute over
+  whatever history exists, so both deepen as backfill proceeds; PAT
+  history itself only goes back ~6 financial years, so the valuation
+  line starts later than the price bars for old listings.
 - **Exclusions**: 97 needs-review financials (mostly obscure BSE-only
   securities/capital/holdings names) remain in, flagged; RBI NBFC
   register XLSX is bot-walled, so register matching needs one manual

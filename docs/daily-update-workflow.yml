@@ -12,6 +12,11 @@
 # chunk of companies (resumable; parallel, 32-min budget/run), aggregate the last 10 days of
 # monthly prices, rebuild site data, generate PWA icons if missing, and
 # commit data back to main. GitHub Pages serves the repo root.
+# The daily step also extends monthly price history BACKWARDS one chunk
+# (~126 trading days) per run towards 2010, using the legacy NSE/BSE
+# bhavcopy archives for pre-2024 dates, so company graphs grow from the
+# v1 36-month window towards "since listing" (PRICE_HISTORY_DAYS=0 in
+# the job env disables it). No workflow change needed for that.
 
 name: Daily market-close update
 

@@ -92,16 +92,16 @@ def valuation_line(monthly, years, shares):
     Returns (median_multiple, [{month, value_per_share}])."""
     if not monthly or not years or not shares:
         return None, []
-    def pat_known_at(month):  # month = 'YYYY-MM'
-        best = None
+    def pat_known_at(month):  # month = 'YYYY-MM' -> (fy, pat) or (None, None)
+        best_fy, best = None, None
         for fy, y in sorted(years.items()):
             known = y.get("filing_date") or f"{fy}-05-31"
             if known[:7] <= month and y.get("pat_ex_exceptional"):
-                best = y["pat_ex_exceptional"]
-        return best
+                best_fy, best = fy, y["pat_ex_exceptional"]
+        return best_fy, best
     multiples = []
     for row in monthly:
-        pat = pat_known_at(row["month"])
+        _fy, pat = pat_known_at(row["month"])
         if pat and pat > 0 and row.get("close"):
             multiples.append(row["close"] * shares / pat)
     if len(multiples) < 6:
@@ -109,7 +109,10 @@ def valuation_line(monthly, years, shares):
     median = statistics.median(multiples)
     line = []
     for row in monthly:
-        pat = pat_known_at(row["month"])
+        fy, pat = pat_known_at(row["month"])
         if pat and pat > 0:
-            line.append({"month": row["month"], "value": pat * median / shares})
+            # pat_fy records which reported year drives each step, so a
+            # flat stretch is auditable (same PAT) vs a bug (stale PAT).
+            line.append({"month": row["month"], "value": pat * median / shares,
+                         "pat_fy": fy})
     return median, line

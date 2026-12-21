@@ -17,3 +17,17 @@ years2 = dict(years); years2[2026] = yr(-900e7)
 m2 = compute_metrics(years2, 750e7)
 assert m2["mcap_pat_3y"] is None and m2["mcap_cfo_3y"] is not None
 print("metrics ok", {k: m[k] for k in ("mcap_pat_3y", "mcap_pat_5y", "roce_3y", "pat_cagr_3y")})
+
+# Valuation line steps when a new annual PAT is reported (not flat)
+from metrics import valuation_line
+monthly = [{"month": f"{y}-{m:02d}", "close": 100.0}
+           for y in (2024, 2025, 2026) for m in range(1, 13)]
+vyears = {2023: yr(100e7), 2024: yr(120e7), 2025: yr(150e7), 2026: yr(200e7)}
+median, line = valuation_line(monthly, vyears, 10e7)
+vals = [p["value"] for p in line]
+assert median and len(set(round(v, 6) for v in vals)) == 4, (median, vals)
+assert [p["pat_fy"] for p in line[::12]] == [2023, 2024, 2025], line[::12]
+# step up each May (FY PAT known end-May), flat within the year
+by_month = {p["month"]: p["value"] for p in line}
+assert by_month["2024-04"] == by_month["2024-01"] < by_month["2024-05"]
+print("valuation_line ok", round(median, 2))

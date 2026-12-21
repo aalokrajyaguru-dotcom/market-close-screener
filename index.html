@@ -136,9 +136,21 @@
       border-bottom:3px double var(--rule-strong); padding-bottom:12px; }
     .modal-head h2 { font-family:var(--serif); font-size:1.9rem; line-height:1.1; }
     .meta { color:var(--muted); font-family:var(--mono); font-size:.76rem; margin-top:4px; }
-    canvas#chart { width:100%; height:460px; background:var(--paper-alt);
-      border:1px solid var(--rule); margin-top:14px; }
-    .legend { font-size:.8rem; color:var(--muted); margin:8px 0 14px; font-family:var(--serif); font-style:italic; }
+    canvas#chart { display:block; width:100%; height:560px; background:var(--paper-alt);
+      border:1px solid var(--rule-strong); outline:3px double var(--rule); outline-offset:-6px;
+      margin-top:14px; touch-action:pan-y; cursor:crosshair; }
+    .chart-readout { font-family:var(--mono); font-size:.74rem; color:var(--muted);
+      letter-spacing:.02em; min-height:1.2em; margin-top:8px; }
+    .chart-readout strong { color:var(--brass); }
+    .legend { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.8rem; color:var(--muted);
+      margin:8px 0 14px; font-family:var(--serif); font-style:italic; }
+    .legend .sw { display:inline-block; width:18px; height:0; vertical-align:middle;
+      margin-right:6px; border-top:3px solid var(--ink); }
+    .legend .sw.ma { border-top-color:var(--up); }
+    .legend .sw.val { border-top-color:var(--brass); }
+    .legend .sw.rs { border-top:2px dotted var(--muted); }
+    .legend .sw.pat { height:9px; border:1px solid var(--rule-strong);
+      background:var(--brass-soft); }
     footer { max-width:1440px; margin:0 auto; padding:16px 20px 36px;
       border-top:3px double var(--rule-strong);
       display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;
@@ -159,8 +171,8 @@
       th, td { padding:7px 8px; }
       thead th { min-width:84px; }
       td.company a { font-size:.9rem; }
-      .modal { padding:20px 16px; }
-      canvas#chart { height:340px; }
+      .modal { padding:20px 14px; }
+      canvas#chart { height:520px; }
     }
   </style>
 </head>
@@ -209,7 +221,7 @@
           <li><strong>PAT ex-exceptional</strong> subtracts the exceptional item pre-tax (filings disclose no tax-on-exceptional split).</li>
           <li><strong>NM</strong> = not meaningful: the average for that column is zero/negative (or history is incomplete), so the company is unranked in that column only and sinks to the bottom when sorted by it.</li>
           <li>Universe: main-board NSE+BSE, no SME, excluding Nifty 500 and BSE 500 constituents, minimum 3 years listed, excluding banks/NBFCs/insurance (AMCs and brokers included). Dual-listed companies appear once, NSE price preferred. Standalone-only filers are included and flagged.</li>
-          <li>Company graph: monthly high–low bars since listing on a log grid, 12-month moving average, dotted relative strength vs Nifty 500, and a valuation line = total PAT ex-exceptional × the company's own median market-cap/PAT multiple since listing, per share. Line above price = cheap vs own history. Prices are unadjusted in v1 (split/bonus adjustment is in the backfill plan), so old bars may show cliffs at corporate actions.</li>
+          <li>Company graph (Value Line style): monthly high–low bars with close ticks on a ratio (log) grid — equal percentage moves take equal vertical space, doublings are ruled stronger — with year columns, a 12-month moving average, dotted relative strength vs Nifty 500, valuation steps = total PAT ex-exceptional × the company's own median market-cap/PAT multiple, per share (steps jump when a new annual PAT is reported; above price = cheap vs own history), and annual total PAT bars below. The chart head states the months actually covered; history backfills backwards from Jan 2024 in chunks each weekday run towards listing. Prices are unadjusted in v1 (split/bonus adjustment is in the backfill plan), so old bars may show cliffs at corporate actions. Tap or drag on the chart to read a month.</li>
           <li>Data: BSE, NSE and SEBI public filings only. Prices/market cap refresh each weekday evening; fundamentals refresh when new annual filings appear. Coverage fills in chunk by chunk during backfill — the banner shows how many companies currently have data.</li>
         </ul>
       </div>
@@ -225,7 +237,9 @@
         </div>
         <button type="button" onclick="closeCompany()">Close (Esc)</button>
       </div>
-      <canvas id="chart" width="920" height="460"></canvas>
+      <canvas id="chart" role="img"
+        aria-label="Value Line style chart: monthly high-low price bars on a logarithmic grid, 12-month moving average, valuation line, relative strength, and annual total PAT bars below"></canvas>
+      <div class="chart-readout" id="chartReadout"></div>
       <div class="legend" id="chartLegend"></div>
       <div class="section-box" id="companyStats"></div>
       <div class="section-box" id="companyDocs"></div>
@@ -300,6 +314,8 @@
       document.body.classList.toggle("dark", !toLight);
       localStorage.setItem("mcs_theme", toLight ? "light" : "dark");
       document.getElementById("themeToggle").textContent = toLight ? "Ink (dark)" : "Newsprint";
+      if (currentCompany && document.getElementById("companyModal").classList.contains("open"))
+        drawChart(currentCompany);
     });
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -396,79 +412,255 @@
       modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
     }
 
-    function drawChart(c) {
+    /* ===== Value Line-style company chart =====
+       Modelled on the old Value Line Investment Survey page: monthly
+       high-low bars on a ratio (log) grid so equal percentage moves take
+       equal vertical space, year columns ruled off like a ledger page,
+       12-month moving average, a valuation "step" line (total PAT x the
+       company's own median multiple, per share — it only moves when a
+       new annual PAT is reported, hence steps, not a slope), dotted
+       relative strength vs Nifty 500, and annual total PAT bars in a
+       lower panel sharing the same time axis. Rendered at device pixel
+       ratio so it stays crisp on a phone; tap/drag reads out a month. */
+    let currentCompany = null, chartGeom = null;
+    const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const monthLabel = m => MONTH_NAMES[+m.slice(5, 7) - 1] + " " + m.slice(0, 4);
+    const monthIndex = m => (+m.slice(0, 4)) * 12 + (+m.slice(5, 7)) - 1;
+
+    function drawChart(c, hoverIdx) {
+      currentCompany = c;
       const canvas = document.getElementById("chart");
-      const ctx = canvas.getContext("2d");
-      const W = canvas.width, H = canvas.height, padL = 64, padR = 14, padT = 16, padB = 34;
-      const monthly = (c.monthly || []).filter(m => m.high > 0 && m.low > 0);
+      const legend = document.getElementById("chartLegend");
+      const readout = document.getElementById("chartReadout");
       const dark = !document.body.classList.contains("light");
       const ink = dark ? "#f2e9d8" : "#211a0e", muted = dark ? "#b3a586" : "#6d5f43";
-      const accent = dark ? "#9db380" : "#4c6428";
+      const faint = dark ? "#8a7c5f" : "#97855f", brass = dark ? "#d9a441" : "#8a5a12";
+      const sage = dark ? "#9db380" : "#4c6428", neg = dark ? "#c97b5a" : "#a34a24";
+      const grid = dark ? "rgba(217,164,65,.14)" : "rgba(138,90,18,.15)";
+      const gridStrong = dark ? "rgba(217,164,65,.34)" : "rgba(138,90,18,.38)";
+      const yearRule = dark ? "rgba(242,233,216,.13)" : "rgba(33,26,14,.14)";
+
+      // Size the backing store to the element x devicePixelRatio.
+      const cssW = canvas.clientWidth || 920, cssH = canvas.clientHeight || 560;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      canvas.width = Math.round(cssW * dpr); canvas.height = Math.round(cssH * dpr);
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const W = cssW, H = cssH, narrow = W < 560;
       ctx.clearRect(0, 0, W, H);
-      const legend = document.getElementById("chartLegend");
+
+      const monthly = (c.monthly || []).filter(m => m.high > 0 && m.low > 0 && m.close > 0)
+        .slice().sort((a, b) => a.month < b.month ? -1 : 1);
       if (monthly.length < 2) {
-        ctx.fillStyle = muted; ctx.font = "15px sans-serif";
-        ctx.fillText("Monthly price history backfill has not reached this company yet.", padL, H / 2);
-        legend.textContent = "Value Line-style graph (monthly high–low bars, log scale) appears once price history is backfilled.";
+        ctx.fillStyle = muted; ctx.font = "italic 15px Georgia, serif";
+        ctx.fillText("Monthly price history has not reached this company yet.", 18, H / 2);
+        legend.textContent = "The Value Line-style graph appears once price history is backfilled.";
+        readout.textContent = ""; chartGeom = null;
         return;
       }
-      const vline = {}; (c.valuation_line || []).forEach(p => vline[p.month] = p.value);
+
+      const vline = {}; (c.valuation_line || []).forEach(p => { if (p.value > 0) vline[p.month] = p.value; });
       const index = (DATA && DATA.nifty500_monthly) || {};
+      // Relative strength: price relative to Nifty 500, anchored so the
+      // dotted line starts on the price at the first month BOTH series
+      // exist (previously anchored to monthly[0] even when the index
+      // series started later, shifting the whole line).
+      const anchor = monthly.find(m => index[m.month] > 0);
+      const rsOf = m => (anchor && index[m.month] > 0)
+        ? anchor.close * (m.close / anchor.close) / (index[m.month] / index[anchor.month]) : null;
+      const maOf = i => i < 11 ? null :
+        monthly.slice(i - 11, i + 1).reduce((s, r) => s + r.close, 0) / 12;
+
+      // Log range must contain bars, valuation steps and the RS line —
+      // previously RS was drawn outside the range and silently clipped.
       const values = [];
-      monthly.forEach(m => { values.push(m.high, m.low); if (vline[m.month]) values.push(vline[m.month]); });
-      const lo = Math.log10(Math.min(...values) * 0.9), hi = Math.log10(Math.max(...values) * 1.1);
-      const x = i => padL + (W - padL - padR) * (monthly.length === 1 ? 0.5 : i / (monthly.length - 1));
-      const y = v => padT + (H - padT - padB) * (1 - (Math.log10(v) - lo) / (hi - lo));
-      // ratio grid: each doubling is the same vertical distance
-      ctx.font = "11px sans-serif";
-      for (let p = Math.ceil(lo); p <= hi; p++) {
-        [1, 2, 5].forEach(mult => {
-          const v = mult * Math.pow(10, p);
-          if (Math.log10(v) < lo || Math.log10(v) > hi) return;
-          ctx.strokeStyle = dark ? "rgba(217,164,65,.16)" : "rgba(138,90,18,.16)";
+      monthly.forEach((m, i) => {
+        values.push(m.high, m.low);
+        if (vline[m.month]) values.push(vline[m.month]);
+        const rs = rsOf(m); if (rs) values.push(rs);
+        const ma = maOf(i); if (ma) values.push(ma);
+      });
+      let lo = Math.log10(Math.min(...values)), hi = Math.log10(Math.max(...values));
+      const padLog = Math.max(0.04, (hi - lo) * 0.07); lo -= padLog; hi += padLog;
+
+      // Layout: price panel over PAT panel, one shared time axis.
+      const padL = narrow ? 46 : 58, padR = 10, padT = 30;
+      const patH = Math.round(H * 0.17), axisH = 22, gapH = 16;
+      const priceH = H - padT - gapH - patH - axisH;
+      const plotW = W - padL - padR;
+      const t0 = monthIndex(monthly[0].month), t1 = monthIndex(monthly[monthly.length - 1].month);
+      const span = Math.max(1, t1 - t0);
+      const x = m => padL + plotW * (monthIndex(m) - t0) / span;
+      const xI = i => x(monthly[i].month);
+      const y = v => padT + priceH * (1 - (Math.log10(v) - lo) / (hi - lo));
+      const monthW = plotW / (span + 1);
+      chartGeom = { monthly, padL, plotW, t0, span };
+
+      // Chart head: what span this actually is — never claim "since
+      // listing" when the backfill has only reached a certain year.
+      ctx.fillStyle = ink; ctx.font = "700 13px Georgia, serif"; ctx.textAlign = "left";
+      ctx.fillText(monthLabel(monthly[0].month) + " – " + monthLabel(monthly[monthly.length - 1].month), padL, 17);
+      ctx.fillStyle = faint; ctx.font = "11px ui-monospace, Menlo, monospace"; ctx.textAlign = "right";
+      ctx.fillText(monthly.length + " months · log scale", W - padR, 17);
+      ctx.textAlign = "left";
+
+      // Year columns: vertical rule at each January + year label, like
+      // the ruled columns of the printed survey page. Thin the labels
+      // when history gets long so they never collide on a phone.
+      const firstYear = +monthly[0].month.slice(0, 4), lastYear = +monthly[monthly.length - 1].month.slice(0, 4);
+      const yearStep = (lastYear - firstYear) > 14 ? 5 : (lastYear - firstYear) > 8 ? 2 : 1;
+      ctx.font = "11px ui-monospace, Menlo, monospace";
+      for (let yr = firstYear; yr <= lastYear + 1; yr++) {
+        const jan = yr + "-01";
+        if (monthIndex(jan) < t0 || monthIndex(jan) > t1 + 1) continue;
+        const gx = x(jan) - monthW / 2;
+        ctx.strokeStyle = yearRule; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, padT + priceH + gapH + patH); ctx.stroke();
+        if ((yr - firstYear) % yearStep === 0 && gx + 34 < W - padR) {
+          ctx.fillStyle = muted;
+          ctx.fillText(String(yr), Math.max(padL, gx + 3), H - 7);
+        }
+      }
+
+      // Ratio grid: labelled 1-1.5-2-3-4-5-7 steps per decade, doublings
+      // ruled stronger. On a log grid every doubling is the same height.
+      ctx.font = "11px ui-monospace, Menlo, monospace";
+      for (let p = Math.floor(lo); p <= Math.ceil(hi); p++) {
+        [1, 1.5, 2, 3, 4, 5, 7].forEach(mult => {
+          const v = mult * Math.pow(10, p), lv = Math.log10(v);
+          if (lv < lo || lv > hi) return;
+          const doubling = mult === 1 || mult === 2 || mult === 4;
+          ctx.strokeStyle = doubling ? gridStrong : grid; ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(padL, y(v)); ctx.lineTo(W - padR, y(v)); ctx.stroke();
-          ctx.fillStyle = muted; ctx.fillText("₹" + v.toLocaleString("en-IN"), 8, y(v) + 4);
+          ctx.fillStyle = doubling ? muted : faint; ctx.textAlign = "right";
+          ctx.fillText("₹" + (v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString("en-IN")), padL - 6, y(v) + 4);
+          ctx.textAlign = "left";
         });
       }
-      // monthly high-low bars
-      ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1, (W - padL - padR) / monthly.length * 0.55);
-      monthly.forEach((m, i) => { ctx.beginPath(); ctx.moveTo(x(i), y(m.high)); ctx.lineTo(x(i), y(m.low)); ctx.stroke(); });
-      // 12-month moving average of closes
-      ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.beginPath();
-      let started = false;
+      // Panel frame
+      ctx.strokeStyle = gridStrong;
+      ctx.strokeRect(padL, padT, plotW, priceH);
+
+      // Monthly high-low bars with a close tick to the right.
+      const barW = Math.max(1.4, Math.min(7, monthW * 0.62));
+      ctx.strokeStyle = ink; ctx.lineCap = "butt";
       monthly.forEach((m, i) => {
-        if (i < 11) return;
-        const avg = monthly.slice(i - 11, i + 1).reduce((s, r) => s + r.close, 0) / 12;
-        if (!started) { ctx.moveTo(x(i), y(avg)); started = true; } else ctx.lineTo(x(i), y(avg));
+        ctx.lineWidth = barW;
+        ctx.beginPath(); ctx.moveTo(xI(i), y(m.high)); ctx.lineTo(xI(i), y(m.low)); ctx.stroke();
+        ctx.lineWidth = Math.max(1.2, barW * 0.55);
+        ctx.beginPath(); ctx.moveTo(xI(i), y(m.close));
+        ctx.lineTo(xI(i) + Math.max(3, monthW * 0.42), y(m.close)); ctx.stroke();
       });
-      ctx.stroke();
-      // valuation line: PAT x own median multiple, per share
-      ctx.strokeStyle = dark ? "#d9a441" : "#8a5a12"; ctx.lineWidth = 2; ctx.beginPath(); started = false;
-      monthly.forEach((m, i) => {
-        const v = vline[m.month]; if (!v) return;
-        if (!started) { ctx.moveTo(x(i), y(v)); started = true; } else ctx.lineTo(x(i), y(v));
-      });
-      ctx.stroke();
-      // relative strength vs Nifty 500 (dotted), normalised to first close
-      const firstIdx = monthly.map(m => index[m.month]).find(v => v);
-      if (firstIdx) {
-        ctx.strokeStyle = muted; ctx.lineWidth = 1.6; ctx.setLineDash([3, 4]); ctx.beginPath(); started = false;
-        monthly.forEach((m, i) => {
-          const idx = index[m.month]; if (!idx) return;
-          const rs = monthly[0].close * (m.close / monthly[0].close) / (idx / firstIdx);
-          if (!started) { ctx.moveTo(x(i), y(rs)); started = true; } else ctx.lineTo(x(i), y(rs));
+
+      const line = (pts, style, width, dash) => {
+        ctx.strokeStyle = style; ctx.lineWidth = width; ctx.setLineDash(dash || []);
+        ctx.lineJoin = "round"; ctx.beginPath(); let started = false;
+        pts.forEach(([px, py]) => {
+          if (py == null) { started = false; return; }
+          if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
         });
         ctx.stroke(); ctx.setLineDash([]);
+      };
+      // Relative strength (dotted, under the other lines)
+      line(monthly.map((m, i) => [xI(i), rsOf(m) ? y(rsOf(m)) : null]), muted, 1.5, [2, 4]);
+      // 12-month moving average
+      line(monthly.map((m, i) => [xI(i), maOf(i) ? y(maOf(i)) : null]), sage, 2);
+      // Valuation step line: flat within a reported-PAT year, jumps when
+      // new annual PAT lands. Drawn as steps, never a diagonal slope.
+      ctx.strokeStyle = brass; ctx.lineWidth = 2.2; ctx.beginPath();
+      let prev = null;
+      monthly.forEach((m, i) => {
+        const v = vline[m.month];
+        if (!v) { prev = null; return; }
+        if (prev == null) ctx.moveTo(xI(i) - monthW / 2, y(v));
+        else { ctx.lineTo(xI(i) - monthW / 2, y(prev)); ctx.lineTo(xI(i) - monthW / 2, y(v)); }
+        ctx.lineTo(xI(i) + monthW / 2, y(v));
+        prev = v;
+      });
+      ctx.stroke();
+
+      // Hover/tap crosshair
+      if (hoverIdx != null && monthly[hoverIdx]) {
+        ctx.strokeStyle = brass; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(xI(hoverIdx), padT);
+        ctx.lineTo(xI(hoverIdx), padT + priceH + gapH + patH); ctx.stroke(); ctx.setLineDash([]);
       }
-      ctx.fillStyle = muted;
-      ctx.fillText(monthly[0].month, padL, H - 12);
-      const lastLabel = monthly[monthly.length - 1].month;
-      ctx.fillText(lastLabel, W - padR - ctx.measureText(lastLabel).width, H - 12);
-      legend.innerHTML = "Monthly high–low bars (log scale) • <span style='color:" + accent +
-        "'>12-month moving average</span> • <span style='color:" + (dark ? "#d9a441" : "#8a5a12") + "'>valuation line: total PAT ex-exceptional × own median multiple" +
+
+      // Lower panel: annual total PAT ex-exceptional (₹ crore), bar
+      // centred on the March that ends the financial year.
+      const patTop = padT + priceH + gapH, patBase = patTop + patH;
+      const fys = Object.keys(c.years || {}).map(Number)
+        .filter(fy => (c.years[fy] || {}).pat_ex_exceptional != null).sort((a, b) => a - b);
+      ctx.strokeStyle = gridStrong; ctx.strokeRect(padL, patTop, plotW, patH);
+      ctx.fillStyle = faint; ctx.font = "10px ui-monospace, Menlo, monospace";
+      ctx.fillText("PAT", 8, patTop + 11);
+      ctx.fillText("₹cr", 8, patTop + 23);
+      if (fys.length) {
+        const pats = fys.map(fy => c.years[fy].pat_ex_exceptional / 1e7);
+        const pMax = Math.max(...pats, 0), pMin = Math.min(...pats, 0);
+        const pSpan = (pMax - pMin) || 1;
+        const py = v => patBase - patH * (v - pMin) / pSpan;
+        ctx.strokeStyle = gridStrong; ctx.beginPath();
+        ctx.moveTo(padL, py(0)); ctx.lineTo(W - padR, py(0)); ctx.stroke();
+        fys.forEach((fy, i) => {
+          const cx = x(fy + "-03"), bw = Math.max(6, Math.min(monthW * 9, 64));
+          if (cx < padL - bw || cx > W - padR + bw) return;
+          const v = pats[i];
+          ctx.fillStyle = v >= 0 ? (dark ? "rgba(217,164,65,.55)" : "rgba(138,90,18,.5)") : neg;
+          ctx.fillRect(cx - bw / 2, Math.min(py(v), py(0)), bw, Math.max(1.5, Math.abs(py(v) - py(0))));
+          ctx.strokeStyle = brass; ctx.lineWidth = 1;
+          ctx.strokeRect(cx - bw / 2, Math.min(py(v), py(0)), bw, Math.max(1.5, Math.abs(py(v) - py(0))));
+          if (!narrow || fys.length <= 7) {
+            ctx.fillStyle = muted; ctx.textAlign = "center";
+            ctx.fillText(Math.round(v).toLocaleString("en-IN"), cx,
+              v >= 0 ? Math.max(patTop + 10, py(v) - 3) : Math.min(patBase - 2, py(v) + 11));
+            ctx.textAlign = "left";
+          }
+        });
+      } else {
+        ctx.fillStyle = faint; ctx.font = "italic 12px Georgia, serif";
+        ctx.fillText("Annual PAT not yet collected for this company.", padL + 8, patTop + patH / 2 + 4);
+      }
+
+      const last = monthly[monthly.length - 1];
+      const hiAll = Math.max(...monthly.map(m => m.high)), loAll = Math.min(...monthly.map(m => m.low));
+      legend.innerHTML =
+        "<span><span class='sw'></span>Monthly high–low, tick = close</span>" +
+        "<span><span class='sw ma'></span>12-month moving average</span>" +
+        "<span><span class='sw val'></span>Valuation steps: total PAT ex-exceptional × own median multiple" +
         (c.median_multiple ? " (" + c.median_multiple.toFixed(1) + "×)" : "") +
-        ", per share — above price = cheap vs own history</span> • dotted: relative strength vs Nifty 500. Prices unadjusted in v1.";
+        ", per share — above price = cheap vs own history</span>" +
+        "<span><span class='sw rs'></span>Relative strength vs Nifty 500</span>" +
+        "<span><span class='sw pat'></span>Annual total PAT ex-exceptional (₹ crore)</span>" +
+        "<span>Range ₹" + loAll.toLocaleString("en-IN") + "–₹" + hiAll.toLocaleString("en-IN") +
+        " · prices unadjusted for splits/bonus in v1</span>";
+      const show = i => {
+        const m = monthly[i]; if (!m) return;
+        readout.innerHTML = "<strong>" + monthLabel(m.month) + "</strong> · H ₹" +
+          m.high.toLocaleString("en-IN") + " · L ₹" + m.low.toLocaleString("en-IN") +
+          " · Close ₹" + m.close.toLocaleString("en-IN") +
+          (vline[m.month] ? " · Valuation ₹" + Math.round(vline[m.month]).toLocaleString("en-IN") : "");
+      };
+      show(hoverIdx != null ? hoverIdx : monthly.length - 1);
+      canvas.onpointermove = canvas.onpointerdown = e => {
+        if (!chartGeom) return;
+        const rect = canvas.getBoundingClientRect();
+        const t = chartGeom.t0 + Math.round((e.clientX - rect.left - chartGeom.padL) /
+          chartGeom.plotW * chartGeom.span);
+        let best = 0, bestD = 1e9;
+        chartGeom.monthly.forEach((m, i) => {
+          const d = Math.abs(monthIndex(m.month) - t);
+          if (d < bestD) { bestD = d; best = i; }
+        });
+        drawChart(currentCompany, best);
+      };
     }
+    let chartResizeTimer = null;
+    window.addEventListener("resize", () => {
+      if (!currentCompany || !document.getElementById("companyModal").classList.contains("open")) return;
+      clearTimeout(chartResizeTimer);
+      chartResizeTimer = setTimeout(() => drawChart(currentCompany), 150);
+    });
 
     async function load() {
       try {

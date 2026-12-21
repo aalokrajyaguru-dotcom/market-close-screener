@@ -168,15 +168,30 @@ def cmd_backfill(args):
           f"({workers} workers); remaining todo ~{remaining}; "
           f"failed tracked {len(failed)}")
 
+def _universe_maps():
+    uni = load_json(DATA / "universe.json", {}) or {}
+    companies = uni.get("companies", [])
+    isins = {c["isin"] for c in companies} or None
+    # BSE legacy bhavcopy (pre-2024) has scrip codes, no ISINs.
+    code_map = {str(c["bse_code"]): c["isin"] for c in companies
+                if c.get("bse_code")}
+    return isins, code_map
+
 def cmd_prices(args):
     start = date.fromisoformat(args.from_date)
     end = date.fromisoformat(args.to_date)
-    isins = set(args.isins.split(",")) if args.isins else None
-    if isins is None:
-        uni = load_json(DATA / "universe.json", {}) or {}
-        isins = {c["isin"] for c in uni.get("companies", [])} or None
-    n = prices_mod.aggregate_monthly(start, end, isins)
+    isins, code_map = _universe_maps()
+    if args.isins:
+        isins = set(args.isins.split(","))
+    n = prices_mod.aggregate_monthly(start, end, isins, code_map)
     print(f"processed {n} trading days {start}..{end}")
+
+def cmd_prices_history(args):
+    isins, code_map = _universe_maps()
+    n, earliest = prices_mod.aggregate_history_chunk(
+        isins, code_map, max_days=args.days)
+    print(f"history chunk: {n} trading days aggregated; "
+          f"monthly history now reaches back to {earliest}")
 
 def build_site_data(session=None):
     session = session or prices_mod.latest_session()
@@ -245,7 +260,9 @@ def build_site_data(session=None):
         details[isin] = detail
     months = sorted({m["month"] for r in rows
                      for m in (load_json(DATA / "monthly" / f"{r['isin']}.json", []) or [])})
-    index_monthly = prices_mod.nifty500_monthly_close(months[-72:]) if months else {}
+    # All months, not a trailing window: relative strength needs the
+    # index for the full chart span as history backfills to listing.
+    index_monthly = prices_mod.nifty500_monthly_close(months) if months else {}
     payload = {"as_of": session.isoformat() if session else None,
                "generated_on": date.today().isoformat(),
                "universe_count": len(uni_by_isin) or None,
@@ -356,6 +373,20 @@ def cmd_validate(_):
         raise SystemExit(1)
 
 def cmd_daily(_):
+    # Extend monthly price history backwards one chunk per run (the
+    # graph spec is "since listing"; v1 only reached Jan 2024). Gated
+    # to CI / explicit opt-in so a local daily run stays light.
+    # PRICE_HISTORY_DAYS=0 disables; default 126 trading days (~6mo).
+    hist_days = int(os.environ.get("PRICE_HISTORY_DAYS", "126"))
+    if hist_days > 0 and (os.environ.get("GITHUB_ACTIONS") == "true"
+                          or os.environ.get("PRICE_HISTORY") == "1"):
+        try:
+            isins, code_map = _universe_maps()
+            n, earliest = prices_mod.aggregate_history_chunk(
+                isins, code_map, max_days=hist_days)
+            print(f"history chunk: {n} days; history reaches {earliest}")
+        except Exception as e:
+            print(f"history chunk failed (non-fatal): {e}")
     try:
         build_site_data()
     except SystemExit:
@@ -403,6 +434,10 @@ if __name__ == "__main__":
     p = sub.add_parser("prices"); p.add_argument("--from", dest="from_date", required=True)
     p.add_argument("--to", dest="to_date", required=True); p.add_argument("--isins", default="")
     p.set_defaults(fn=cmd_prices)
+    p = sub.add_parser("prices-history")
+    p.add_argument("--days", type=int, default=126,
+                   help="trading days to extend monthly history backwards")
+    p.set_defaults(fn=cmd_prices_history)
     sub.add_parser("daily").set_defaults(fn=cmd_daily)
     sub.add_parser("validate").set_defaults(fn=cmd_validate)
     sub.add_parser("build-data").set_defaults(fn=cmd_build_data)
