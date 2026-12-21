@@ -31,3 +31,13 @@ assert [p["pat_fy"] for p in line[::12]] == [2023, 2024, 2025], line[::12]
 by_month = {p["month"]: p["value"] for p in line}
 assert by_month["2024-04"] == by_month["2024-01"] < by_month["2024-05"]
 print("valuation_line ok", round(median, 2))
+
+# Monthly market-cap series: close x current shares, in ₹ crore
+from metrics import market_cap_monthly
+mc = market_cap_monthly([{"month": "2026-02", "close": 200.0},
+                         {"month": "2026-01", "close": 100.0},
+                         {"month": "2026-03", "close": 0}], 10e7)
+assert mc == [{"month": "2026-01", "market_cap_cr": 1000.0},
+              {"month": "2026-02", "market_cap_cr": 2000.0}], mc
+assert market_cap_monthly([], 10e7) == [] and market_cap_monthly(monthly, None) == []
+print("market_cap_monthly ok")

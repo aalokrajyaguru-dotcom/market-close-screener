@@ -24,7 +24,7 @@ import argparse, json, os, pathlib, sys, time
 from datetime import date, timedelta
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import DATA, load_json, save_json, clear_cache_in_ci
-from metrics import compute_metrics, valuation_line
+from metrics import compute_metrics, market_cap_monthly, valuation_line
 import fetchers, prices as prices_mod
 import validate as validate_mod
 from universe import build_universe
@@ -253,6 +253,7 @@ def build_site_data(session=None):
                                  "equity", "debt", "ebit", "basis", "source", "xbrl_url")}
                       for fy, y in sorted(years.items())},
             "monthly": monthly, "valuation_line": vline,
+            "mcap_monthly": market_cap_monthly(monthly, shares),
             "median_multiple": median_mult,
             "annual_reports": rec.get("annual_reports", []),
             "rhp_url": rec.get("rhp_url") or rhp_links.get(isin),

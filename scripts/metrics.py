@@ -116,3 +116,17 @@ def valuation_line(monthly, years, shares):
             line.append({"month": row["month"], "value": pat * median / shares,
                          "pat_fy": fy})
     return median, line
+
+
+def market_cap_monthly(monthly, shares):
+    """Monthly market cap series (₹ crore) for the growth chart:
+    month-end close x CURRENT share count. Historical share-count
+    changes (buybacks, dilution, splits/bonus) are not reflected in
+    old points — disclosed on the chart. Returns [{month,
+    market_cap_cr}] sorted by month; [] without shares/prices."""
+    if not monthly or not shares:
+        return []
+    out = [{"month": row["month"],
+            "market_cap_cr": round(row["close"] * shares / 1e7, 1)}
+           for row in monthly if row.get("close") and row["close"] > 0]
+    return sorted(out, key=lambda p: p["month"])
