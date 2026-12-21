@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-21T10:51:37.493667+00:00",
- "as_of": "2026-12-18",
+ "generated_at": "2026-12-21T20:52:15.358449+00:00",
+ "as_of": "2026-12-21",
  "ok": true,
- "rows": 419,
- "coverage_count": 410,
+ "rows": 428,
+ "coverage_count": 428,
  "checks_run": [
   "nse_mcap_parsed",
   "duplicate_isin",
@@ -116,10 +116,6 @@
    "message": "Dcx Systems Limited FY2025: cfo jumped 112x YoY (4.4cr -> 495.9cr) — unit error?"
   },
   {
-   "check": "no_fundamentals",
-   "message": "Cff Fluid Control Limited: no fundamentals yet (all NM)"
-  },
-  {
    "check": "missing_inputs",
    "message": "Bls E-Services Limited FY2026: face value 0 in filing; share count must come from another year/source"
   },
@@ -146,10 +142,6 @@
   {
    "check": "units_sanity",
    "message": "Oswal Agro Mills Limited FY2025: pat_ex_exceptional jumped 61x YoY (1.8cr -> 108.8cr) — unit error?"
-  },
-  {
-   "check": "no_fundamentals",
-   "message": "Titan Biotech Ltd: no fundamentals yet (all NM)"
   },
   {
    "check": "units_sanity",
@@ -188,10 +180,6 @@
    "message": "Zuari Industries Limited FY2026: cfo jumped -112x YoY (-1.3cr -> 143.8cr) — unit error?"
   },
   {
-   "check": "no_fundamentals",
-   "message": "Modern Insulators Ltd: no fundamentals yet (all NM)"
-  },
-  {
    "check": "missing_inputs",
    "message": "Orbit Exports Limited FY2024: face value 0 in filing; share count must come from another year/source"
   },
@@ -216,32 +204,44 @@
    "message": "Syncom Formulations (India) Limited FY2025: face value 0 in filing; share count must come from another year/source"
   },
   {
-   "check": "no_fundamentals",
-   "message": "Jojo Limited: no fundamentals yet (all NM)"
+   "check": "units_sanity",
+   "message": "Puravankara Limited FY2022: pat_ex_exceptional jumped -70x YoY (-2.2cr -> 152.8cr) — unit error?"
   },
   {
-   "check": "no_fundamentals",
-   "message": "Chandrima Mercantiles Limited: no fundamentals yet (all NM)"
+   "check": "missing_inputs",
+   "message": "Puravankara Limited FY2024: face value 0 in filing; share count must come from another year/source"
   },
   {
-   "check": "no_fundamentals",
-   "message": "Pervasive Commodities Limited: no fundamentals yet (all NM)"
+   "check": "units_sanity",
+   "message": "Puravankara Limited FY2024: cfo jumped 617x YoY (1.5cr -> 896.4cr) — unit error?"
+  },
+  {
+   "check": "units_sanity",
+   "message": "Puravankara Limited FY2024: equity jumped 95x YoY (19.9cr -> 1,889.5cr) — unit error?"
+  },
+  {
+   "check": "units_sanity",
+   "message": "Puravankara Limited FY2024: debt jumped 112x YoY (29.3cr -> 3,285.6cr) — unit error?"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Almondz Global Securities Limited FY2024: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Almondz Global Securities Limited FY2025: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "units_sanity",
+   "message": "Neueon Corporation Limited FY2025: cfo jumped 59x YoY (-20.7cr -> -1,226.8cr) — unit error?"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Coffee Day Enterprises Limited FY2025: face value 0 in filing; share count must come from another year/source"
   },
   {
    "check": "missing_inputs",
    "message": "Knr Constructions Limited FY2026: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "no_fundamentals",
-   "message": "Valiant Communications Ltd: no fundamentals yet (all NM)"
-  },
-  {
-   "check": "no_fundamentals",
-   "message": "Hindusthan Insulators And Industries Limited: no fundamentals yet (all NM)"
-  },
-  {
-   "check": "no_fundamentals",
-   "message": "ASM Technologies Ltd: no fundamentals yet (all NM)"
   }
  ],
  "quarantined": [
@@ -251,7 +251,14 @@
    "reasons": [
     "Setubandhan Infrastructure Limited: published mcap Rs4.1cr diverges 1.1% from NSE official Rs4.1cr (stale share count?)"
    ]
+  },
+  {
+   "isin": "INE330T01021",
+   "name": "Happy Forgings Limited",
+   "reasons": [
+    "Happy Forgings Limited (INE330T01021) is a BSE 500 constituent"
+   ]
   }
  ],
- "quarantined_count": 1
+ "quarantined_count": 2
 }

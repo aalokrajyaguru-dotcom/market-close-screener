@@ -6,12 +6,12 @@
  "listed_on": "NSE+BSE",
  "industry": null,
  "standalone_only": false,
- "price": 10.15,
+ "price": 10.22,
  "price_exchange": "NSE",
- "market_cap_cr": 141.6,
+ "market_cap_cr": 142.6,
  "shares": 139530000.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-18",
+ "shares_as_of": "2026-12-21",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -25,11 +25,11 @@
    "roce5": 3
   },
   "avg_pat_3y": 93362333.33333333,
-  "mcap_pat_3y": 15.169174220867088,
+  "mcap_pat_3y": 15.273789215493759,
   "avg_pat_5y": null,
   "mcap_pat_5y": null,
   "avg_cfo_3y": 36234333.333333336,
-  "mcap_cfo_3y": 39.08529203425848,
+  "mcap_cfo_3y": 39.35484577242578,
   "avg_cfo_5y": null,
   "mcap_cfo_5y": null,
   "avg_fcfe_3y": -303178333.3333333,
@@ -101,8 +101,15 @@
  },
  "monthly": [
   {
+   "month": "2023-06",
+   "high": 375.0,
+   "low": 298.05,
+   "close": 327.8,
+   "last": "2023-06-30"
+  },
+  {
    "month": "2023-07",
-   "high": 325.0,
+   "high": 343.7,
    "low": 265.0,
    "close": 307.85,
    "last": "2023-07-31"
@@ -146,12 +153,16 @@
    "month": "2026-12",
    "high": 10.4,
    "low": 9.75,
-   "close": 10.15,
-   "last": "2026-12-18"
+   "close": 10.22,
+   "last": "2026-12-21"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2023-06",
+   "market_cap_cr": 4573.8
+  },
   {
    "month": "2023-07",
    "market_cap_cr": 4295.4
@@ -178,7 +189,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 141.6
+   "market_cap_cr": 142.6
   }
  ],
  "median_multiple": null,
