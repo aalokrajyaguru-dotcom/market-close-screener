@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-21T20:52:15.358449+00:00",
- "as_of": "2026-12-21",
+ "generated_at": "2026-12-22T18:36:54.825181+00:00",
+ "as_of": "2026-12-22",
  "ok": true,
- "rows": 428,
- "coverage_count": 428,
+ "rows": 578,
+ "coverage_count": 577,
  "checks_run": [
   "nse_mcap_parsed",
   "duplicate_isin",
@@ -24,7 +24,7 @@
   "no_fundamentals"
  ],
  "failure_count": 0,
- "warning_count": 54,
+ "warning_count": 67,
  "failures": [],
  "warnings": [
   {
@@ -241,22 +241,74 @@
   },
   {
    "check": "missing_inputs",
+   "message": "Infobeans Technologies Limited FY2022: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Hindustan Oil Exploration Company Limited FY2023: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "units_sanity",
+   "message": "Century Plyboards (India) Limited FY2026: cfo jumped -167x YoY (-2.7cr -> 457.0cr) — unit error?"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "India Tourism Development Corporation Limited FY2021: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "units_sanity",
+   "message": "Rane Holdings Limited FY2023: pat_ex_exceptional jumped 69x YoY (1.5cr -> 106.5cr) — unit error?"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Brightcom Group Limited FY2024: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Consolidated Construction Consortium Limited FY2025: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "The Peria Karamalai Tea & Produce Company Limited FY2024: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "units_sanity",
+   "message": "Texmaco Infrastructure & Holdings Limited FY2025: cfo jumped 53x YoY (3.5cr -> 184.4cr) — unit error?"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Atlas Cycles (Haryana) Limited FY2023: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Ganesh Housing Limited FY2025: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "units_sanity",
+   "message": "Dhunseri Ventures Limited FY2026: cfo jumped 66x YoY (-1.6cr -> -101.6cr) — unit error?"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Tanla Platforms Limited FY2023: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
    "message": "Knr Constructions Limited FY2026: face value 0 in filing; share count must come from another year/source"
   }
  ],
  "quarantined": [
   {
-   "isin": "INE023M01027",
-   "name": "Setubandhan Infrastructure Limited",
-   "reasons": [
-    "Setubandhan Infrastructure Limited: published mcap Rs4.1cr diverges 1.1% from NSE official Rs4.1cr (stale share count?)"
-   ]
-  },
-  {
    "isin": "INE330T01021",
    "name": "Happy Forgings Limited",
    "reasons": [
     "Happy Forgings Limited (INE330T01021) is a BSE 500 constituent"
+   ]
+  },
+  {
+   "isin": "INE387A01021",
+   "name": "Sundram Fasteners Limited",
+   "reasons": [
+    "Sundram Fasteners Limited (INE387A01021) is a BSE 500 constituent"
    ]
   }
  ],
