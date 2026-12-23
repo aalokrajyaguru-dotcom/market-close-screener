@@ -6,12 +6,12 @@
  "listed_on": "NSE+BSE",
  "industry": null,
  "standalone_only": false,
- "price": 94.01,
+ "price": 96.23,
  "price_exchange": "NSE",
- "market_cap_cr": 2643.9,
+ "market_cap_cr": 2706.3,
  "shares": 281234600.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-22",
+ "shares_as_of": "2026-12-23",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -25,17 +25,17 @@
    "roce5": 4
   },
   "avg_pat_3y": 7714851000.0,
-  "mcap_pat_3y": 3.4270091212390232,
+  "mcap_pat_3y": 3.5079362593004064,
   "avg_pat_5y": 6052675600.0,
-  "mcap_pat_5y": 4.368128492794162,
+  "mcap_pat_5y": 4.471279702814405,
   "avg_cfo_3y": -3437562333.3333335,
   "mcap_cfo_3y": null,
   "avg_cfo_5y": -347154000.0,
   "mcap_cfo_5y": null,
   "avg_fcfe_3y": 2117985666.6666667,
-  "mcap_fcfe_3y": 12.483023451055775,
+  "mcap_fcfe_3y": 12.777803921871048,
   "avg_fcfe_5y": 1705491400.0,
-  "mcap_fcfe_5y": 15.502197634066052,
+  "mcap_fcfe_5y": 15.868274421084738,
   "roce_3y": 0.21668707607228396,
   "pat_cagr_3y": 0.0349365439697884,
   "roce_5y": 0.21947153772378813,
@@ -63,6 +63,7 @@
    "pat_continuing": 3754048000.0,
    "pat_discontinued": 0.0,
    "exceptional": 852520000.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": 2901528000.0,
    "cfo": null,
    "capex": null,
@@ -78,6 +79,7 @@
    "pat_continuing": 3549058000.0,
    "pat_discontinued": 0.0,
    "exceptional": 213995000.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": 3335063000.0,
    "cfo": -3364432000.0,
    "capex": 3573041000.0,
@@ -93,6 +95,7 @@
    "pat_continuing": 4402211000.0,
    "pat_discontinued": 0.0,
    "exceptional": 618449000.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": 3783762000.0,
    "cfo": 11941349000.0,
    "capex": 1537707000.0,
@@ -108,6 +111,7 @@
    "pat_continuing": 7337777000.0,
    "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": 7337777000.0,
    "cfo": -3156421000.0,
    "capex": 828617000.0,
@@ -123,6 +127,7 @@
    "pat_continuing": 10206143000.0,
    "pat_discontinued": 0.0,
    "exceptional": -1406280000.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": 11612423000.0,
    "cfo": -5665804000.0,
    "capex": 279754000.0,
@@ -138,6 +143,7 @@
    "pat_continuing": 4194353000.0,
    "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": 4194353000.0,
    "cfo": -1490462000.0,
    "capex": 136951000.0,
@@ -151,9 +157,51 @@
  },
  "monthly": [
   {
+   "month": "2022-01",
+   "high": 318.0,
+   "low": 280.0,
+   "close": 315.35,
+   "last": "2022-01-31"
+  },
+  {
+   "month": "2022-02",
+   "high": 329.85,
+   "low": 292.1,
+   "close": 309.6,
+   "last": "2022-02-28"
+  },
+  {
+   "month": "2022-03",
+   "high": 324.0,
+   "low": 267.6,
+   "close": 284.15,
+   "last": "2022-03-31"
+  },
+  {
+   "month": "2022-04",
+   "high": 297.0,
+   "low": 268.0,
+   "close": 270.35,
+   "last": "2022-04-29"
+  },
+  {
+   "month": "2022-05",
+   "high": 278.0,
+   "low": 220.8,
+   "close": 260.0,
+   "last": "2022-05-31"
+  },
+  {
+   "month": "2022-06",
+   "high": 263.0,
+   "low": 207.5,
+   "close": 233.05,
+   "last": "2022-06-30"
+  },
+  {
    "month": "2022-07",
    "high": 264.35,
-   "low": 247.75,
+   "low": 228.7,
    "close": 263.6,
    "last": "2022-07-29"
   },
@@ -524,13 +572,37 @@
   {
    "month": "2026-12",
    "high": 103.9,
-   "low": 93.1,
-   "close": 94.01,
-   "last": "2026-12-22"
+   "low": 92.7,
+   "close": 96.25,
+   "last": "2026-12-23"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2022-01",
+   "market_cap_cr": 8868.7
+  },
+  {
+   "month": "2022-02",
+   "market_cap_cr": 8707.0
+  },
+  {
+   "month": "2022-03",
+   "market_cap_cr": 7991.3
+  },
+  {
+   "month": "2022-04",
+   "market_cap_cr": 7603.2
+  },
+  {
+   "month": "2022-05",
+   "market_cap_cr": 7312.1
+  },
+  {
+   "month": "2022-06",
+   "market_cap_cr": 6554.2
+  },
   {
    "month": "2022-07",
    "market_cap_cr": 7413.3
@@ -745,7 +817,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 2643.9
+   "market_cap_cr": 2706.9
   }
  ],
  "median_multiple": null,

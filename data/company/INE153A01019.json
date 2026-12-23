@@ -6,12 +6,12 @@
  "listed_on": "NSE+BSE",
  "industry": null,
  "standalone_only": false,
- "price": 23.57,
+ "price": 23.87,
  "price_exchange": "NSE",
- "market_cap_cr": 1484.9,
+ "market_cap_cr": 1503.8,
  "shares": 630000000.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-22",
+ "shares_as_of": "2026-12-23",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -29,13 +29,13 @@
   "avg_pat_5y": -30456306000.0,
   "mcap_pat_5y": null,
   "avg_cfo_3y": 2154583333.3333335,
-  "mcap_cfo_3y": 6.891866176754979,
+  "mcap_cfo_3y": 6.979586153548636,
   "avg_cfo_5y": 2827914000.0,
-  "mcap_cfo_5y": 5.250902255160518,
+  "mcap_cfo_5y": 5.3177359707544145,
   "avg_fcfe_3y": 25879416666.666668,
-  "mcap_fcfe_3y": 0.5737803209114064,
+  "mcap_fcfe_3y": 0.5810834221533844,
   "avg_fcfe_5y": 2163792000.0,
-  "mcap_fcfe_5y": 6.86253577053617,
+  "mcap_fcfe_5y": 6.949882428625302,
   "roce_3y": -0.05907420316457762,
   "pat_cagr_3y": null,
   "roce_5y": -0.06351826566648458,
@@ -63,6 +63,7 @@
    "pat_continuing": -24620710000.0,
    "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": -24620710000.0,
    "cfo": null,
    "capex": null,
@@ -78,6 +79,7 @@
    "pat_continuing": -26042790000.0,
    "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": -26042790000.0,
    "cfo": 7037370000.0,
    "capex": 128460000.0,
@@ -93,6 +95,7 @@
    "pat_continuing": -29163510000.0,
    "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": -29163510000.0,
    "cfo": 638450000.0,
    "capex": 436810000.0,
@@ -108,6 +111,7 @@
    "pat_continuing": -32693430000.0,
    "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": -32693430000.0,
    "cfo": 1300950000.0,
    "capex": 731280000.0,
@@ -123,6 +127,7 @@
    "pat_continuing": -33295100000.0,
    "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": -33295100000.0,
    "cfo": 3398400000.0,
    "capex": 357700000.0,
@@ -138,6 +143,7 @@
    "pat_continuing": -31086700000.0,
    "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": -31086700000.0,
    "cfo": 1764400000.0,
    "capex": 249000000.0,
@@ -151,9 +157,51 @@
  },
  "monthly": [
   {
+   "month": "2022-01",
+   "high": 29.45,
+   "low": 27.0,
+   "close": 27.25,
+   "last": "2022-01-31"
+  },
+  {
+   "month": "2022-02",
+   "high": 30.75,
+   "low": 20.85,
+   "close": 22.55,
+   "last": "2022-02-28"
+  },
+  {
+   "month": "2022-03",
+   "high": 26.05,
+   "low": 21.65,
+   "close": 22.6,
+   "last": "2022-03-31"
+  },
+  {
+   "month": "2022-04",
+   "high": 30.5,
+   "low": 22.55,
+   "close": 25.65,
+   "last": "2022-04-29"
+  },
+  {
+   "month": "2022-05",
+   "high": 25.7,
+   "low": 20.05,
+   "close": 21.85,
+   "last": "2022-05-31"
+  },
+  {
+   "month": "2022-06",
+   "high": 22.65,
+   "low": 16.65,
+   "close": 18.85,
+   "last": "2022-06-30"
+  },
+  {
    "month": "2022-07",
    "high": 28.45,
-   "low": 22.2,
+   "low": 18.7,
    "close": 24.75,
    "last": "2022-07-29"
   },
@@ -280,12 +328,36 @@
    "month": "2026-12",
    "high": 25.0,
    "low": 23.4,
-   "close": 23.57,
-   "last": "2026-12-22"
+   "close": 23.85,
+   "last": "2026-12-23"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2022-01",
+   "market_cap_cr": 1716.8
+  },
+  {
+   "month": "2022-02",
+   "market_cap_cr": 1420.7
+  },
+  {
+   "month": "2022-03",
+   "market_cap_cr": 1423.8
+  },
+  {
+   "month": "2022-04",
+   "market_cap_cr": 1616.0
+  },
+  {
+   "month": "2022-05",
+   "market_cap_cr": 1376.5
+  },
+  {
+   "month": "2022-06",
+   "market_cap_cr": 1187.5
+  },
   {
    "month": "2022-07",
    "market_cap_cr": 1559.2
@@ -360,7 +432,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 1484.9
+   "market_cap_cr": 1502.5
   }
  ],
  "median_multiple": null,

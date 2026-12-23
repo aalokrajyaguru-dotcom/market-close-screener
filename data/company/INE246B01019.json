@@ -6,12 +6,12 @@
  "listed_on": "NSE+BSE",
  "industry": null,
  "standalone_only": false,
- "price": 571.95,
+ "price": 563.7,
  "price_exchange": "NSE",
- "market_cap_cr": 2150.3,
+ "market_cap_cr": 2119.3,
  "shares": 37596664.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-22",
+ "shares_as_of": "2026-12-23",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -29,13 +29,13 @@
   "avg_pat_5y": -984916000.0,
   "mcap_pat_5y": null,
   "avg_cfo_3y": 1171846666.6666667,
-  "mcap_cfo_3y": 18.35002188124726,
+  "mcap_cfo_3y": 18.08533496714587,
   "avg_cfo_5y": 967374000.0,
-  "mcap_cfo_5y": 22.228643704296374,
+  "mcap_cfo_5y": 21.90801023885281,
   "avg_fcfe_3y": 1044180000.0,
-  "mcap_fcfe_3y": 20.593587288398552,
+  "mcap_fcfe_3y": 20.296538429006493,
   "avg_fcfe_5y": 791466000.0,
-  "mcap_fcfe_5y": 27.169091249403007,
+  "mcap_fcfe_5y": 26.77719509972633,
   "roce_3y": -0.12710610880003156,
   "pat_cagr_3y": null,
   "roce_5y": -0.18702340004513182,
@@ -63,6 +63,7 @@
    "pat_continuing": 566630000.0,
    "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": 566630000.0,
    "cfo": null,
    "capex": null,
@@ -78,6 +79,7 @@
    "pat_continuing": -730340000.0,
    "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": -730340000.0,
    "cfo": 918410000.0,
    "capex": 876540000.0,
@@ -93,6 +95,7 @@
    "pat_continuing": -2068750000.0,
    "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": -2068750000.0,
    "cfo": 402920000.0,
    "capex": 0.0,
@@ -108,6 +111,7 @@
    "pat_continuing": -2417310000.0,
    "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": -2417310000.0,
    "cfo": 1037580000.0,
    "capex": 0.0,
@@ -123,6 +127,7 @@
    "pat_continuing": -342890000.0,
    "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": -342890000.0,
    "cfo": 1133470000.0,
    "capex": 3000000.0,
@@ -138,6 +143,7 @@
    "pat_continuing": 419720000.0,
    "pat_discontinued": 0.0,
    "exceptional": -214990000.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": 634710000.0,
    "cfo": 1344490000.0,
    "capex": 0.0,
@@ -151,9 +157,51 @@
  },
  "monthly": [
   {
+   "month": "2022-01",
+   "high": 422.05,
+   "low": 386.0,
+   "close": 406.15,
+   "last": "2022-01-31"
+  },
+  {
+   "month": "2022-02",
+   "high": 422.4,
+   "low": 274.65,
+   "close": 301.3,
+   "last": "2022-02-28"
+  },
+  {
+   "month": "2022-03",
+   "high": 322.55,
+   "low": 262.0,
+   "close": 264.25,
+   "last": "2022-03-31"
+  },
+  {
+   "month": "2022-04",
+   "high": 375.0,
+   "low": 265.0,
+   "close": 310.55,
+   "last": "2022-04-29"
+  },
+  {
+   "month": "2022-05",
+   "high": 307.95,
+   "low": 222.55,
+   "close": 252.35,
+   "last": "2022-05-31"
+  },
+  {
+   "month": "2022-06",
+   "high": 312.9,
+   "low": 222.95,
+   "close": 280.8,
+   "last": "2022-06-30"
+  },
+  {
    "month": "2022-07",
    "high": 336.2,
-   "low": 269.25,
+   "low": 268.5,
    "close": 278.15,
    "last": "2022-07-29"
   },
@@ -280,12 +328,36 @@
    "month": "2026-12",
    "high": 584.2,
    "low": 559.05,
-   "close": 571.95,
-   "last": "2026-12-22"
+   "close": 563.3,
+   "last": "2026-12-23"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2022-01",
+   "market_cap_cr": 1527.0
+  },
+  {
+   "month": "2022-02",
+   "market_cap_cr": 1132.8
+  },
+  {
+   "month": "2022-03",
+   "market_cap_cr": 993.5
+  },
+  {
+   "month": "2022-04",
+   "market_cap_cr": 1167.6
+  },
+  {
+   "month": "2022-05",
+   "market_cap_cr": 948.8
+  },
+  {
+   "month": "2022-06",
+   "market_cap_cr": 1055.7
+  },
   {
    "month": "2022-07",
    "market_cap_cr": 1045.8
@@ -360,7 +432,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 2150.3
+   "market_cap_cr": 2117.8
   }
  ],
  "median_multiple": null,

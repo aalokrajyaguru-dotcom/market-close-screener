@@ -6,12 +6,12 @@
  "listed_on": "NSE+BSE",
  "industry": null,
  "standalone_only": false,
- "price": 36.78,
+ "price": 38.61,
  "price_exchange": "NSE",
- "market_cap_cr": 957.8,
+ "market_cap_cr": 1005.4,
  "shares": 260403681.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-22",
+ "shares_as_of": "2026-12-23",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -27,15 +27,15 @@
   "avg_pat_3y": -51072666.666666664,
   "mcap_pat_3y": null,
   "avg_pat_5y": 34922800.0,
-  "mcap_pat_5y": 274.2519897373636,
+  "mcap_pat_5y": 287.8974802535879,
   "avg_cfo_3y": -11784666.666666666,
   "mcap_cfo_3y": null,
   "avg_cfo_5y": 603400000.0,
-  "mcap_cfo_5y": 15.872799779913823,
+  "mcap_cfo_5y": 16.662555723235002,
   "avg_fcfe_3y": -49778333.333333336,
   "mcap_fcfe_3y": null,
   "avg_fcfe_5y": 382527400.0,
-  "mcap_fcfe_5y": 25.037807454315693,
+  "mcap_fcfe_5y": 26.283571120395557,
   "roce_3y": 0.016913040232353595,
   "pat_cagr_3y": null,
   "roce_5y": 0.12372665739021005,
@@ -63,6 +63,7 @@
    "pat_continuing": -806213000.0,
    "pat_discontinued": 0.0,
    "exceptional": -56908000.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": -749305000.0,
    "cfo": null,
    "capex": null,
@@ -78,6 +79,7 @@
    "pat_continuing": -952255000.0,
    "pat_discontinued": 0.0,
    "exceptional": -342008000.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": -610247000.0,
    "cfo": -220803000.0,
    "capex": 83000.0,
@@ -93,6 +95,7 @@
    "pat_continuing": 2377772000.0,
    "pat_discontinued": 0.0,
    "exceptional": 1439693000.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": 938079000.0,
    "cfo": 3273157000.0,
    "capex": 20056000.0,
@@ -108,6 +111,7 @@
    "pat_continuing": 659326000.0,
    "pat_discontinued": 0.0,
    "exceptional": 724820000.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": -65494000.0,
    "cfo": 4882000.0,
    "capex": 24653000.0,
@@ -123,6 +127,7 @@
    "pat_continuing": -85611000.0,
    "pat_discontinued": 0.0,
    "exceptional": -66969000.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": -18642000.0,
    "cfo": 201835000.0,
    "capex": 9400000.0,
@@ -138,6 +143,7 @@
    "pat_continuing": -99635000.0,
    "pat_discontinued": 0.0,
    "exceptional": -30553000.0,
+   "regulatory_deferral_movement": null,
    "pat_ex_exceptional": -69082000.0,
    "cfo": -242071000.0,
    "capex": 629478000.0,
@@ -151,9 +157,51 @@
  },
  "monthly": [
   {
+   "month": "2022-01",
+   "high": 6.4,
+   "low": 5.75,
+   "close": 6.15,
+   "last": "2022-01-31"
+  },
+  {
+   "month": "2022-02",
+   "high": 6.65,
+   "low": 5.05,
+   "close": 5.5,
+   "last": "2022-02-28"
+  },
+  {
+   "month": "2022-03",
+   "high": 5.95,
+   "low": 4.6,
+   "close": 4.9,
+   "last": "2022-03-31"
+  },
+  {
+   "month": "2022-04",
+   "high": 7.7,
+   "low": 4.8,
+   "close": 6.45,
+   "last": "2022-04-29"
+  },
+  {
+   "month": "2022-05",
+   "high": 6.9,
+   "low": 4.75,
+   "close": 6.0,
+   "last": "2022-05-31"
+  },
+  {
+   "month": "2022-06",
+   "high": 6.35,
+   "low": 4.55,
+   "close": 5.15,
+   "last": "2022-06-30"
+  },
+  {
    "month": "2022-07",
    "high": 8.25,
-   "low": 6.0,
+   "low": 5.4,
    "close": 7.55,
    "last": "2022-07-29"
   },
@@ -280,12 +328,36 @@
    "month": "2026-12",
    "high": 40.55,
    "low": 35.3,
-   "close": 36.78,
-   "last": "2026-12-22"
+   "close": 38.59,
+   "last": "2026-12-23"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2022-01",
+   "market_cap_cr": 160.1
+  },
+  {
+   "month": "2022-02",
+   "market_cap_cr": 143.2
+  },
+  {
+   "month": "2022-03",
+   "market_cap_cr": 127.6
+  },
+  {
+   "month": "2022-04",
+   "market_cap_cr": 168.0
+  },
+  {
+   "month": "2022-05",
+   "market_cap_cr": 156.2
+  },
+  {
+   "month": "2022-06",
+   "market_cap_cr": 134.1
+  },
   {
    "month": "2022-07",
    "market_cap_cr": 196.6
@@ -360,7 +432,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 957.8
+   "market_cap_cr": 1004.9
   }
  ],
  "median_multiple": null,

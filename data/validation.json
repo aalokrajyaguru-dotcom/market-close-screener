@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-22T18:36:54.825181+00:00",
- "as_of": "2026-12-22",
+ "generated_at": "2026-12-23T11:08:47.904493+00:00",
+ "as_of": "2026-12-23",
  "ok": true,
- "rows": 578,
- "coverage_count": 577,
+ "rows": 796,
+ "coverage_count": 795,
  "checks_run": [
   "nse_mcap_parsed",
   "duplicate_isin",
@@ -24,7 +24,7 @@
   "no_fundamentals"
  ],
  "failure_count": 0,
- "warning_count": 67,
+ "warning_count": 86,
  "failures": [],
  "warnings": [
   {
@@ -33,7 +33,7 @@
   },
   {
    "check": "pat_ebit_sanity",
-   "message": "Health X Platform Limited FY2025: PAT ex-exceptional Rs68cr is >3x EBIT Rs-2cr — discontinued/other-income pollution?"
+   "message": "Health X Platform Limited FY2025: PAT ex-exceptional Rs68cr is >3x EBIT Rs-2cr — discontinued/regulatory-deferral/other-income pollution?"
   },
   {
    "check": "missing_inputs",
@@ -48,10 +48,6 @@
    "message": "Prime Securities Limited FY2023: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
   },
   {
-   "check": "pat_ebit_sanity",
-   "message": "Reliance Infrastructure Limited FY2026: PAT ex-exceptional Rs3,889cr is >3x EBIT Rs-41cr — discontinued/other-income pollution?"
-  },
-  {
    "check": "missing_inputs",
    "message": "Gujarat Ambuja Exports Limited FY2022: face value 0 in filing; share count must come from another year/source"
   },
@@ -61,7 +57,7 @@
   },
   {
    "check": "pat_ebit_sanity",
-   "message": "Viceroy Hotels Limited FY2025: PAT ex-exceptional Rs77cr is >3x EBIT Rs25cr — discontinued/other-income pollution?"
+   "message": "Viceroy Hotels Limited FY2025: PAT ex-exceptional Rs77cr is >3x EBIT Rs25cr — discontinued/regulatory-deferral/other-income pollution?"
   },
   {
    "check": "missing_inputs",
@@ -109,7 +105,7 @@
   },
   {
    "check": "pat_ebit_sanity",
-   "message": "Deep Industries Limited FY2021: PAT ex-exceptional Rs65cr is >3x EBIT Rs-1cr — discontinued/other-income pollution?"
+   "message": "Deep Industries Limited FY2021: PAT ex-exceptional Rs65cr is >3x EBIT Rs-1cr — discontinued/regulatory-deferral/other-income pollution?"
   },
   {
    "check": "units_sanity",
@@ -293,7 +289,87 @@
   },
   {
    "check": "missing_inputs",
+   "message": "Beardsell Limited FY2022: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Urja Global Limited FY2021: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "units_sanity",
+   "message": "Birlanu Limited FY2025: pat_ex_exceptional jumped 62x YoY (-1.8cr -> -113.7cr) — unit error?"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Astec Lifesciences Limited FY2025: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "units_sanity",
+   "message": "Galaxy Surfactants Limited FY2023: cfo jumped 116x YoY (4.9cr -> 573.0cr) — unit error?"
+  },
+  {
+   "check": "units_sanity",
+   "message": "Kitex Garments Limited FY2023: cfo jumped 99x YoY (3.0cr -> 295.3cr) — unit error?"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Religare Enterprises Limited FY2024: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Religare Enterprises Limited FY2025: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Religare Enterprises Limited FY2026: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Solara Active Pharma Sciences Limited FY2021: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
    "message": "Knr Constructions Limited FY2026: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Shah Alloys Limited FY2026: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "units_sanity",
+   "message": "Securekloud Technologies Limited FY2022: pat_ex_exceptional jumped -83x YoY (1.2cr -> -97.9cr) — unit error?"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "The State Trading Corporation Of India Limited FY2026: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Keynote Financial Services Limited FY2023: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Keynote Financial Services Limited FY2024: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Cineline India Limited FY2024: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "The Andhra Sugars Limited FY2024: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Oriental Hotels Limited FY2022: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Tribhovandas Bhimji Zaveri Limited FY2022: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Chemfab Alkalis Limited FY2022: face value 0 in filing; share count must come from another year/source"
   }
  ],
  "quarantined": [
@@ -310,7 +386,21 @@
    "reasons": [
     "Sundram Fasteners Limited (INE387A01021) is a BSE 500 constituent"
    ]
+  },
+  {
+   "isin": "INE686Y01026",
+   "name": "Fine Organic Industries Limited",
+   "reasons": [
+    "Fine Organic Industries Limited (INE686Y01026) is a BSE 500 constituent"
+   ]
+  },
+  {
+   "isin": "INE703B01027",
+   "name": "Ratnamani Metals & Tubes Limited",
+   "reasons": [
+    "Ratnamani Metals & Tubes Limited (INE703B01027) is a BSE 500 constituent"
+   ]
   }
  ],
- "quarantined_count": 2
+ "quarantined_count": 4
 }
