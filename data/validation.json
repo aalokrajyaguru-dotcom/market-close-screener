@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-23T11:08:47.904493+00:00",
+ "generated_at": "2026-12-23T18:32:39.387291+00:00",
  "as_of": "2026-12-23",
  "ok": true,
- "rows": 796,
- "coverage_count": 795,
+ "rows": 925,
+ "coverage_count": 924,
  "checks_run": [
   "nse_mcap_parsed",
   "duplicate_isin",
@@ -24,7 +24,7 @@
   "no_fundamentals"
  ],
  "failure_count": 0,
- "warning_count": 86,
+ "warning_count": 97,
  "failures": [],
  "warnings": [
   {
@@ -370,6 +370,50 @@
   {
    "check": "missing_inputs",
    "message": "Chemfab Alkalis Limited FY2022: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Jindal Photo Limited FY2024: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
+  },
+  {
+   "check": "units_sanity",
+   "message": "Rattanindia Enterprises Limited FY2023: cfo jumped 50x YoY (-13.5cr -> -679.1cr) — unit error?"
+  },
+  {
+   "check": "units_sanity",
+   "message": "Gss Infotech Limited FY2025: debt jumped 120x YoY (1.4cr -> 164.3cr) — unit error?"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Tv Vision Limited FY2023: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Inventure Growth & Securities Limited FY2023: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "S&S Power Switchgears Limited FY2024: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
+  },
+  {
+   "check": "pat_ebit_sanity",
+   "message": "Mbl Infrastructure Limited FY2021: PAT ex-exceptional Rs54cr is >3x EBIT Rs8cr — discontinued/regulatory-deferral/other-income pollution?"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Geecee Ventures Limited FY2025: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "India Shelter Finance Corporation Limited FY2024: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Asian Hotels (East) Limited FY2025: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Lyka Labs Limited FY2024: face value 0 in filing; share count must come from another year/source"
   }
  ],
  "quarantined": [
@@ -400,7 +444,14 @@
    "reasons": [
     "Ratnamani Metals & Tubes Limited (INE703B01027) is a BSE 500 constituent"
    ]
+  },
+  {
+   "isin": "INE901L01018",
+   "name": "Alembic Pharmaceuticals Limited",
+   "reasons": [
+    "Alembic Pharmaceuticals Limited (INE901L01018) is a BSE 500 constituent"
+   ]
   }
  ],
- "quarantined_count": 4
+ "quarantined_count": 5
 }
