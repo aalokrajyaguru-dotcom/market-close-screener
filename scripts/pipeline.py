@@ -32,20 +32,33 @@ from universe import build_universe
 # Bump when fundamental definitions change: cached records below this
 # version are refetched first in backfill, and their PAT is not trusted
 # for rankings until refetched (v2: consolidated-only + continuing-ops
-# PAT; pre-v2 cache may hold standalone years / discontinued gains).
-FUNDAMENTALS_VERSION = 2
+# PAT; pre-v2 cache may hold standalone years / discontinued gains;
+# v3: regulatory-deferral movement excluded from PAT).
+FUNDAMENTALS_VERSION = 3
+
+def _pat_suspect(y):
+    """Pre-v3 year whose PAT may include a regulatory-deferral gain:
+    PAT far above EBIT (Reliance Infra FY26 PAT Rs3,889cr, EBIT
+    -Rs41cr). Only these years are blanked/refetched on v3 upgrade;
+    non-regulated companies' PAT definition is unchanged, so a
+    blanket blanking would needlessly crater coverage again."""
+    pat, ebit = y.get("pat_ex_exceptional"), y.get("ebit")
+    return bool(pat and pat > 1e9 and ebit is not None
+                and pat > 2 * abs(ebit))
 
 def sanitize_years(years, version):
     """Consolidated only, always — even from old cache. PAT from a
     pre-v2 record is untrusted (may include discontinued gains), so
-    pat_ex_exceptional is blanked until the company is refetched;
+    pat_ex_exceptional is blanked until refetched (pre-v2: all years;
+    v2->v3: only regulatory-deferral-suspect years, see _pat_suspect);
     CFO/FCFE/ROCE from consolidated years remain usable."""
     out = {}
     for fy, y in years.items():
         if (y.get("basis") or "").lower() != "consolidated":
             continue
         y = dict(y)
-        if version < FUNDAMENTALS_VERSION or y.get("pat_continuing") is None:
+        if version < 2 or y.get("pat_continuing") is None or \
+                (version < FUNDAMENTALS_VERSION and _pat_suspect(y)):
             y["pat_ex_exceptional"] = None
         out[fy] = y
     return out
@@ -122,7 +135,12 @@ def cmd_backfill(args):
         if not path.exists():
             return False
         rec = load_json(path, {}) or {}
-        return (rec.get("fundamentals_version") or 1) < FUNDAMENTALS_VERSION
+        v = rec.get("fundamentals_version") or 1
+        if v < 2:
+            return True
+        if v < FUNDAMENTALS_VERSION:
+            return any(_pat_suspect(y) for y in (rec.get("years") or {}).values())
+        return False
     todo = [c for c in companies
             if (not (DATA / "fundamentals" / f"{c['isin']}.json").exists()
                 or _stale(c))
@@ -282,7 +300,8 @@ def build_site_data(session=None):
             "listing_date": rec.get("listing_date"),
             "years": {str(fy): {k: y.get(k) for k in
                                 ("pat", "pat_continuing", "pat_discontinued",
-                                 "exceptional", "pat_ex_exceptional", "cfo", "capex",
+                                 "exceptional", "regulatory_deferral_movement",
+                                 "pat_ex_exceptional", "cfo", "capex",
                                  "equity", "debt", "ebit", "basis", "source", "xbrl_url")}
                       for fy, y in sorted(years.items())},
             "monthly": monthly, "valuation_line": vline,

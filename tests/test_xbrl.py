@@ -26,3 +26,20 @@ out = parse_annual_xbrl(xml, 2025)
 assert out["pat_continuing"] == 520000000, out
 assert out["pat_ex_exceptional"] == 520000000, out
 print("xbrl continuing-ops ok")
+
+# Reliance Infra FY25-like: continuing PAT Rs8,490cr includes
+# +Rs6,426cr regulatory deferral movement (added after tax) and
+# Rs1,100cr exceptional. Screener PAT must exclude both:
+# 8490 - 1100 - 6426 = Rs964cr.
+xml = b'''<xbrl xmlns:in="urn:x">
+<in:ProfitLossForPeriod contextRef="FourD">91772000000</in:ProfitLossForPeriod>
+<in:ProfitLossFromContinuingOperations contextRef="FourD">84901000000</in:ProfitLossFromContinuingOperations>
+<in:ExceptionalItemsBeforeTax contextRef="FourD">10997000000</in:ExceptionalItemsBeforeTax>
+<in:NetMovementInRegulatoryDeferralAccountBalancesRelatedToProfitOrLossAndNetMovementInRelatedDeferredTax contextRef="FourD">64257500000</in:NetMovementInRegulatoryDeferralAccountBalancesRelatedToProfitOrLossAndNetMovementInRelatedDeferredTax>
+<in:CashFlowsFromUsedInOperatingActivities contextRef="FourD">500</in:CashFlowsFromUsedInOperatingActivities>
+<in:Equity contextRef="OneI">5000</in:Equity>
+</xbrl>'''
+out = parse_annual_xbrl(xml, 2025)
+assert out["regulatory_deferral_movement"] == 64257500000, out
+assert abs(out["pat_ex_exceptional"] - 9646500000) < 1, out
+print("xbrl regulatory-deferral ok")

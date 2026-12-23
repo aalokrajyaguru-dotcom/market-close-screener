@@ -25,7 +25,7 @@ Combining RHP years with post-listing reported years gives a minimum of
 computed for every company in the universe. Where a reported year and an
 RHP year overlap, the reported (audited, post-listing) figure wins.
 
-## Metrics (consolidated ONLY — never standalone; PAT = continuing operations ex-exceptional, discontinued operations excluded entirely)
+## Metrics (consolidated ONLY — never standalone; PAT = continuing operations ex-exceptional, discontinued operations and regulatory-deferral movements excluded entirely)
 
 For each company, using completed financial years:
 

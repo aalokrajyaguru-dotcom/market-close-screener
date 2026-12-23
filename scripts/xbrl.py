@@ -17,6 +17,20 @@ FLOW_TAGS = {
     "cfo_discontinued": ["CashFlowsFromUsedInOperatingActivitiesDiscontinuedOperations",
                          "NetCashFlowsFromUsedInOperatingActivitiesDiscontinuedOperations"],
     "exceptional": ["ExceptionalItemsBeforeTax"],
+    # Ind AS 114: net movement in regulatory deferral balances is
+    # presented AFTER tax, added to (PBT - tax) to reach continuing
+    # PAT (Reliance Infra FY25: PBT Rs2,058cr, movement +Rs6,426cr,
+    # continuing PAT Rs8,490cr). It is non-cash future-tariff income,
+    # excluded from screener PAT by Aalok's decision 2026-12-21.
+    # Tag includes related deferred tax movement => after-tax.
+    "regulatory_deferral_movement": [
+        "NetMovementInRegulatoryDeferralAccountBalancesRelatedToProfitOrLossAndNetMovementInRelatedDeferredTax",
+        "NetMovementInRegulatoryDeferralAccountBalancesRelatedToProfitOrLossAndTheRelatedDeferredTaxMovement",
+        "NetMovementInRegulatoryDeferralAccountBalancesRelatedToProfitOrLoss",
+        "NetMovementInRegulatoryDeferralAccountBalances",
+        "MovementInRegulatoryDeferralAccountBalances",
+        "ChangesInRegulatoryDeferralAccountBalances",
+        "RegulatoryDeferralAccountBalancesNetMovementRelatedToProfitOrLoss"],
     "pbt_before_exceptional": ["ProfitBeforeExceptionalItemsAndTax"],
     "tax": ["TaxExpense"],
     "finance_costs": ["FinanceCosts"],
@@ -123,6 +137,7 @@ def parse_annual_xbrl(xml_bytes, fy_end_year=None):
     if "pat" not in out:
         return None
     out.setdefault("exceptional", 0.0)
+    out.setdefault("regulatory_deferral_movement", 0.0)
     # PAT ex-exceptional = CONTINUING operations only. Demerger gains
     # sit in discontinued operations (Raymond FY25: total PAT
     # Rs7,636cr, continuing ~Rs52cr) and must never enter earnings.
@@ -136,7 +151,10 @@ def parse_annual_xbrl(xml_bytes, fy_end_year=None):
         # No discontinued split filed => all profit is continuing.
         out["pat_continuing"] = out["pat"]
         out["pat_discontinued"] = 0.0
-    out["pat_ex_exceptional"] = out["pat_continuing"] - out["exceptional"]
+    # Subtract regulatory-deferral movement too: it was ADDED after tax
+    # to reach pat_continuing, so removing it gives underlying PAT.
+    out["pat_ex_exceptional"] = (out["pat_continuing"] - out["exceptional"]
+                                 - out["regulatory_deferral_movement"])
     if out.get("cfo") is not None and out.get("cfo_discontinued"):
         out["cfo_total_incl_discontinued"] = out["cfo"]
         out["cfo"] = out["cfo"] - out["cfo_discontinued"]

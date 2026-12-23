@@ -221,11 +221,14 @@ def parse_results_pdf(pdf_bytes, fy):
         return None
     capex = first_number([r"purchase\s+of\s+property,?\s+plant\s+(?:and|&)\s+equipment"])
     exceptional = first_number([r"exceptional\s+items?"]) or 0.0
+    reg_deferral = first_number(
+        [r"net\s+movement\s+in\s+regulatory\s+deferral\s+account\s+balances"]) or 0.0
     equity = first_number([r"total\s+equity"])
     continuing = pat_cont if pat_cont is not None else pat - pat_disc
     out = {"fy": fy, "fy_end": f"{fy}-03-31", "pat": pat, "exceptional": exceptional,
            "pat_continuing": continuing, "pat_discontinued": pat_disc,
-           "pat_ex_exceptional": continuing - exceptional, "cfo": cfo,
+           "regulatory_deferral_movement": reg_deferral,
+           "pat_ex_exceptional": continuing - exceptional - reg_deferral, "cfo": cfo,
            "source": "BSE annual-results PDF (parsed, validated PAT+CFO)"}
     if capex is not None:
         out["capex"] = abs(capex)

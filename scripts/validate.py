@@ -325,7 +325,7 @@ def validate(payload, fundamentals, universe=None, exclusions=None,
             y = years[fy]
             cont, pat_ex = y.get("pat_continuing"), y.get("pat_ex_exceptional")
             if cont is not None and pat_ex is not None:
-                expected = cont - (y.get("exceptional") or 0.0)
+                expected = cont - (y.get("exceptional") or 0.0) - (y.get("regulatory_deferral_movement") or 0.0)
                 if not _close(pat_ex, expected, tol=0.01):
                     fail("continuing_pat",
                          f"{name} FY{fy}: pat_ex_exceptional "
@@ -337,7 +337,7 @@ def validate(payload, fundamentals, universe=None, exclusions=None,
                 warn("pat_ebit_sanity",
                      f"{name} FY{fy}: PAT ex-exceptional Rs{pat_ex/1e7:,.0f}cr "
                      f"is >3x EBIT Rs{ebit/1e7:,.0f}cr — discontinued/"
-                     "other-income pollution?")
+                     "regulatory-deferral/other-income pollution?")
 
         # 11. Independent recomputation of every published metric
         published = r.get("metrics") or {}
