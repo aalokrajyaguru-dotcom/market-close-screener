@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-23T18:32:39.387291+00:00",
- "as_of": "2026-12-23",
+ "generated_at": "2026-12-24T18:32:11.826101+00:00",
+ "as_of": "2026-12-24",
  "ok": true,
- "rows": 925,
- "coverage_count": 924,
+ "rows": 970,
+ "coverage_count": 969,
  "checks_run": [
   "nse_mcap_parsed",
   "duplicate_isin",
@@ -24,7 +24,7 @@
   "no_fundamentals"
  ],
  "failure_count": 0,
- "warning_count": 97,
+ "warning_count": 100,
  "failures": [],
  "warnings": [
   {
@@ -34,10 +34,6 @@
   {
    "check": "pat_ebit_sanity",
    "message": "Health X Platform Limited FY2025: PAT ex-exceptional Rs68cr is >3x EBIT Rs-2cr — discontinued/regulatory-deferral/other-income pollution?"
-  },
-  {
-   "check": "missing_inputs",
-   "message": "Prudential Sugar Corporation Limited FY2024: face value 0 in filing; share count must come from another year/source"
   },
   {
    "check": "missing_inputs",
@@ -86,6 +82,10 @@
   {
    "check": "units_sanity",
    "message": "Bil Vyapar Limited FY2023: pat_ex_exceptional jumped 117x YoY (-1.3cr -> -150.7cr) — unit error?"
+  },
+  {
+   "check": "price_bhavcopy",
+   "message": "We Win Limited: price 41.2 has no bhavcopy row for the session (not traded / suspended?)"
   },
   {
    "check": "missing_inputs",
@@ -414,9 +414,31 @@
   {
    "check": "missing_inputs",
    "message": "Lyka Labs Limited FY2024: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Mohit Industries Limited FY2025: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Creative Newtech Limited FY2024: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Creative Newtech Limited FY2025: face value 0 in filing; share count must come from another year/source"
   }
  ],
  "quarantined": [
+  {
+   "isin": "INE024D01016",
+   "name": "Prudential Sugar Corporation Limited",
+   "reasons": [
+    "Prudential Sugar Corporation Limited: mcap_pat_3y published 6.540133897603287 != recomputed 6.529727956636536",
+    "Prudential Sugar Corporation Limited: mcap_pat_5y published 7.838720305654059 != recomputed 7.826248196973623",
+    "Prudential Sugar Corporation Limited: mcap_fcfe_3y published 15.902704271760875 != recomputed 15.877401639665791",
+    "Prudential Sugar Corporation Limited: mcap_fcfe_5y published 50.17048734004901 != recomputed 50.0906615845358"
+   ]
+  },
   {
    "isin": "INE330T01021",
    "name": "Happy Forgings Limited",
@@ -429,6 +451,13 @@
    "name": "Sundram Fasteners Limited",
    "reasons": [
     "Sundram Fasteners Limited (INE387A01021) is a BSE 500 constituent"
+   ]
+  },
+  {
+   "isin": "INE542C01019",
+   "name": "Nk Industries Limited",
+   "reasons": [
+    "Nk Industries Limited: price x shares = Rs34.6cr but published mcap Rs33.2cr"
    ]
   },
   {
@@ -453,5 +482,5 @@
    ]
   }
  ],
- "quarantined_count": 5
+ "quarantined_count": 7
 }

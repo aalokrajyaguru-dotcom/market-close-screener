@@ -1,0 +1,757 @@
+{
+ "isin": "INE985W01018",
+ "name": "Creative Newtech Limited",
+ "symbol": "CNL",
+ "bse_code": "544631",
+ "listed_on": "NSE+BSE",
+ "industry": null,
+ "standalone_only": false,
+ "price": 1262.1,
+ "price_exchange": "NSE",
+ "market_cap_cr": 1895.3,
+ "shares": 15016675.0,
+ "shares_source": "nse_pr_bundle",
+ "shares_as_of": "2026-12-24",
+ "metrics": {
+  "latest_fy": 2026,
+  "coverage": {
+   "pat3": 3,
+   "pat5": 5,
+   "cfo3": 3,
+   "cfo5": 5,
+   "fcfe3": 3,
+   "fcfe5": 5,
+   "roce3": 3,
+   "roce5": 4
+  },
+  "avg_pat_3y": 572363666.6666666,
+  "mcap_pat_3y": 33.11276836958554,
+  "avg_pat_5y": 436665400.0,
+  "mcap_pat_5y": 43.402901895822296,
+  "avg_cfo_3y": -931390666.6666666,
+  "mcap_cfo_3y": null,
+  "avg_cfo_5y": -639172400.0,
+  "mcap_cfo_5y": null,
+  "avg_fcfe_3y": -159749333.33333334,
+  "mcap_fcfe_3y": null,
+  "avg_fcfe_5y": -85650600.0,
+  "mcap_fcfe_5y": null,
+  "roce_3y": 0.22123939769866954,
+  "pat_cagr_3y": 0.37182651967011693,
+  "roce_5y": 0.2165475996419816,
+  "pat_cagr_5y": 0.49619450531311826,
+  "fcfe_methods": {
+   "2022": "flows-fallback",
+   "2023": "flows-fallback",
+   "2024": "bs-delta",
+   "2025": "bs-delta",
+   "2026": "bs-delta"
+  }
+ },
+ "years_available": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "listing_date": "05-AUG-2019",
+ "years": {
+  "2021": {
+   "pat": 93822000.0,
+   "pat_continuing": 93822000.0,
+   "pat_discontinued": 0.0,
+   "exceptional": 0.0,
+   "regulatory_deferral_movement": 0.0,
+   "pat_ex_exceptional": 93822000.0,
+   "cfo": null,
+   "capex": null,
+   "equity": null,
+   "debt": null,
+   "ebit": 177064000.0,
+   "basis": "Consolidated",
+   "source": "NSE legacy results",
+   "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_71594_461962_22062021122334_WEB.xml"
+  },
+  "2022": {
+   "pat": 192491000.0,
+   "pat_continuing": 192491000.0,
+   "pat_discontinued": 0.0,
+   "exceptional": -1257000.0,
+   "regulatory_deferral_movement": 0.0,
+   "pat_ex_exceptional": 193748000.0,
+   "cfo": -189308000.0,
+   "capex": 0.0,
+   "equity": null,
+   "debt": null,
+   "ebit": 311296000.0,
+   "basis": "Consolidated",
+   "source": "NSE legacy results",
+   "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_84976_657948_21052022114742_WEB.xml"
+  },
+  "2023": {
+   "pat": 272488000.0,
+   "pat_continuing": 272488000.0,
+   "pat_discontinued": 0.0,
+   "exceptional": 0.0,
+   "regulatory_deferral_movement": 0.0,
+   "pat_ex_exceptional": 272488000.0,
+   "cfo": -212382000.0,
+   "capex": 7142000.0,
+   "equity": 1261552000.0,
+   "debt": 889321000.0,
+   "ebit": 435492000.0,
+   "basis": "Consolidated",
+   "source": "NSE legacy results",
+   "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_93115_855048_27052023044152.xml"
+  },
+  "2024": {
+   "pat": 482512000.0,
+   "pat_continuing": 482512000.0,
+   "pat_discontinued": 0.0,
+   "exceptional": 0.0,
+   "regulatory_deferral_movement": 0.0,
+   "pat_ex_exceptional": 482512000.0,
+   "cfo": -281763000.0,
+   "capex": 5360000.0,
+   "equity": 2240480000.0,
+   "debt": 735588000.0,
+   "ebit": 678888000.0,
+   "basis": "Consolidated",
+   "source": "NSE legacy results",
+   "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_106225_1128075_17052024034454.xml"
+  },
+  "2025": {
+   "pat": 531110000.0,
+   "pat_continuing": 531110000.0,
+   "pat_discontinued": 0.0,
+   "exceptional": 0.0,
+   "regulatory_deferral_movement": 0.0,
+   "pat_ex_exceptional": 531110000.0,
+   "cfo": 218592000.0,
+   "capex": 0.0,
+   "equity": 3092556000.0,
+   "debt": 718046000.0,
+   "ebit": 717009000.0,
+   "basis": "Consolidated",
+   "source": "NSE integrated filing",
+   "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1440150_15052025065834_WEB.xml"
+  },
+  "2026": {
+   "pat": 702929000.0,
+   "pat_continuing": 703469000.0,
+   "pat_discontinued": 0.0,
+   "exceptional": 0.0,
+   "regulatory_deferral_movement": 0.0,
+   "pat_ex_exceptional": 703469000.0,
+   "cfo": -2731001000.0,
+   "capex": 33004000.0,
+   "equity": 3872929000.0,
+   "debt": 3242609000.0,
+   "ebit": 1024803000.0,
+   "basis": "Consolidated",
+   "source": "NSE integrated filing",
+   "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667380_14052026085359_WEB.xml"
+  }
+ },
+ "monthly": [
+  {
+   "month": "2021-02",
+   "high": 124.05,
+   "low": 85.35,
+   "close": 113.0,
+   "last": "2021-02-26"
+  },
+  {
+   "month": "2021-03",
+   "high": 121.8,
+   "low": 88.35,
+   "close": 103.75,
+   "last": "2021-03-31"
+  },
+  {
+   "month": "2021-04",
+   "high": 106.0,
+   "low": 94.5,
+   "close": 100.2,
+   "last": "2021-04-30"
+  },
+  {
+   "month": "2021-05",
+   "high": 103.95,
+   "low": 83.9,
+   "close": 85.55,
+   "last": "2021-05-31"
+  },
+  {
+   "month": "2021-06",
+   "high": 178.05,
+   "low": 84.0,
+   "close": 178.05,
+   "last": "2021-06-30"
+  },
+  {
+   "month": "2021-07",
+   "high": 241.5,
+   "low": 172.3,
+   "close": 218.55,
+   "last": "2021-07-30"
+  },
+  {
+   "month": "2021-08",
+   "high": 279.45,
+   "low": 210.0,
+   "close": 242.4,
+   "last": "2021-08-31"
+  },
+  {
+   "month": "2021-09",
+   "high": 250.0,
+   "low": 205.2,
+   "close": 227.05,
+   "last": "2021-09-30"
+  },
+  {
+   "month": "2021-10",
+   "high": 367.8,
+   "low": 225.0,
+   "close": 367.8,
+   "last": "2021-10-29"
+  },
+  {
+   "month": "2021-11",
+   "high": 437.0,
+   "low": 351.05,
+   "close": 366.35,
+   "last": "2021-11-30"
+  },
+  {
+   "month": "2021-12",
+   "high": 459.6,
+   "low": 364.1,
+   "close": 450.05,
+   "last": "2021-12-31"
+  },
+  {
+   "month": "2022-01",
+   "high": 743.95,
+   "low": 445.0,
+   "close": 643.3,
+   "last": "2022-01-31"
+  },
+  {
+   "month": "2022-02",
+   "high": 665.6,
+   "low": 527.2,
+   "close": 559.35,
+   "last": "2022-02-28"
+  },
+  {
+   "month": "2022-03",
+   "high": 764.0,
+   "low": 552.0,
+   "close": 723.0,
+   "last": "2022-03-31"
+  },
+  {
+   "month": "2022-04",
+   "high": 746.8,
+   "low": 596.8,
+   "close": 622.5,
+   "last": "2022-04-29"
+  },
+  {
+   "month": "2022-05",
+   "high": 665.85,
+   "low": 466.05,
+   "close": 519.05,
+   "last": "2022-05-31"
+  },
+  {
+   "month": "2022-06",
+   "high": 567.5,
+   "low": 469.9,
+   "close": 531.1,
+   "last": "2022-06-30"
+  },
+  {
+   "month": "2022-07",
+   "high": 549.9,
+   "low": 470.15,
+   "close": 482.45,
+   "last": "2022-07-29"
+  },
+  {
+   "month": "2022-08",
+   "high": 548.0,
+   "low": 450.5,
+   "close": 488.4,
+   "last": "2022-08-30"
+  },
+  {
+   "month": "2022-09",
+   "high": 534.6,
+   "low": 442.1,
+   "close": 447.9,
+   "last": "2022-09-30"
+  },
+  {
+   "month": "2022-10",
+   "high": 498.5,
+   "low": 432.0,
+   "close": 457.1,
+   "last": "2022-10-31"
+  },
+  {
+   "month": "2022-11",
+   "high": 549.0,
+   "low": 443.0,
+   "close": 521.05,
+   "last": "2022-11-30"
+  },
+  {
+   "month": "2022-12",
+   "high": 648.8,
+   "low": 485.9,
+   "close": 559.95,
+   "last": "2022-12-30"
+  },
+  {
+   "month": "2023-01",
+   "high": 595.0,
+   "low": 466.05,
+   "close": 522.85,
+   "last": "2023-01-31"
+  },
+  {
+   "month": "2023-02",
+   "high": 536.95,
+   "low": 411.95,
+   "close": 417.55,
+   "last": "2023-02-28"
+  },
+  {
+   "month": "2023-03",
+   "high": 474.2,
+   "low": 396.1,
+   "close": 426.0,
+   "last": "2023-03-31"
+  },
+  {
+   "month": "2023-04",
+   "high": 450.0,
+   "low": 369.6,
+   "close": 377.55,
+   "last": "2023-04-28"
+  },
+  {
+   "month": "2023-05",
+   "high": 427.0,
+   "low": 358.3,
+   "close": 398.8,
+   "last": "2023-05-31"
+  },
+  {
+   "month": "2023-06",
+   "high": 543.1,
+   "low": 389.9,
+   "close": 494.25,
+   "last": "2023-06-30"
+  },
+  {
+   "month": "2023-07",
+   "high": 552.1,
+   "low": 470.05,
+   "close": 548.6,
+   "last": "2023-07-31"
+  },
+  {
+   "month": "2023-08",
+   "high": 627.0,
+   "low": 509.15,
+   "close": 589.8,
+   "last": "2023-08-31"
+  },
+  {
+   "month": "2023-09",
+   "high": 597.5,
+   "low": 502.5,
+   "close": 527.7,
+   "last": "2023-09-29"
+  },
+  {
+   "month": "2023-10",
+   "high": 589.85,
+   "low": 505.8,
+   "close": 565.65,
+   "last": "2023-10-31"
+  },
+  {
+   "month": "2023-11",
+   "high": 848.0,
+   "low": 547.1,
+   "close": 779.6,
+   "last": "2023-11-30"
+  },
+  {
+   "month": "2023-12",
+   "high": 799.9,
+   "low": 687.85,
+   "close": 755.45,
+   "last": "2023-12-29"
+  },
+  {
+   "month": "2026-12",
+   "high": 1383.8,
+   "low": 1237.6,
+   "close": 1262.1,
+   "last": "2026-12-24"
+  }
+ ],
+ "valuation_line": [
+  {
+   "month": "2021-02",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2021-03",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2021-04",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2021-05",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2021-06",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2021-07",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2021-08",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2021-09",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2021-10",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2021-11",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2021-12",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2022-01",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2022-02",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2022-03",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2022-04",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2022-05",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2022-06",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2022-07",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2022-08",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2022-09",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2022-10",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2022-11",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2022-12",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-01",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-02",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-03",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-04",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-05",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-06",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-07",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-08",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-09",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-10",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-11",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2023-12",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2026-12",
+   "value": 485.42499999999995,
+   "pat_fy": 2026
+  }
+ ],
+ "mcap_monthly": [
+  {
+   "month": "2021-02",
+   "market_cap_cr": 169.7
+  },
+  {
+   "month": "2021-03",
+   "market_cap_cr": 155.8
+  },
+  {
+   "month": "2021-04",
+   "market_cap_cr": 150.5
+  },
+  {
+   "month": "2021-05",
+   "market_cap_cr": 128.5
+  },
+  {
+   "month": "2021-06",
+   "market_cap_cr": 267.4
+  },
+  {
+   "month": "2021-07",
+   "market_cap_cr": 328.2
+  },
+  {
+   "month": "2021-08",
+   "market_cap_cr": 364.0
+  },
+  {
+   "month": "2021-09",
+   "market_cap_cr": 341.0
+  },
+  {
+   "month": "2021-10",
+   "market_cap_cr": 552.3
+  },
+  {
+   "month": "2021-11",
+   "market_cap_cr": 550.1
+  },
+  {
+   "month": "2021-12",
+   "market_cap_cr": 675.8
+  },
+  {
+   "month": "2022-01",
+   "market_cap_cr": 966.0
+  },
+  {
+   "month": "2022-02",
+   "market_cap_cr": 840.0
+  },
+  {
+   "month": "2022-03",
+   "market_cap_cr": 1085.7
+  },
+  {
+   "month": "2022-04",
+   "market_cap_cr": 934.8
+  },
+  {
+   "month": "2022-05",
+   "market_cap_cr": 779.4
+  },
+  {
+   "month": "2022-06",
+   "market_cap_cr": 797.5
+  },
+  {
+   "month": "2022-07",
+   "market_cap_cr": 724.5
+  },
+  {
+   "month": "2022-08",
+   "market_cap_cr": 733.4
+  },
+  {
+   "month": "2022-09",
+   "market_cap_cr": 672.6
+  },
+  {
+   "month": "2022-10",
+   "market_cap_cr": 686.4
+  },
+  {
+   "month": "2022-11",
+   "market_cap_cr": 782.4
+  },
+  {
+   "month": "2022-12",
+   "market_cap_cr": 840.9
+  },
+  {
+   "month": "2023-01",
+   "market_cap_cr": 785.1
+  },
+  {
+   "month": "2023-02",
+   "market_cap_cr": 627.0
+  },
+  {
+   "month": "2023-03",
+   "market_cap_cr": 639.7
+  },
+  {
+   "month": "2023-04",
+   "market_cap_cr": 567.0
+  },
+  {
+   "month": "2023-05",
+   "market_cap_cr": 598.9
+  },
+  {
+   "month": "2023-06",
+   "market_cap_cr": 742.2
+  },
+  {
+   "month": "2023-07",
+   "market_cap_cr": 823.8
+  },
+  {
+   "month": "2023-08",
+   "market_cap_cr": 885.7
+  },
+  {
+   "month": "2023-09",
+   "market_cap_cr": 792.4
+  },
+  {
+   "month": "2023-10",
+   "market_cap_cr": 849.4
+  },
+  {
+   "month": "2023-11",
+   "market_cap_cr": 1170.7
+  },
+  {
+   "month": "2023-12",
+   "market_cap_cr": 1134.4
+  },
+  {
+   "month": "2026-12",
+   "market_cap_cr": 1895.3
+  }
+ ],
+ "median_multiple": 10.362175819936628,
+ "annual_reports": [
+  {
+   "fy": "2026",
+   "url": "https://nsearchives.nseindia.in/annual_reports/AR_31658_CNL_2025_2026_A_24125336_07092026111902.pdf"
+  },
+  {
+   "fy": "2025",
+   "url": "https://nsearchives.nseindia.in/annual_reports/AR_28506_CREATIVE_2024_2025_A_45596900_04092025220517.pdf"
+  },
+  {
+   "fy": "2024",
+   "url": "https://nsearchives.nseindia.in/annual_reports/AR_25804_CREATIVE_2023_2024_0509202415058.pdf"
+  }
+ ],
+ "rhp_url": null,
+ "notes": []
+}
