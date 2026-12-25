@@ -68,6 +68,17 @@
     input[type="search"]::placeholder { color:var(--faint); font-style:italic; }
     button.primary { background:var(--brass); color:#1c1508; border-color:var(--brass); font-weight:700; }
     button.primary:hover { color:#1c1508; filter:brightness(1.08); }
+    /* filing-basis segmented filter, sits beside search */
+    .basis-filter { display:inline-flex; border:1px solid var(--rule-strong); border-radius:2px;
+      overflow:hidden; background:var(--paper); }
+    .basis-filter button { border:none; border-radius:0; padding:9px 11px;
+      background:transparent; color:var(--muted); white-space:nowrap; }
+    .basis-filter button + button { border-left:1px solid var(--rule); }
+    .basis-filter button:hover { color:var(--brass); background:var(--brass-soft); }
+    .basis-filter button.active { background:var(--brass); color:#1c1508; font-weight:700; }
+    .basis-filter button.active:hover { color:#1c1508; filter:brightness(1.08); }
+    .basis-filter .n { font-size:.68rem; opacity:.75; margin-left:4px; }
+    .basis-filter button:focus-visible { outline:2px solid var(--brass); outline-offset:-2px; }
 
     .container { max-width:1440px; margin:18px auto 40px; padding:0 20px; }
 
@@ -169,6 +180,8 @@
       .table-wrap { max-height:calc(100dvh - 230px); }
       input[type="search"] { min-width:0; flex:1 1 150px; }
       .controls { width:100%; }
+      .basis-filter { flex:1 1 100%; }
+      .basis-filter button { flex:1; padding:9px 6px; }
       th, td { padding:7px 8px; }
       thead th { min-width:84px; }
       td.company a { font-size:.9rem; }
@@ -193,6 +206,16 @@
         </div>
         <div class="controls">
           <input id="searchInput" type="search" placeholder="Search company or symbol…" />
+          <div class="basis-filter" role="group" aria-label="Filter by filing basis">
+            <button type="button" data-basis="all" class="active" aria-pressed="true"
+              onclick="setBasisFilter('all')" title="All companies">All<span class="n" id="basisCountAll"></span></button>
+            <button type="button" data-basis="standalone" aria-pressed="false"
+              onclick="setBasisFilter('standalone')"
+              title="Only companies with no consolidated filing — standalone figures, simpler structures">Standalone only<span class="n" id="basisCountStandalone"></span></button>
+            <button type="button" data-basis="consolidated" aria-pressed="false"
+              onclick="setBasisFilter('consolidated')"
+              title="Only companies with consolidated filings">Consolidated<span class="n" id="basisCountConsolidated"></span></button>
+          </div>
           <button id="getAppBtn" type="button" onclick="openAppGuide()">Get the App</button>
           <button id="themeToggle" type="button">Newsprint</button>
         </div>
@@ -221,7 +244,7 @@
           <li><strong>ROCE = EBIT ÷ capital employed</strong> (equity + debt; EBIT = PBT ex-exceptional + finance costs; other income not subtracted; lease liabilities excluded — no XBRL tag). Averaged over the window; the 5y figure may average 4 years where FY22 balance sheets are missing from legacy XBRL.</li>
           <li><strong>PAT ex-exceptional</strong> is profit from <strong>continuing operations</strong> after tax, minus exceptional items (pre-tax; no tax split disclosed). Profit/loss from discontinued operations — including demerger gains — and net movements in regulatory deferral account balances (non-cash future-tariff income, Ind AS 114) are excluded entirely. <strong>Consolidated first</strong>: standalone figures are used only when a company has no consolidated filing at all, as a whole series flagged “standalone only” in the table and detail view; bases are never mixed, and a thin consolidated series is never topped up with standalone years.</li>
           <li><strong>NM</strong> = not meaningful: the average for that column is zero/negative (or history is incomplete), so the company is unranked in that column only and sinks to the bottom when sorted by it.</li>
-          <li>Universe: main-board NSE+BSE, no SME, excluding Nifty 500 and BSE 500 constituents, minimum 3 years listed, excluding banks/NBFCs/insurance (AMCs and brokers included). Dual-listed companies appear once, NSE price preferred. Standalone-only filers are included only where no consolidated filing exists and are flagged “standalone only”.</li>
+          <li>Universe: main-board NSE+BSE, no SME, excluding Nifty 500 and BSE 500 constituents, minimum 3 years listed, excluding banks/NBFCs/insurance (AMCs and brokers included). Dual-listed companies appear once, NSE price preferred. Standalone-only filers are included only where no consolidated filing exists and are flagged “standalone only”; use the All / Standalone only / Consolidated filter beside search to view either basis on its own.</li>
           <li>Company graph (Screener.in-style): three series on one ₹-crore log axis — <strong>Market Cap</strong> (monthly close × current share count), <strong>Earnings (PAT bars)</strong> (one bar per financial year = that year's continuing PAT (consolidated, or standalone for flagged standalone-only companies) ex-exceptional, spanning Apr–Mar, with a smoothed earnings line through them) and <strong>Median PE fair value</strong> (smoothed earnings × one constant median PE multiple since listing). Vertical gaps are multiples: market cap below the fair-value line means cheaper than its own median PE; equal slopes mean earnings and market cap grew at the same rate. Legend chips toggle series; tap/drag reads a month. History backfills backwards from Jan 2024 in chunks each weekday run towards listing; prices unadjusted for splits/bonus in v1, and historical market cap uses today's share count, so buybacks/dilution are not reflected in old points.</li>
           <li>Data: BSE, NSE and SEBI public filings only. Prices/market cap refresh each weekday evening; fundamentals refresh when new annual filings appear. Coverage fills in chunk by chunk during backfill — the banner shows how many companies currently have data.</li>
         </ul>
@@ -288,6 +311,7 @@
       { key: "pat_cagr_5y", label: "5y PAT growth", metric: true, desc: true, fmt: fmtPct }
     ];
     let DATA = null, COMPANIES = [], sortKey = "mcap_pat_3y", deferredPrompt = null;
+    let basisFilter = "all"; // all | standalone | consolidated
 
     function fmtNum(v, d) { return v == null ? '<span class="nm">NM</span>' :
       Number(v).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }); }
@@ -346,15 +370,36 @@
              ${c.sortable === false ? "" : `onclick="setSort('${c.key}')"`}>${c.label}${sortKey === c.key ? " ▾" : ""}</th>`).join("");
     }
     function setSort(key) { sortKey = key; render(); }
+    function setBasisFilter(basis) {
+      basisFilter = basis;
+      document.querySelectorAll(".basis-filter button").forEach(b => {
+        const on = b.dataset.basis === basis;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      render();
+    }
+    function updateBasisCounts() {
+      const standalone = COMPANIES.filter(c => c.standalone_only).length;
+      const set = (id, n) => { const el = document.getElementById(id);
+        if (el) el.textContent = COMPANIES.length ? `(${n})` : ""; };
+      set("basisCountAll", COMPANIES.length);
+      set("basisCountStandalone", standalone);
+      set("basisCountConsolidated", COMPANIES.length - standalone);
+    }
 
     function render() {
       renderHead();
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const col = COLUMNS.find(c => c.key === sortKey) || {};
-      let rows = COMPANIES.filter(c => !q ||
+      updateBasisCounts();
+      let rows = COMPANIES.filter(c =>
+        (basisFilter === "all" ||
+          (basisFilter === "standalone" ? !!c.standalone_only : !c.standalone_only)) &&
+        (!q ||
         (c.name || "").toLowerCase().includes(q) ||
         (c.symbol || "").toLowerCase().includes(q) ||
-        (c.bse_code || "").includes(q));
+        (c.bse_code || "").includes(q)));
       rows.sort((a, b) => {
         const va = val(a, sortKey), vb = val(b, sortKey);
         if (va == null && vb == null) return (a.name || "").localeCompare(b.name || "");
@@ -364,7 +409,7 @@
         return col.desc ? vb - va : va - vb; // cheapness ascending = cheapest first
       });
       let rank = 0;
-      document.getElementById("bodyRows").innerHTML = rows.map(c => {
+      document.getElementById("bodyRows").innerHTML = rows.length ? rows.map(c => {
         const ranked = val(c, sortKey) != null;
         if (ranked) rank += 1;
         const cells = COLUMNS.map(colDef => {
@@ -376,9 +421,15 @@
           return `<td>${colDef.fmt ? colDef.fmt(v) : (v == null ? '<span class="nm">NM</span>' : v)}</td>`;
         }).join("");
         return `<tr>${cells}</tr>`;
-      }).join("");
+      }).join("") :
+        `<tr><td colspan="${COLUMNS.length}" style="text-align:left; font-family:var(--serif); font-style:italic; color:var(--muted); padding:18px 14px;">` +
+        (basisFilter === "standalone"
+          ? "No standalone-only companies in the current data yet — they appear here as the backfill reaches companies with no consolidated filing."
+          : "No companies match this filter and search.") + `</td></tr>`;
+      const basisLabel = basisFilter === "standalone" ? " • standalone only"
+        : basisFilter === "consolidated" ? " • consolidated" : "";
       document.getElementById("countLabel").textContent =
-        `${rows.length} companies shown • sorted by ${col.label || sortKey}`;
+        `${rows.length} companies shown${basisLabel} • sorted by ${col.label || sortKey}`;
     }
     document.getElementById("searchInput").addEventListener("input", render);
 
