@@ -6,12 +6,13 @@
  "listed_on": "NSE",
  "industry": null,
  "standalone_only": true,
- "price": 1.28,
+ "basis": "standalone",
+ "price": 1.2,
  "price_exchange": "NSE",
- "market_cap_cr": 22.7,
+ "market_cap_cr": 21.2,
  "shares": 176958900.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-18",
+ "shares_as_of": "2026-12-24",
  "metrics": {
   "latest_fy": 2025,
   "coverage": {
@@ -25,7 +26,7 @@
    "roce5": 3
   },
   "avg_pat_3y": 158213333.33333334,
-  "mcap_pat_3y": 1.4316580482049552,
+  "mcap_pat_3y": 1.3421794201921455,
   "avg_pat_5y": null,
   "mcap_pat_5y": null,
   "avg_cfo_3y": -853029333.3333334,
@@ -55,33 +56,42 @@
  "years": {
   "2023": {
    "pat": 95014000.0,
+   "pat_continuing": 95014000.0,
+   "pat_discontinued": 0.0,
    "exceptional": -1496000.0,
+   "regulatory_deferral_movement": 0.0,
    "pat_ex_exceptional": 96510000.0,
    "cfo": -381336000.0,
    "capex": 0.0,
    "equity": 1129004000.0,
    "debt": 1161506000.0,
    "ebit": 355014000.0,
-   "basis": "Non-Consolidated",
+   "basis": "Standalone",
    "source": "NSE legacy results",
    "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_93764_859569_31052023114530.xml"
   },
   "2024": {
    "pat": 182977000.0,
+   "pat_continuing": 182977000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": 0.0,
    "pat_ex_exceptional": 182977000.0,
    "cfo": 127063000.0,
    "capex": 165222000.0,
    "equity": 1993355000.0,
    "debt": 1149145000.0,
    "ebit": 629467000.0,
-   "basis": "Non-Consolidated",
+   "basis": "Standalone",
    "source": "NSE legacy results",
    "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_108554_1150481_31052024042321.xml"
   },
   "2025": {
    "pat": 195153000.0,
+   "pat_continuing": 195153000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": 0.0,
    "pat_ex_exceptional": 195153000.0,
    "cfo": -2304815000.0,
    "capex": 74505000.0,
@@ -95,14 +105,130 @@
  },
  "monthly": [
   {
+   "month": "2023-03",
+   "high": 37.65,
+   "low": 30.05,
+   "close": 35.55,
+   "last": "2023-03-31"
+  },
+  {
+   "month": "2023-04",
+   "high": 37.3,
+   "low": 29.85,
+   "close": 31.5,
+   "last": "2023-04-28"
+  },
+  {
+   "month": "2023-05",
+   "high": 38.85,
+   "low": 28.8,
+   "close": 34.95,
+   "last": "2023-05-31"
+  },
+  {
+   "month": "2023-06",
+   "high": 35.9,
+   "low": 29.45,
+   "close": 31.8,
+   "last": "2023-06-30"
+  },
+  {
+   "month": "2023-07",
+   "high": 40.55,
+   "low": 30.0,
+   "close": 40.1,
+   "last": "2023-07-31"
+  },
+  {
+   "month": "2023-08",
+   "high": 49.5,
+   "low": 38.65,
+   "close": 49.0,
+   "last": "2023-08-31"
+  },
+  {
+   "month": "2023-09",
+   "high": 50.45,
+   "low": 46.0,
+   "close": 49.0,
+   "last": "2023-09-29"
+  },
+  {
+   "month": "2023-10",
+   "high": 58.5,
+   "low": 46.5,
+   "close": 53.05,
+   "last": "2023-10-31"
+  },
+  {
+   "month": "2023-11",
+   "high": 58.2,
+   "low": 50.4,
+   "close": 53.2,
+   "last": "2023-11-30"
+  },
+  {
+   "month": "2023-12",
+   "high": 60.0,
+   "low": 45.45,
+   "close": 49.85,
+   "last": "2023-12-29"
+  },
+  {
    "month": "2026-12",
    "high": 1.28,
-   "low": 1.28,
-   "close": 1.28,
-   "last": "2026-12-18"
+   "low": 1.2,
+   "close": 1.2,
+   "last": "2026-12-24"
   }
  ],
  "valuation_line": [],
+ "mcap_monthly": [
+  {
+   "month": "2023-03",
+   "market_cap_cr": 629.1
+  },
+  {
+   "month": "2023-04",
+   "market_cap_cr": 557.4
+  },
+  {
+   "month": "2023-05",
+   "market_cap_cr": 618.5
+  },
+  {
+   "month": "2023-06",
+   "market_cap_cr": 562.7
+  },
+  {
+   "month": "2023-07",
+   "market_cap_cr": 709.6
+  },
+  {
+   "month": "2023-08",
+   "market_cap_cr": 867.1
+  },
+  {
+   "month": "2023-09",
+   "market_cap_cr": 867.1
+  },
+  {
+   "month": "2023-10",
+   "market_cap_cr": 938.8
+  },
+  {
+   "month": "2023-11",
+   "market_cap_cr": 941.4
+  },
+  {
+   "month": "2023-12",
+   "market_cap_cr": 882.1
+  },
+  {
+   "month": "2026-12",
+   "market_cap_cr": 21.2
+  }
+ ],
  "median_multiple": null,
  "annual_reports": [
   {

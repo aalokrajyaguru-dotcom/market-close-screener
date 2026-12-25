@@ -6,12 +6,13 @@
  "listed_on": "NSE+BSE",
  "industry": null,
  "standalone_only": true,
- "price": 449.85,
+ "basis": "standalone",
+ "price": 437.2,
  "price_exchange": "NSE",
- "market_cap_cr": 9247.3,
+ "market_cap_cr": 8987.3,
  "shares": 205564890.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-18",
+ "shares_as_of": "2026-12-24",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -25,13 +26,13 @@
    "roce5": 4
   },
   "avg_pat_3y": 179316666.66666666,
-  "mcap_pat_3y": 515.6986658602101,
+  "mcap_pat_3y": 501.19696946556377,
   "avg_pat_5y": 140311800.0,
-  "mcap_pat_5y": 659.0562288168209,
+  "mcap_pat_5y": 640.5232482799023,
   "avg_cfo_3y": 844620666.6666666,
-  "mcap_cfo_3y": 109.48508533594175,
+  "mcap_cfo_3y": 106.40631167916801,
   "avg_cfo_5y": 629601400.0,
-  "mcap_cfo_5y": 146.87604850703954,
+  "mcap_cfo_5y": 142.74582284601019,
   "avg_fcfe_3y": -3740128666.6666665,
   "mcap_fcfe_3y": null,
   "avg_fcfe_5y": -2205302000.0,
@@ -59,46 +60,58 @@
  "years": {
   "2022": {
    "pat": 64510000.0,
+   "pat_continuing": 64510000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": 0.0,
    "pat_ex_exceptional": 64510000.0,
    "cfo": 258852000.0,
    "capex": 214143000.0,
    "equity": null,
    "debt": null,
    "ebit": 54720000.0,
-   "basis": "Non-Consolidated",
+   "basis": "Standalone",
    "source": "NSE legacy results",
    "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_86059_664943_28052022015241_WEB.xml"
   },
   "2023": {
    "pat": 99099000.0,
+   "pat_continuing": 99099000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": 0.0,
    "pat_ex_exceptional": 99099000.0,
    "cfo": 355293000.0,
    "capex": 189401000.0,
    "equity": 494001000.0,
    "debt": 5976000.0,
    "ebit": 137108000.0,
-   "basis": "Non-Consolidated",
+   "basis": "Standalone",
    "source": "NSE legacy results",
    "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_92492_850909_24052023044906.xml"
   },
   "2024": {
    "pat": 218669000.0,
+   "pat_continuing": 218669000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": 0.0,
    "pat_ex_exceptional": 218669000.0,
    "cfo": 428633000.0,
    "capex": 1455341000.0,
    "equity": 708512000.0,
    "debt": 1030781000.0,
    "ebit": 338263000.0,
-   "basis": "Non-Consolidated",
+   "basis": "Standalone",
    "source": "NSE legacy results",
    "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_107087_1137969_24052024064858.xml"
   },
   "2025": {
    "pat": 474940000.0,
+   "pat_continuing": 474940000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": 0.0,
    "pat_ex_exceptional": 474940000.0,
    "cfo": 884663000.0,
    "capex": 1259303000.0,
@@ -111,7 +124,10 @@
   },
   "2026": {
    "pat": -155659000.0,
+   "pat_continuing": -155659000.0,
+   "pat_discontinued": 0.0,
    "exceptional": 0.0,
+   "regulatory_deferral_movement": 0.0,
    "pat_ex_exceptional": -155659000.0,
    "cfo": 1220566000.0,
    "capex": 12624503000.0,
@@ -126,13 +142,19 @@
  "monthly": [
   {
    "month": "2026-12",
-   "high": 449.85,
-   "low": 437.0,
-   "close": 449.85,
-   "last": "2026-12-18"
+   "high": 463.5,
+   "low": 422.6,
+   "close": 437.2,
+   "last": "2026-12-24"
   }
  ],
  "valuation_line": [],
+ "mcap_monthly": [
+  {
+   "month": "2026-12",
+   "market_cap_cr": 8987.3
+  }
+ ],
  "median_multiple": null,
  "annual_reports": [
   {

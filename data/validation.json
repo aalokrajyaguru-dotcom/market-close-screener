@@ -1,9 +1,10 @@
 {
- "generated_at": "2026-12-24T18:32:11.826101+00:00",
+ "generated_at": "2026-12-25T18:26:53.628550+00:00",
  "as_of": "2026-12-24",
  "ok": true,
- "rows": 970,
- "coverage_count": 969,
+ "rows": 1087,
+ "coverage_count": 1086,
+ "standalone_only_count": 117,
  "checks_run": [
   "nse_mcap_parsed",
   "duplicate_isin",
@@ -24,7 +25,7 @@
   "no_fundamentals"
  ],
  "failure_count": 0,
- "warning_count": 100,
+ "warning_count": 109,
  "failures": [],
  "warnings": [
   {
@@ -73,6 +74,10 @@
   },
   {
    "check": "missing_inputs",
+   "message": "La Opala Rg Limited FY2024: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
    "message": "Dev Information Technology Limited FY2022: face value 0 in filing; share count must come from another year/source"
   },
   {
@@ -86,6 +91,10 @@
   {
    "check": "price_bhavcopy",
    "message": "We Win Limited: price 41.2 has no bhavcopy row for the session (not traded / suspended?)"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Plastiblends India Limited FY2023: face value 0 in filing; share count must come from another year/source"
   },
   {
    "check": "missing_inputs",
@@ -128,12 +137,20 @@
    "message": "Hi-Tech Pipes Limited FY2023: cfo jumped -126x YoY (-1.1cr -> 133.7cr) — unit error?"
   },
   {
+   "check": "units_sanity",
+   "message": "Tamil Nadu Newsprint & Papers Limited FY2026: pat_ex_exceptional jumped 66x YoY (3.7cr -> 247.8cr) — unit error?"
+  },
+  {
    "check": "missing_inputs",
    "message": "Eveready Industries India Limited FY2022: face value 0 in filing; share count must come from another year/source"
   },
   {
    "check": "units_sanity",
    "message": "Tilaknagar Industries Limited FY2026: debt jumped 54x YoY (42.4cr -> 2,294.9cr) — unit error?"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Tamilnadu Telecommunication Limited FY2022: face value 0 in filing; share count must come from another year/source"
   },
   {
    "check": "units_sanity",
@@ -144,8 +161,16 @@
    "message": "Indo Rama Synthetics (India) Limited FY2026: pat_ex_exceptional jumped 109x YoY (1.4cr -> 152.9cr) — unit error?"
   },
   {
+   "check": "missing_inputs",
+   "message": "Paras Petrofils Limited FY2024: face value 0 in filing; share count must come from another year/source"
+  },
+  {
    "check": "units_sanity",
    "message": "Balmer Lawrie & Company Limited FY2023: cfo jumped 90x YoY (2.3cr -> 207.8cr) — unit error?"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Celebrity Fashions Limited FY2023: face value 0 in filing; share count must come from another year/source"
   },
   {
    "check": "units_sanity",
@@ -181,6 +206,10 @@
   },
   {
    "check": "missing_inputs",
+   "message": "Nagreeka Capital & Infrastructure Limited FY2025: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
    "message": "Hindustan Foods Limited FY2024: face value 0 in filing; share count must come from another year/source"
   },
   {
@@ -189,11 +218,19 @@
   },
   {
    "check": "missing_inputs",
+   "message": "E2E Networks Limited FY2023: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
    "message": "Entertainment Network (India) Limited FY2023: face value 0 in filing; share count must come from another year/source"
   },
   {
    "check": "missing_inputs",
    "message": "Sandhar Technologies Limited FY2021: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Team India Guaranty Limited FY2023: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
   },
   {
    "check": "missing_inputs",
@@ -440,6 +477,13 @@
    ]
   },
   {
+   "isin": "INE182A01018",
+   "name": "Pfizer Limited",
+   "reasons": [
+    "Pfizer Limited (INE182A01018) is a BSE 500 constituent"
+   ]
+  },
+  {
    "isin": "INE330T01021",
    "name": "Happy Forgings Limited",
    "reasons": [
@@ -482,5 +526,5 @@
    ]
   }
  ],
- "quarantined_count": 7
+ "quarantined_count": 8
 }
