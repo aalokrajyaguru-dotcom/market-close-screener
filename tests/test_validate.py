@@ -150,6 +150,17 @@ y = {2026: {"basis": "Standalone", "pat_ex_exceptional": 1e8, "cfo": 1e8,
 payload, funds = _payload(y)
 rep = validate(payload, funds, today=date(2026, 12, 19))
 assert any(f["check"] == "consolidated_only" for f in rep["failures"]), rep
+# flagged standalone-only passes the basis gate; mixed fails
+payload["companies"][0]["standalone_only"] = True
+rep = validate(payload, funds, today=date(2026, 12, 19))
+assert not any(f["check"] in ("consolidated_only", "basis_mix")
+               for f in rep["failures"]), rep
+assert rep["standalone_only_count"] == 1, rep
+y2 = dict(y); y2[2025] = dict(y[2026], basis="Consolidated")
+payload, funds = _payload(y2)
+payload["companies"][0]["standalone_only"] = True
+rep = validate(payload, funds, today=date(2026, 12, 19))
+assert any(f["check"] == "basis_mix" for f in rep["failures"]), rep
 
 y = {2026: {"basis": "Consolidated", "pat": 7636e7, "pat_continuing": 52e7,
             "pat_discontinued": 7584e7, "exceptional": 0.0,

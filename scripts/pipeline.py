@@ -33,8 +33,10 @@ from universe import build_universe
 # version are refetched first in backfill, and their PAT is not trusted
 # for rankings until refetched (v2: consolidated-only + continuing-ops
 # PAT; pre-v2 cache may hold standalone years / discontinued gains;
-# v3: regulatory-deferral movement excluded from PAT).
-FUNDAMENTALS_VERSION = 3
+# v3: regulatory-deferral movement excluded from PAT; v4: standalone
+# allowed ONLY when no consolidated filing exists, flagged, never
+# mixed — exhausted failures get one retry reset, see cmd_backfill).
+FUNDAMENTALS_VERSION = 4
 
 def _pat_suspect(y):
     """Pre-v3 year whose PAT may include a regulatory-deferral gain:
@@ -46,15 +48,32 @@ def _pat_suspect(y):
     return bool(pat and pat > 1e9 and ebit is not None
                 and pat > 2 * abs(ebit))
 
+def _basis_of(y):
+    b = (y.get("basis") or "").strip().lower()
+    return ("consolidated" if b == "consolidated" else
+            "standalone" if b in ("standalone", "non-consolidated",
+                                  "non consolidated") else None)
+
+def series_basis(years):
+    """'consolidated' if any consolidated year, else 'standalone' if
+    any standalone year, else None. One basis per series, always."""
+    bases = {_basis_of(y) for y in years.values()} - {None}
+    return "consolidated" if "consolidated" in bases else \
+        "standalone" if "standalone" in bases else None
+
 def sanitize_years(years, version):
-    """Consolidated only, always — even from old cache. PAT from a
+    """One basis only, even from old cache: if any consolidated year
+    exists, standalone years are dropped (never mixed, never top-up);
+    standalone survives only as a whole series when no consolidated
+    year exists (Aalok 2026-12-25, flagged downstream). PAT from a
     pre-v2 record is untrusted (may include discontinued gains), so
     pat_ex_exceptional is blanked until refetched (pre-v2: all years;
     v2->v3: only regulatory-deferral-suspect years, see _pat_suspect);
-    CFO/FCFE/ROCE from consolidated years remain usable."""
+    CFO/FCFE/ROCE from kept years remain usable."""
+    keep = series_basis(years)
     out = {}
     for fy, y in years.items():
-        if (y.get("basis") or "").lower() != "consolidated":
+        if _basis_of(y) != keep:
             continue
         y = dict(y)
         if version < 2 or y.get("pat_continuing") is None or \
@@ -104,14 +123,14 @@ def fetch_company(c):
         for fy, y in byears.items():
             years.setdefault(fy, y)  # reported NSE figure wins on overlap
         ar_links = ar_links or bar
-    years = {fy: y for fy, y in years.items()
-             if (y.get("basis") or "").lower() == "consolidated"}
-    standalone_only = False  # standalone figures are never stored/used
+    years = sanitize_years(years, FUNDAMENTALS_VERSION)
+    basis = series_basis(years)
+    standalone_only = basis == "standalone"
     rec = {"isin": isin, "name": c.get("name"), "nse_symbol": c.get("nse_symbol"),
            "bse_code": c.get("bse_code"), "listed_on": c.get("listed_on"),
            "listing_date": c.get("listing_date_iso") or c.get("listing_date"),
            "industry": (meta or {}).get("Industry") or c.get("industry"),
-           "standalone_only": standalone_only, "shares": (meta or {}).get("shares"),
+           "standalone_only": standalone_only, "basis": basis, "shares": (meta or {}).get("shares"),
            "years": {str(fy): years[fy] for fy in sorted(years)},
            "annual_reports": ar_links, "rhp_url": c.get("rhp_url"),
            "notes": notes, "fetched_on": date.today().isoformat(),
@@ -130,6 +149,20 @@ def cmd_backfill(args):
     companies = uni.get("companies", [])
     state = load_json(DATA / "state.json", {}) or {}
     failed = state.get("fundamentals_failed", {})
+    # v4 standalone fallback: companies exhausted at attempts>=3 under
+    # consolidated-only may now succeed, but state cannot tell which
+    # of them are standalone-only without refetching. One-time reset
+    # of exhausted attempts (all of them; thin/no-filing names simply
+    # fail again and re-exhaust). Marker prevents repeat resets.
+    if not state.get("standalone_fallback_reset_v4"):
+        reset = [i for i, f in failed.items() if f.get("attempts", 0) >= 3]
+        for i in reset:
+            failed[i] = {"attempts": 0, "error": "reset v4 standalone fallback"}
+        state["standalone_fallback_reset_v4"] = True
+        state["fundamentals_failed"] = failed
+        save_json(DATA / "state.json", state)
+        print(f"v4 standalone fallback: reset attempts for {len(reset)} "
+              "exhausted companies", flush=True)
     def _stale(c):
         path = DATA / "fundamentals" / f"{c['isin']}.json"
         if not path.exists():
@@ -288,7 +321,9 @@ def build_site_data(session=None):
         median_mult, vline = valuation_line(monthly, years, shares)
         row = {"isin": isin, "name": rec.get("name"), "symbol": sym,
                "bse_code": rec.get("bse_code"), "listed_on": rec.get("listed_on"),
-               "industry": rec.get("industry"), "standalone_only": rec.get("standalone_only"),
+               "industry": rec.get("industry"),
+               "standalone_only": series_basis(years) == "standalone",
+               "basis": series_basis(years),
                "price": price, "price_exchange": price_row.get("exchange"),
                "market_cap_cr": round(market_cap / 1e7, 1) if market_cap else None,
                "shares": shares, "shares_source": shares_source,

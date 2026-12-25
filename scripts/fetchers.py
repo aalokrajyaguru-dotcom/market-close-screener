@@ -13,10 +13,34 @@ def _fy_from_todate(s):
     m = re.search(r"(20\d\d)$", s or "")
     return int(m.group(1)) if m else None
 
+def _is_consolidated(basis):
+    return (basis or "").strip().lower() == "consolidated"
+
+def _is_standalone(basis):
+    return (basis or "").strip().lower() in ("standalone", "non-consolidated",
+                                             "non consolidated")
+
+def select_filing_basis(rows):
+    """Aalok 2026-12-25: consolidated wins whenever ANY consolidated
+    annual filing exists; standalone years are used only when no
+    consolidated filing exists at all, as a whole flagged series.
+    Never mix bases, and never top up a thin consolidated series
+    (1-2 years) with standalone years."""
+    cons = [r for r in rows if _is_consolidated(r.get("basis"))]
+    chosen = cons if cons else [r for r in rows if _is_standalone(r.get("basis"))]
+    best = {}
+    for r in chosen:
+        if not r.get("fy"):
+            continue
+        cur = best.get(r["fy"])
+        if cur is None or (r.get("filing_date") or "") > (cur.get("filing_date") or ""):
+            best[r["fy"]] = r
+    return best
+
 def nse_annual_filings(symbol):
-    """Return {fy: {basis, xbrl_url, filing_date}} CONSOLIDATED ONLY
-    (Aalok 2026-12-21: never standalone figures). Companies filing
-    only standalone get no years and rank NM."""
+    """Return {fy: {basis, xbrl_url, filing_date}} on ONE basis:
+    consolidated if any consolidated annual filing exists, else
+    standalone-only (flagged downstream). See select_filing_basis."""
     rows = []
     legacy, st = get_json("https://www.nseindia.com/api/corporates-financial-results",
                           params={"index": "equities", "symbol": symbol, "period": "Annual"},
@@ -30,8 +54,11 @@ def nse_annual_filings(symbol):
     # Integrated filing is only needed when legacy lacks recent years
     # (it carries the newest annual filing first); skip it otherwise
     # to save a request per company during backfill.
-    legacy_years = {r["fy"] for r in rows if r["fy"]}
-    pages = (1, 2, 3) if not legacy_years or max(legacy_years) < 2026 else ()
+    # Keyed on CONSOLIDATED legacy years: a standalone FY26 in legacy
+    # must not suppress the integrated check, or a consolidated FY26
+    # there would be missed and standalone wrongly used.
+    legacy_cons = {r["fy"] for r in rows if r["fy"] and _is_consolidated(r["basis"])}
+    pages = (1, 2, 3) if not legacy_cons or max(legacy_cons) < 2026 else ()
     for page in pages:
         data, st = get_json("https://www.nseindia.com/api/integrated-filing-results",
                             params={"index": "equities", "symbol": symbol, "page": page, "size": 50},
@@ -44,19 +71,12 @@ def nse_annual_filings(symbol):
             rows.append({"fy": _fy_from_todate(r["qe_Date"]), "basis": r.get("consolidated"),
                          "xbrl_url": r["xbrl"], "filing_date": r.get("creation_Date"),
                          "source": "NSE integrated filing"})
-        if page == 1 and any(r["fy"] and r["fy"] <= 2025 for r in rows):
+        if page == 1 and any(r["fy"] and r["fy"] <= 2025
+                             and _is_consolidated(r["basis"]) for r in rows):
             break
         if not batch:
             break
-    best = {}
-    for r in rows:
-        if not r["fy"] or (r["basis"] or "").lower() != "consolidated":
-            continue
-        cur = best.get(r["fy"])
-        score = (r["basis"] == "Consolidated", r["filing_date"] or "")
-        if cur is None or score > (cur["basis"] == "Consolidated", cur["filing_date"] or ""):
-            best[r["fy"]] = r
-    return best
+    return select_filing_basis(rows)
 
 def nse_annual_reports(symbol, limit=3):
     data, st = get_json("https://www.nseindia.com/api/annual-reports",
@@ -85,7 +105,8 @@ def fetch_nse_company(symbol, fys=range(2021, 2027)):
             continue
         parsed = parse_annual_xbrl(body, fy)
         if parsed:
-            parsed.update({"basis": f["basis"], "source": f["source"],
+            parsed.update({"basis": "Consolidated" if _is_consolidated(f["basis"])
+                           else "Standalone", "source": f["source"],
                            "xbrl_url": f["xbrl_url"], "filing_date": f["filing_date"]})
             years[fy] = parsed
     return years, nse_annual_reports(symbol)
@@ -261,6 +282,12 @@ def bse_company(scripcode, fys=range(2021, 2027), include_ar=False):
             meta["Industry"] = industry
     except Exception as e:
         notes.append(f"SHP failed: {e}")
+    # Collect candidates first, parse consolidated subjects first.
+    # Explicit standalone subjects are parsed ONLY if no consolidated
+    # year parsed at all (2026-12-25 rule; never mixed, never top-up).
+    # Subjects naming neither basis stay unparsed: a PDF may contain
+    # both statements, so basis must not be guessed from silence.
+    candidates = {"Consolidated": [], "Standalone": []}
     for year in range(2021, __import__('datetime').date.today().year + 1):
         try:
             rows = bse_announcements(scripcode, "Result", "-1", year)
@@ -275,15 +302,27 @@ def bse_company(scripcode, fys=range(2021, 2027), include_ar=False):
                 continue
             fy = int(m.group(1))
             attach = row.get("ATTACHMENTNAME") or ""
-            if fy not in fys or not attach or fy in years:
+            if fy not in fys or not attach:
+                continue
+            low = subject.lower()
+            basis = ("Consolidated" if "consolidat" in low and "non" not in low.split("consolidat")[0][-4:]
+                     else "Standalone" if ("standalone" in low or "non-consolidat" in low
+                                           or "non consolidat" in low) else None)
+            if basis:
+                candidates[basis].append((fy, row, attach))
+    for basis in ("Consolidated", "Standalone"):
+        if basis == "Standalone" and years:
+            break  # consolidated exists: standalone never used
+        for fy, row, attach in candidates[basis]:
+            if fy in years:
                 continue
             url = f"https://www.bseindia.com/xml-data/corpfiling/AttachHis/{attach}"
             try:
                 r = bse_get(url)
                 if r.status_code == 200 and r.content[:4] == b"%PDF":
                     parsed = parse_results_pdf(r.content, fy)
-                    if parsed and "consolidat" in subject.lower():
-                        parsed.update({"basis": "Consolidated",
+                    if parsed:
+                        parsed.update({"basis": basis,
                                        "xbrl_url": url, "filing_date": row.get("DT_TM")})
                         years[fy] = parsed
                         continue

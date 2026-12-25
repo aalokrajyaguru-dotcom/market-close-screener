@@ -315,12 +315,21 @@ def validate(payload, fundamentals, universe=None, exclusions=None,
                     warn("units_sanity",
                          f"{name} FY{fy}: {field} jumped {b/a:.0f}x YoY "
                          f"({a/1e7:,.1f}cr -> {b/1e7:,.1f}cr) — unit error?")
-        if "standalone" in bases:
-            fail("consolidated_only",
-                 f"{name}: standalone year(s) in series — consolidated only")
+        # 2026-12-25: standalone allowed ONLY as a whole flagged
+        # series (no consolidated filing exists); mixed always fails,
+        # unflagged standalone fails, flag/basis mismatch fails.
+        flagged = bool(r.get("standalone_only") or rec.get("standalone_only"))
         if len(bases) > 1:
             fail("basis_mix", f"{name}: mixed filing bases {sorted(bases)} "
-                              "inside one series")
+                              "inside one series — never mixed")
+        elif bases == {"standalone"} and not flagged:
+            fail("consolidated_only",
+                 f"{name}: standalone series published without "
+                 "standalone_only flag")
+        elif flagged and bases and bases != {"standalone"}:
+            fail("consolidated_only",
+                 f"{name}: flagged standalone_only but series basis "
+                 f"is {sorted(bases)}")
         for fy in sorted(years):
             y = years[fy]
             cont, pat_ex = y.get("pat_continuing"), y.get("pat_ex_exceptional")
@@ -378,6 +387,8 @@ def validate(payload, fundamentals, universe=None, exclusions=None,
         "ok": not failures,
         "rows": len(rows),
         "coverage_count": actual_coverage,
+        "standalone_only_count": sum(1 for r in rows
+                                     if r.get("standalone_only")),
         "checks_run": checks,
         "failure_count": len(failures),
         "warning_count": len(warnings),
