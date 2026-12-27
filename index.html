@@ -216,6 +216,16 @@
               onclick="setBasisFilter('consolidated')"
               title="Only companies with consolidated filings">Consolidated<span class="n" id="basisCountConsolidated"></span></button>
           </div>
+          <div class="basis-filter" role="group" aria-label="Filter by listing">
+            <button type="button" data-listing="all" class="active" aria-pressed="true"
+              onclick="setListingFilter('all')" title="All listings">All listings<span class="n" id="listingCountAll"></span></button>
+            <button type="button" data-listing="bse" aria-pressed="false"
+              onclick="setListingFilter('bse')"
+              title="Only companies listed on BSE alone (not on NSE)">BSE only<span class="n" id="listingCountBse"></span></button>
+            <button type="button" data-listing="nse" aria-pressed="false"
+              onclick="setListingFilter('nse')"
+              title="Only companies listed on NSE (with or without BSE)">NSE<span class="n" id="listingCountNse"></span></button>
+          </div>
           <button id="getAppBtn" type="button" onclick="openAppGuide()">Get the App</button>
           <button id="themeToggle" type="button">Newsprint</button>
         </div>
@@ -244,7 +254,7 @@
           <li><strong>ROCE = EBIT ÷ capital employed</strong> (equity + debt; EBIT = PBT ex-exceptional + finance costs; other income not subtracted; lease liabilities excluded — no XBRL tag). Averaged over the window; the 5y figure may average 4 years where FY22 balance sheets are missing from legacy XBRL.</li>
           <li><strong>PAT ex-exceptional</strong> is profit from <strong>continuing operations</strong> after tax, minus exceptional items (pre-tax; no tax split disclosed). Profit/loss from discontinued operations — including demerger gains — and net movements in regulatory deferral account balances (non-cash future-tariff income, Ind AS 114) are excluded entirely. <strong>Consolidated first</strong>: standalone figures are used only when a company has no consolidated filing at all, as a whole series flagged “standalone only” in the table and detail view; bases are never mixed, and a thin consolidated series is never topped up with standalone years.</li>
           <li><strong>NM</strong> = not meaningful: the average for that column is zero/negative (or history is incomplete), so the company is unranked in that column only and sinks to the bottom when sorted by it.</li>
-          <li>Universe: main-board NSE+BSE, no SME, excluding Nifty 500 and BSE 500 constituents, minimum 3 years listed, excluding banks/NBFCs/insurance (AMCs and brokers included). Dual-listed companies appear once, NSE price preferred. Standalone-only filers are included only where no consolidated filing exists and are flagged “standalone only”; use the All / Standalone only / Consolidated filter beside search to view either basis on its own.</li>
+          <li>Universe: main-board NSE+BSE, no SME, excluding Nifty 500 and BSE 500 constituents, minimum 3 years listed, excluding banks/NBFCs/insurance (AMCs and brokers included). Dual-listed companies appear once, NSE price preferred. Standalone-only filers are included only where no consolidated filing exists and are flagged “standalone only”; use the All / Standalone only / Consolidated filter beside search to view either basis on its own, and the All listings / BSE only / NSE filter to view BSE-only companies on their own.</li>
           <li>Company graph (Screener.in-style): three series on one ₹-crore log axis — <strong>Market Cap</strong> (monthly close × current share count), <strong>Earnings (PAT bars)</strong> (one bar per financial year = that year's continuing PAT (consolidated, or standalone for flagged standalone-only companies) ex-exceptional, spanning Apr–Mar, with a smoothed earnings line through them) and <strong>Median PE fair value</strong> (smoothed earnings × one constant median PE multiple since listing). Vertical gaps are multiples: market cap below the fair-value line means cheaper than its own median PE; equal slopes mean earnings and market cap grew at the same rate. Legend chips toggle series; tap/drag reads a month. History backfills backwards from Jan 2024 in chunks each weekday run towards listing; prices unadjusted for splits/bonus in v1, and historical market cap uses today's share count, so buybacks/dilution are not reflected in old points.</li>
           <li>Data: BSE, NSE and SEBI public filings only. Prices/market cap refresh each weekday evening; fundamentals refresh when new annual filings appear. Coverage fills in chunk by chunk during backfill — the banner shows how many companies currently have data.</li>
         </ul>
@@ -312,6 +322,7 @@
     ];
     let DATA = null, COMPANIES = [], sortKey = "mcap_pat_3y", deferredPrompt = null;
     let basisFilter = "all"; // all | standalone | consolidated
+    let listingFilter = "all"; // all | bse | nse
 
     function fmtNum(v, d) { return v == null ? '<span class="nm">NM</span>' :
       Number(v).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }); }
@@ -379,6 +390,15 @@
       });
       render();
     }
+    function setListingFilter(listing) {
+      listingFilter = listing;
+      document.querySelectorAll("[data-listing]").forEach(b => {
+        const on = b.dataset.listing === listing;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      render();
+    }
     function updateBasisCounts() {
       const standalone = COMPANIES.filter(c => c.standalone_only).length;
       const set = (id, n) => { const el = document.getElementById(id);
@@ -386,6 +406,10 @@
       set("basisCountAll", COMPANIES.length);
       set("basisCountStandalone", standalone);
       set("basisCountConsolidated", COMPANIES.length - standalone);
+      const bseOnly = COMPANIES.filter(c => c.listed_on === "BSE-only").length;
+      set("listingCountAll", COMPANIES.length);
+      set("listingCountBse", bseOnly);
+      set("listingCountNse", COMPANIES.length - bseOnly);
     }
 
     function render() {
@@ -396,6 +420,8 @@
       let rows = COMPANIES.filter(c =>
         (basisFilter === "all" ||
           (basisFilter === "standalone" ? !!c.standalone_only : !c.standalone_only)) &&
+        (listingFilter === "all" ||
+          (listingFilter === "bse" ? c.listed_on === "BSE-only" : c.listed_on !== "BSE-only")) &&
         (!q ||
         (c.name || "").toLowerCase().includes(q) ||
         (c.symbol || "").toLowerCase().includes(q) ||
@@ -423,11 +449,14 @@
         return `<tr>${cells}</tr>`;
       }).join("") :
         `<tr><td colspan="${COLUMNS.length}" style="text-align:left; font-family:var(--serif); font-style:italic; color:var(--muted); padding:18px 14px;">` +
-        (basisFilter === "standalone"
+        (listingFilter === "bse"
+          ? "No BSE-only companies in the current data yet — they appear here as the backfill reaches the BSE-only queue."
+          : basisFilter === "standalone"
           ? "No standalone-only companies in the current data yet — they appear here as the backfill reaches companies with no consolidated filing."
           : "No companies match this filter and search.") + `</td></tr>`;
-      const basisLabel = basisFilter === "standalone" ? " • standalone only"
-        : basisFilter === "consolidated" ? " • consolidated" : "";
+      const basisLabel = (basisFilter === "standalone" ? " • standalone only"
+        : basisFilter === "consolidated" ? " • consolidated" : "") +
+        (listingFilter === "bse" ? " • BSE only" : listingFilter === "nse" ? " • NSE" : "");
       document.getElementById("countLabel").textContent =
         `${rows.length} companies shown${basisLabel} • sorted by ${col.label || sortKey}`;
     }

@@ -1,6 +1,6 @@
 // Minimal service worker so the site is installable as an app.
 // Network-first for data, cache-first for the shell.
-const CACHE = "mcs-v7-basis-filter";
+const CACHE = "mcs-v8-bse-filter";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll([".", "index.html", "manifest.webmanifest", "icon.svg"])));
   self.skipWaiting();
