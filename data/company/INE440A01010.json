@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": false,
  "basis": "consolidated",
- "price": 11.91,
+ "price": 11.37,
  "price_exchange": "NSE",
- "market_cap_cr": 228.3,
+ "market_cap_cr": 217.9,
  "shares": 191660078.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-24",
+ "shares_as_of": "2026-12-28",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -105,9 +105,51 @@
  },
  "monthly": [
   {
+   "month": "2020-02",
+   "high": 6.65,
+   "low": 5.5,
+   "close": 5.85,
+   "last": "2020-02-28"
+  },
+  {
+   "month": "2020-03",
+   "high": 6.45,
+   "low": 2.9,
+   "close": 3.2,
+   "last": "2020-03-31"
+  },
+  {
+   "month": "2020-04",
+   "high": 5.55,
+   "low": 2.95,
+   "close": 4.25,
+   "last": "2020-04-30"
+  },
+  {
+   "month": "2020-05",
+   "high": 4.65,
+   "low": 3.8,
+   "close": 4.6,
+   "last": "2020-05-29"
+  },
+  {
+   "month": "2020-06",
+   "high": 7.35,
+   "low": 4.45,
+   "close": 6.5,
+   "last": "2020-06-30"
+  },
+  {
+   "month": "2020-07",
+   "high": 6.65,
+   "low": 4.95,
+   "close": 5.05,
+   "last": "2020-07-31"
+  },
+  {
    "month": "2020-08",
    "high": 7.0,
-   "low": 5.4,
+   "low": 5.15,
    "close": 6.15,
    "last": "2020-08-31"
   },
@@ -394,13 +436,37 @@
   {
    "month": "2026-12",
    "high": 13.9,
-   "low": 11.76,
-   "close": 11.91,
-   "last": "2026-12-24"
+   "low": 11.13,
+   "close": 11.37,
+   "last": "2026-12-28"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2020-02",
+   "market_cap_cr": 112.1
+  },
+  {
+   "month": "2020-03",
+   "market_cap_cr": 61.3
+  },
+  {
+   "month": "2020-04",
+   "market_cap_cr": 81.5
+  },
+  {
+   "month": "2020-05",
+   "market_cap_cr": 88.2
+  },
+  {
+   "month": "2020-06",
+   "market_cap_cr": 124.6
+  },
+  {
+   "month": "2020-07",
+   "market_cap_cr": 96.8
+  },
   {
    "month": "2020-08",
    "market_cap_cr": 117.9
@@ -567,7 +633,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 228.3
+   "market_cap_cr": 217.9
   }
  ],
  "median_multiple": null,

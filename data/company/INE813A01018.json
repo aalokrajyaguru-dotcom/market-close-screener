@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": false,
  "basis": "consolidated",
- "price": 283.55,
+ "price": 284.75,
  "price_exchange": "NSE",
- "market_cap_cr": 6050.2,
+ "market_cap_cr": 6075.8,
  "shares": 213373715.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-24",
+ "shares_as_of": "2026-12-28",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -158,9 +158,51 @@
  },
  "monthly": [
   {
+   "month": "2020-02",
+   "high": 398.5,
+   "low": 355.0,
+   "close": 356.4,
+   "last": "2020-02-28"
+  },
+  {
+   "month": "2020-03",
+   "high": 367.15,
+   "low": 182.0,
+   "close": 192.4,
+   "last": "2020-03-31"
+  },
+  {
+   "month": "2020-04",
+   "high": 209.0,
+   "low": 177.35,
+   "close": 185.9,
+   "last": "2020-04-30"
+  },
+  {
+   "month": "2020-05",
+   "high": 190.0,
+   "low": 171.6,
+   "close": 179.0,
+   "last": "2020-05-29"
+  },
+  {
+   "month": "2020-06",
+   "high": 244.0,
+   "low": 180.0,
+   "close": 212.0,
+   "last": "2020-06-30"
+  },
+  {
+   "month": "2020-07",
+   "high": 225.55,
+   "low": 198.35,
+   "close": 210.6,
+   "last": "2020-07-31"
+  },
+  {
    "month": "2020-08",
    "high": 292.0,
-   "low": 208.25,
+   "low": 206.0,
    "close": 271.15,
    "last": "2020-08-31"
   },
@@ -447,13 +489,37 @@
   {
    "month": "2026-12",
    "high": 295.35,
-   "low": 280.2,
-   "close": 283.55,
-   "last": "2026-12-24"
+   "low": 280.0,
+   "close": 284.75,
+   "last": "2026-12-28"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2020-02",
+   "market_cap_cr": 7604.6
+  },
+  {
+   "month": "2020-03",
+   "market_cap_cr": 4105.3
+  },
+  {
+   "month": "2020-04",
+   "market_cap_cr": 3966.6
+  },
+  {
+   "month": "2020-05",
+   "market_cap_cr": 3819.4
+  },
+  {
+   "month": "2020-06",
+   "market_cap_cr": 4523.5
+  },
+  {
+   "month": "2020-07",
+   "market_cap_cr": 4493.7
+  },
   {
    "month": "2020-08",
    "market_cap_cr": 5785.6
@@ -620,7 +686,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 6050.2
+   "market_cap_cr": 6075.8
   }
  ],
  "median_multiple": null,

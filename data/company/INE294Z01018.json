@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": false,
  "basis": "consolidated",
- "price": 1655.2,
+ "price": 1619.0,
  "price_exchange": "NSE",
- "market_cap_cr": 3315.6,
+ "market_cap_cr": 3243.1,
  "shares": 20031466.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-24",
+ "shares_as_of": "2026-12-28",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -140,9 +140,51 @@
  },
  "monthly": [
   {
-   "month": "2020-08",
+   "month": "2020-02",
    "high": 584.0,
-   "low": 523.9,
+   "low": 486.15,
+   "close": 511.95,
+   "last": "2020-02-28"
+  },
+  {
+   "month": "2020-03",
+   "high": 535.0,
+   "low": 225.05,
+   "close": 325.95,
+   "last": "2020-03-31"
+  },
+  {
+   "month": "2020-04",
+   "high": 335.95,
+   "low": 277.85,
+   "close": 318.15,
+   "last": "2020-04-30"
+  },
+  {
+   "month": "2020-05",
+   "high": 308.0,
+   "low": 261.0,
+   "close": 295.1,
+   "last": "2020-05-29"
+  },
+  {
+   "month": "2020-06",
+   "high": 402.9,
+   "low": 295.0,
+   "close": 383.1,
+   "last": "2020-06-30"
+  },
+  {
+   "month": "2020-07",
+   "high": 490.85,
+   "low": 375.0,
+   "close": 461.4,
+   "last": "2020-07-31"
+  },
+  {
+   "month": "2020-08",
+   "high": 598.0,
+   "low": 453.1,
    "close": 553.9,
    "last": "2020-08-31"
   },
@@ -429,13 +471,37 @@
   {
    "month": "2026-12",
    "high": 1770.0,
-   "low": 1650.0,
-   "close": 1655.2,
-   "last": "2026-12-24"
+   "low": 1611.2,
+   "close": 1619.0,
+   "last": "2026-12-28"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2020-02",
+   "market_cap_cr": 1025.5
+  },
+  {
+   "month": "2020-03",
+   "market_cap_cr": 652.9
+  },
+  {
+   "month": "2020-04",
+   "market_cap_cr": 637.3
+  },
+  {
+   "month": "2020-05",
+   "market_cap_cr": 591.1
+  },
+  {
+   "month": "2020-06",
+   "market_cap_cr": 767.4
+  },
+  {
+   "month": "2020-07",
+   "market_cap_cr": 924.3
+  },
   {
    "month": "2020-08",
    "market_cap_cr": 1109.5
@@ -602,7 +668,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 3315.6
+   "market_cap_cr": 3243.1
   }
  ],
  "median_multiple": null,

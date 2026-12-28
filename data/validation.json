@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-25T18:26:53.628550+00:00",
- "as_of": "2026-12-24",
+ "generated_at": "2026-12-28T22:07:48.011592+00:00",
+ "as_of": "2026-12-28",
  "ok": true,
- "rows": 1087,
- "coverage_count": 1086,
- "standalone_only_count": 117,
+ "rows": 1125,
+ "coverage_count": 1124,
+ "standalone_only_count": 154,
  "checks_run": [
   "nse_mcap_parsed",
   "duplicate_isin",
@@ -25,7 +25,7 @@
   "no_fundamentals"
  ],
  "failure_count": 0,
- "warning_count": 109,
+ "warning_count": 113,
  "failures": [],
  "warnings": [
   {
@@ -35,6 +35,10 @@
   {
    "check": "pat_ebit_sanity",
    "message": "Health X Platform Limited FY2025: PAT ex-exceptional Rs68cr is >3x EBIT Rs-2cr — discontinued/regulatory-deferral/other-income pollution?"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Prudential Sugar Corporation Limited FY2024: face value 0 in filing; share count must come from another year/source"
   },
   {
    "check": "missing_inputs",
@@ -87,10 +91,6 @@
   {
    "check": "units_sanity",
    "message": "Bil Vyapar Limited FY2023: pat_ex_exceptional jumped 117x YoY (-1.3cr -> -150.7cr) — unit error?"
-  },
-  {
-   "check": "price_bhavcopy",
-   "message": "We Win Limited: price 41.2 has no bhavcopy row for the session (not traded / suspended?)"
   },
   {
    "check": "missing_inputs",
@@ -293,6 +293,14 @@
    "message": "Rane Holdings Limited FY2023: pat_ex_exceptional jumped 69x YoY (1.5cr -> 106.5cr) — unit error?"
   },
   {
+   "check": "units_sanity",
+   "message": "Madras Fertilizers Limited FY2022: pat_ex_exceptional jumped 56x YoY (2.9cr -> 161.5cr) — unit error?"
+  },
+  {
+   "check": "units_sanity",
+   "message": "Ginni Filaments Limited FY2023: cfo jumped -102x YoY (-1.2cr -> 118.7cr) — unit error?"
+  },
+  {
    "check": "missing_inputs",
    "message": "Brightcom Group Limited FY2024: face value 0 in filing; share count must come from another year/source"
   },
@@ -323,6 +331,14 @@
   {
    "check": "missing_inputs",
    "message": "Tanla Platforms Limited FY2023: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Robust Hotels Limited FY2024: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "pat_ebit_sanity",
+   "message": "Robust Hotels Limited FY2023: PAT ex-exceptional Rs55cr is >3x EBIT Rs14cr — discontinued/regulatory-deferral/other-income pollution?"
   },
   {
    "check": "missing_inputs",
@@ -467,13 +483,10 @@
  ],
  "quarantined": [
   {
-   "isin": "INE024D01016",
-   "name": "Prudential Sugar Corporation Limited",
+   "isin": "INE023M01027",
+   "name": "Setubandhan Infrastructure Limited",
    "reasons": [
-    "Prudential Sugar Corporation Limited: mcap_pat_3y published 6.540133897603287 != recomputed 6.529727956636536",
-    "Prudential Sugar Corporation Limited: mcap_pat_5y published 7.838720305654059 != recomputed 7.826248196973623",
-    "Prudential Sugar Corporation Limited: mcap_fcfe_3y published 15.902704271760875 != recomputed 15.877401639665791",
-    "Prudential Sugar Corporation Limited: mcap_fcfe_5y published 50.17048734004901 != recomputed 50.0906615845358"
+    "Setubandhan Infrastructure Limited: published mcap Rs4.1cr diverges 1.1% from NSE official Rs4.1cr (stale share count?)"
    ]
   },
   {
@@ -498,13 +511,6 @@
    ]
   },
   {
-   "isin": "INE542C01019",
-   "name": "Nk Industries Limited",
-   "reasons": [
-    "Nk Industries Limited: price x shares = Rs34.6cr but published mcap Rs33.2cr"
-   ]
-  },
-  {
    "isin": "INE686Y01026",
    "name": "Fine Organic Industries Limited",
    "reasons": [
@@ -526,5 +532,5 @@
    ]
   }
  ],
- "quarantined_count": 8
+ "quarantined_count": 7
 }

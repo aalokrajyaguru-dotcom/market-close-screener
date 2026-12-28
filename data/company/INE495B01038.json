@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": false,
  "basis": "consolidated",
- "price": 292.7,
+ "price": 277.1,
  "price_exchange": "NSE",
- "market_cap_cr": 8270.6,
+ "market_cap_cr": 7829.8,
  "shares": 282562686.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-24",
+ "shares_as_of": "2026-12-28",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -158,9 +158,51 @@
  },
  "monthly": [
   {
+   "month": "2020-02",
+   "high": 67.5,
+   "low": 51.15,
+   "close": 61.95,
+   "last": "2020-02-28"
+  },
+  {
+   "month": "2020-03",
+   "high": 58.9,
+   "low": 21.4,
+   "close": 21.4,
+   "last": "2020-03-31"
+  },
+  {
+   "month": "2020-04",
+   "high": 45.95,
+   "low": 19.35,
+   "close": 45.95,
+   "last": "2020-04-30"
+  },
+  {
+   "month": "2020-05",
+   "high": 47.5,
+   "low": 32.15,
+   "close": 34.1,
+   "last": "2020-05-29"
+  },
+  {
+   "month": "2020-06",
+   "high": 47.0,
+   "low": 30.5,
+   "close": 41.4,
+   "last": "2020-06-30"
+  },
+  {
+   "month": "2020-07",
+   "high": 43.0,
+   "low": 36.15,
+   "close": 37.9,
+   "last": "2020-07-31"
+  },
+  {
    "month": "2020-08",
-   "high": 56.0,
-   "low": 47.5,
+   "high": 58.65,
+   "low": 37.5,
    "close": 49.6,
    "last": "2020-08-31"
   },
@@ -447,13 +489,37 @@
   {
    "month": "2026-12",
    "high": 315.0,
-   "low": 274.5,
-   "close": 292.7,
-   "last": "2026-12-24"
+   "low": 274.2,
+   "close": 277.1,
+   "last": "2026-12-28"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2020-02",
+   "market_cap_cr": 1750.5
+  },
+  {
+   "month": "2020-03",
+   "market_cap_cr": 604.7
+  },
+  {
+   "month": "2020-04",
+   "market_cap_cr": 1298.4
+  },
+  {
+   "month": "2020-05",
+   "market_cap_cr": 963.5
+  },
+  {
+   "month": "2020-06",
+   "market_cap_cr": 1169.8
+  },
+  {
+   "month": "2020-07",
+   "market_cap_cr": 1070.9
+  },
   {
    "month": "2020-08",
    "market_cap_cr": 1401.5
@@ -620,7 +686,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 8270.6
+   "market_cap_cr": 7829.8
   }
  ],
  "median_multiple": null,

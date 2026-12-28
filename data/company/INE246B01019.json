@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": false,
  "basis": "consolidated",
- "price": 569.0,
+ "price": 551.7,
  "price_exchange": "NSE",
- "market_cap_cr": 2139.3,
+ "market_cap_cr": 2074.2,
  "shares": 37596664.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-24",
+ "shares_as_of": "2026-12-28",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -30,13 +30,13 @@
   "avg_pat_5y": -984916000.0,
   "mcap_pat_5y": null,
   "avg_cfo_3y": 1171846666.6666667,
-  "mcap_cfo_3y": 18.255376257417065,
+  "mcap_cfo_3y": 17.70033581936203,
   "avg_cfo_5y": 967374000.0,
-  "mcap_cfo_5y": 22.11399294998625,
+  "mcap_cfo_5y": 21.44163428911672,
   "avg_fcfe_3y": 1044180000.0,
-  "mcap_fcfe_3y": 20.487369817464423,
+  "mcap_fcfe_3y": 19.86446736079986,
   "avg_fcfe_5y": 791466000.0,
-  "mcap_fcfe_5y": 27.028958686791345,
+  "mcap_fcfe_5y": 26.207164336560254,
   "roce_3y": -0.12710610880003156,
   "pat_cagr_3y": null,
   "roce_5y": -0.18702340004513182,
@@ -158,9 +158,51 @@
  },
  "monthly": [
   {
+   "month": "2020-02",
+   "high": 160.75,
+   "low": 131.0,
+   "close": 131.9,
+   "last": "2020-02-28"
+  },
+  {
+   "month": "2020-03",
+   "high": 137.0,
+   "low": 64.1,
+   "close": 73.35,
+   "last": "2020-03-31"
+  },
+  {
+   "month": "2020-04",
+   "high": 89.4,
+   "low": 70.2,
+   "close": 79.7,
+   "last": "2020-04-30"
+  },
+  {
+   "month": "2020-05",
+   "high": 84.85,
+   "low": 67.55,
+   "close": 75.2,
+   "last": "2020-05-29"
+  },
+  {
+   "month": "2020-06",
+   "high": 152.6,
+   "low": 72.05,
+   "close": 110.15,
+   "last": "2020-06-30"
+  },
+  {
+   "month": "2020-07",
+   "high": 142.9,
+   "low": 104.55,
+   "close": 140.65,
+   "last": "2020-07-31"
+  },
+  {
    "month": "2020-08",
    "high": 270.6,
-   "low": 178.0,
+   "low": 129.3,
    "close": 242.0,
    "last": "2020-08-31"
   },
@@ -447,13 +489,37 @@
   {
    "month": "2026-12",
    "high": 584.2,
-   "low": 559.05,
-   "close": 569.0,
-   "last": "2026-12-24"
+   "low": 549.0,
+   "close": 551.7,
+   "last": "2026-12-28"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2020-02",
+   "market_cap_cr": 495.9
+  },
+  {
+   "month": "2020-03",
+   "market_cap_cr": 275.8
+  },
+  {
+   "month": "2020-04",
+   "market_cap_cr": 299.6
+  },
+  {
+   "month": "2020-05",
+   "market_cap_cr": 282.7
+  },
+  {
+   "month": "2020-06",
+   "market_cap_cr": 414.1
+  },
+  {
+   "month": "2020-07",
+   "market_cap_cr": 528.8
+  },
   {
    "month": "2020-08",
    "market_cap_cr": 909.8
@@ -620,7 +686,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 2139.3
+   "market_cap_cr": 2074.2
   }
  ],
  "median_multiple": null,

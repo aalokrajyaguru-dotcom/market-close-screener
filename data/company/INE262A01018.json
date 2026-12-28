@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": false,
  "basis": "consolidated",
- "price": 50.15,
+ "price": 50.54,
  "price_exchange": "NSE",
- "market_cap_cr": 2360.4,
+ "market_cap_cr": 2378.8,
  "shares": 470670740.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-24",
+ "shares_as_of": "2026-12-28",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -158,9 +158,51 @@
  },
  "monthly": [
   {
+   "month": "2020-02",
+   "high": 11.95,
+   "low": 10.5,
+   "close": 10.5,
+   "last": "2020-02-28"
+  },
+  {
+   "month": "2020-03",
+   "high": 11.0,
+   "low": 7.4,
+   "close": 8.35,
+   "last": "2020-03-31"
+  },
+  {
+   "month": "2020-04",
+   "high": 12.05,
+   "low": 8.35,
+   "close": 10.9,
+   "last": "2020-04-30"
+  },
+  {
+   "month": "2020-05",
+   "high": 11.75,
+   "low": 10.0,
+   "close": 10.85,
+   "last": "2020-05-29"
+  },
+  {
+   "month": "2020-06",
+   "high": 16.35,
+   "low": 10.75,
+   "close": 15.2,
+   "last": "2020-06-30"
+  },
+  {
+   "month": "2020-07",
+   "high": 20.25,
+   "low": 14.45,
+   "close": 16.55,
+   "last": "2020-07-31"
+  },
+  {
    "month": "2020-08",
    "high": 18.95,
-   "low": 16.0,
+   "low": 15.15,
    "close": 17.15,
    "last": "2020-08-31"
   },
@@ -446,14 +488,38 @@
   },
   {
    "month": "2026-12",
-   "high": 51.51,
+   "high": 51.75,
    "low": 49.5,
-   "close": 50.15,
-   "last": "2026-12-24"
+   "close": 50.54,
+   "last": "2026-12-28"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2020-02",
+   "market_cap_cr": 494.2
+  },
+  {
+   "month": "2020-03",
+   "market_cap_cr": 393.0
+  },
+  {
+   "month": "2020-04",
+   "market_cap_cr": 513.0
+  },
+  {
+   "month": "2020-05",
+   "market_cap_cr": 510.7
+  },
+  {
+   "month": "2020-06",
+   "market_cap_cr": 715.4
+  },
+  {
+   "month": "2020-07",
+   "market_cap_cr": 779.0
+  },
   {
    "month": "2020-08",
    "market_cap_cr": 807.2
@@ -620,7 +686,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 2360.4
+   "market_cap_cr": 2378.8
   }
  ],
  "median_multiple": null,

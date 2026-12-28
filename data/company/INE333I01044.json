@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": false,
  "basis": "consolidated",
- "price": 10.85,
+ "price": 10.86,
  "price_exchange": "NSE",
- "market_cap_cr": 613.5,
+ "market_cap_cr": 614.1,
  "shares": 565445520.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-24",
+ "shares_as_of": "2026-12-28",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -105,9 +105,51 @@
  },
  "monthly": [
   {
+   "month": "2020-02",
+   "high": 0.38,
+   "low": 0.38,
+   "close": 0.38,
+   "last": "2020-02-26"
+  },
+  {
+   "month": "2020-03",
+   "high": 0.38,
+   "low": 0.37,
+   "close": 0.38,
+   "last": "2020-03-12"
+  },
+  {
+   "month": "2020-04",
+   "high": 0.38,
+   "low": 0.38,
+   "close": 0.38,
+   "last": "2020-04-27"
+  },
+  {
+   "month": "2020-05",
+   "high": 0.39,
+   "low": 0.39,
+   "close": 0.39,
+   "last": "2020-05-13"
+  },
+  {
+   "month": "2020-06",
+   "high": 0.48,
+   "low": 0.39,
+   "close": 0.48,
+   "last": "2020-06-30"
+  },
+  {
+   "month": "2020-07",
+   "high": 0.64,
+   "low": 0.5,
+   "close": 0.59,
+   "last": "2020-07-30"
+  },
+  {
    "month": "2020-08",
    "high": 0.71,
-   "low": 0.6,
+   "low": 0.56,
    "close": 0.71,
    "last": "2020-08-31"
   },
@@ -233,13 +275,37 @@
   {
    "month": "2026-12",
    "high": 13.54,
-   "low": 10.82,
-   "close": 10.85,
-   "last": "2026-12-24"
+   "low": 10.75,
+   "close": 10.86,
+   "last": "2026-12-28"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2020-02",
+   "market_cap_cr": 21.5
+  },
+  {
+   "month": "2020-03",
+   "market_cap_cr": 21.5
+  },
+  {
+   "month": "2020-04",
+   "market_cap_cr": 21.5
+  },
+  {
+   "month": "2020-05",
+   "market_cap_cr": 22.1
+  },
+  {
+   "month": "2020-06",
+   "market_cap_cr": 27.1
+  },
+  {
+   "month": "2020-07",
+   "market_cap_cr": 33.4
+  },
   {
    "month": "2020-08",
    "market_cap_cr": 40.1
@@ -314,7 +380,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 613.5
+   "market_cap_cr": 614.1
   }
  ],
  "median_multiple": null,
