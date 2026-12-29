@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": false,
  "basis": "consolidated",
- "price": 499.45,
+ "price": 517.1,
  "price_exchange": "NSE",
- "market_cap_cr": 1998.0,
+ "market_cap_cr": 2068.6,
  "shares": 40004580.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-28",
+ "shares_as_of": "2026-12-29",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -26,11 +26,11 @@
    "roce5": 3
   },
   "avg_pat_3y": 396699000.0,
-  "mcap_pat_3y": 50.366367147383784,
+  "mcap_pat_3y": 52.14625778739044,
   "avg_pat_5y": null,
   "mcap_pat_5y": null,
   "avg_cfo_3y": 197806000.0,
-  "mcap_cfo_3y": 101.00951174888527,
+  "mcap_cfo_3y": 104.5790740321325,
   "avg_cfo_5y": null,
   "mcap_cfo_5y": null,
   "avg_fcfe_3y": -39400333.333333336,
@@ -105,8 +105,50 @@
  },
  "monthly": [
   {
+   "month": "2019-08",
+   "high": 14.5,
+   "low": 12.9,
+   "close": 14.2,
+   "last": "2019-08-30"
+  },
+  {
+   "month": "2019-09",
+   "high": 18.9,
+   "low": 13.26,
+   "close": 13.26,
+   "last": "2019-09-30"
+  },
+  {
+   "month": "2019-10",
+   "high": 13.26,
+   "low": 5.32,
+   "close": 6.47,
+   "last": "2019-10-31"
+  },
+  {
+   "month": "2019-11",
+   "high": 7.12,
+   "low": 6.79,
+   "close": 7.12,
+   "last": "2019-11-25"
+  },
+  {
+   "month": "2019-12",
+   "high": 7.84,
+   "low": 6.2,
+   "close": 6.2,
+   "last": "2019-12-30"
+  },
+  {
+   "month": "2020-01",
+   "high": 6.18,
+   "low": 5.89,
+   "close": 6.18,
+   "last": "2020-01-27"
+  },
+  {
    "month": "2020-02",
-   "high": 5.32,
+   "high": 5.88,
    "low": 5.32,
    "close": 5.32,
    "last": "2020-02-24"
@@ -170,64 +212,118 @@
   {
    "month": "2026-12",
    "high": 571.25,
-   "low": 495.9,
-   "close": 499.45,
-   "last": "2026-12-28"
+   "low": 493.05,
+   "close": 517.1,
+   "last": "2026-12-29"
   }
  ],
  "valuation_line": [
   {
+   "month": "2019-08",
+   "value": 10.190000000000001,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2019-09",
+   "value": 10.190000000000001,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2019-10",
+   "value": 10.190000000000001,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2019-11",
+   "value": 10.190000000000001,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2019-12",
+   "value": 10.190000000000001,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2020-01",
+   "value": 10.190000000000001,
+   "pat_fy": 2026
+  },
+  {
    "month": "2020-02",
-   "value": 277.275,
+   "value": 10.190000000000001,
    "pat_fy": 2026
   },
   {
    "month": "2020-03",
-   "value": 277.275,
+   "value": 10.190000000000001,
    "pat_fy": 2026
   },
   {
    "month": "2020-04",
-   "value": 277.275,
+   "value": 10.190000000000001,
    "pat_fy": 2026
   },
   {
    "month": "2020-05",
-   "value": 277.275,
+   "value": 10.190000000000001,
    "pat_fy": 2026
   },
   {
    "month": "2023-08",
-   "value": 277.275,
+   "value": 10.190000000000001,
    "pat_fy": 2026
   },
   {
    "month": "2023-09",
-   "value": 277.275,
+   "value": 10.190000000000001,
    "pat_fy": 2026
   },
   {
    "month": "2023-10",
-   "value": 277.275,
+   "value": 10.190000000000001,
    "pat_fy": 2026
   },
   {
    "month": "2023-11",
-   "value": 277.275,
+   "value": 10.190000000000001,
    "pat_fy": 2026
   },
   {
    "month": "2023-12",
-   "value": 277.275,
+   "value": 10.190000000000001,
    "pat_fy": 2026
   },
   {
    "month": "2026-12",
-   "value": 277.275,
+   "value": 10.190000000000001,
    "pat_fy": 2026
   }
  ],
  "mcap_monthly": [
+  {
+   "month": "2019-08",
+   "market_cap_cr": 56.8
+  },
+  {
+   "month": "2019-09",
+   "market_cap_cr": 53.0
+  },
+  {
+   "month": "2019-10",
+   "market_cap_cr": 25.9
+  },
+  {
+   "month": "2019-11",
+   "market_cap_cr": 28.5
+  },
+  {
+   "month": "2019-12",
+   "market_cap_cr": 24.8
+  },
+  {
+   "month": "2020-01",
+   "market_cap_cr": 24.7
+  },
   {
    "month": "2020-02",
    "market_cap_cr": 21.3
@@ -266,10 +362,10 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 1998.0
+   "market_cap_cr": 2068.6
   }
  ],
- "median_multiple": 16.184140336222733,
+ "median_multiple": 0.5947755478355772,
  "annual_reports": [
   {
    "fy": "2026",

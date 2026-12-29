@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": false,
  "basis": "consolidated",
- "price": 23.71,
+ "price": 23.28,
  "price_exchange": "NSE",
- "market_cap_cr": 3656.1,
+ "market_cap_cr": 3589.8,
  "shares": 1542000018.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-28",
+ "shares_as_of": "2026-12-29",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -158,9 +158,51 @@
  },
  "monthly": [
   {
+   "month": "2019-08",
+   "high": 24.0,
+   "low": 20.2,
+   "close": 22.65,
+   "last": "2019-08-30"
+  },
+  {
+   "month": "2019-09",
+   "high": 27.7,
+   "low": 21.05,
+   "close": 21.3,
+   "last": "2019-09-30"
+  },
+  {
+   "month": "2019-10",
+   "high": 24.75,
+   "low": 19.15,
+   "close": 23.65,
+   "last": "2019-10-31"
+  },
+  {
+   "month": "2019-11",
+   "high": 32.5,
+   "low": 22.5,
+   "close": 29.05,
+   "last": "2019-11-29"
+  },
+  {
+   "month": "2019-12",
+   "high": 29.5,
+   "low": 23.75,
+   "close": 24.15,
+   "last": "2019-12-31"
+  },
+  {
+   "month": "2020-01",
+   "high": 29.7,
+   "low": 23.6,
+   "close": 26.55,
+   "last": "2020-01-31"
+  },
+  {
    "month": "2020-02",
    "high": 32.0,
-   "low": 27.15,
+   "low": 24.5,
    "close": 27.2,
    "last": "2020-02-28"
   },
@@ -490,12 +532,36 @@
    "month": "2026-12",
    "high": 24.89,
    "low": 22.22,
-   "close": 23.71,
-   "last": "2026-12-28"
+   "close": 23.28,
+   "last": "2026-12-29"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2019-08",
+   "market_cap_cr": 3492.6
+  },
+  {
+   "month": "2019-09",
+   "market_cap_cr": 3284.5
+  },
+  {
+   "month": "2019-10",
+   "market_cap_cr": 3646.8
+  },
+  {
+   "month": "2019-11",
+   "market_cap_cr": 4479.5
+  },
+  {
+   "month": "2019-12",
+   "market_cap_cr": 3723.9
+  },
+  {
+   "month": "2020-01",
+   "market_cap_cr": 4094.0
+  },
   {
    "month": "2020-02",
    "market_cap_cr": 4194.2
@@ -686,7 +752,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 3656.1
+   "market_cap_cr": 3589.8
   }
  ],
  "median_multiple": null,

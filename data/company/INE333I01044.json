@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": false,
  "basis": "consolidated",
- "price": 10.86,
+ "price": 10.93,
  "price_exchange": "NSE",
- "market_cap_cr": 614.1,
+ "market_cap_cr": 618.0,
  "shares": 565445520.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-28",
+ "shares_as_of": "2026-12-29",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -105,8 +105,50 @@
  },
  "monthly": [
   {
+   "month": "2019-08",
+   "high": 0.62,
+   "low": 0.57,
+   "close": 0.57,
+   "last": "2019-08-30"
+  },
+  {
+   "month": "2019-09",
+   "high": 0.55,
+   "low": 0.51,
+   "close": 0.51,
+   "last": "2019-09-27"
+  },
+  {
+   "month": "2019-10",
+   "high": 0.51,
+   "low": 0.39,
+   "close": 0.39,
+   "last": "2019-10-30"
+  },
+  {
+   "month": "2019-11",
+   "high": 0.39,
+   "low": 0.38,
+   "close": 0.38,
+   "last": "2019-11-15"
+  },
+  {
+   "month": "2019-12",
+   "high": 0.4,
+   "low": 0.38,
+   "close": 0.4,
+   "last": "2019-12-20"
+  },
+  {
+   "month": "2020-01",
+   "high": 0.4,
+   "low": 0.38,
+   "close": 0.39,
+   "last": "2020-01-30"
+  },
+  {
    "month": "2020-02",
-   "high": 0.38,
+   "high": 0.39,
    "low": 0.38,
    "close": 0.38,
    "last": "2020-02-26"
@@ -275,13 +317,37 @@
   {
    "month": "2026-12",
    "high": 13.54,
-   "low": 10.75,
-   "close": 10.86,
-   "last": "2026-12-28"
+   "low": 10.61,
+   "close": 10.93,
+   "last": "2026-12-29"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2019-08",
+   "market_cap_cr": 32.2
+  },
+  {
+   "month": "2019-09",
+   "market_cap_cr": 28.8
+  },
+  {
+   "month": "2019-10",
+   "market_cap_cr": 22.1
+  },
+  {
+   "month": "2019-11",
+   "market_cap_cr": 21.5
+  },
+  {
+   "month": "2019-12",
+   "market_cap_cr": 22.6
+  },
+  {
+   "month": "2020-01",
+   "market_cap_cr": 22.1
+  },
   {
    "month": "2020-02",
    "market_cap_cr": 21.5
@@ -380,7 +446,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 614.1
+   "market_cap_cr": 618.0
   }
  ],
  "median_multiple": null,

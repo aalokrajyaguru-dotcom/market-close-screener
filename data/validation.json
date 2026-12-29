@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-28T22:07:48.011592+00:00",
- "as_of": "2026-12-28",
+ "generated_at": "2026-12-29T13:58:17.639118+00:00",
+ "as_of": "2026-12-29",
  "ok": true,
- "rows": 1125,
- "coverage_count": 1124,
- "standalone_only_count": 154,
+ "rows": 1137,
+ "coverage_count": 1136,
+ "standalone_only_count": 165,
  "checks_run": [
   "nse_mcap_parsed",
   "duplicate_isin",
@@ -25,7 +25,7 @@
   "no_fundamentals"
  ],
  "failure_count": 0,
- "warning_count": 113,
+ "warning_count": 114,
  "failures": [],
  "warnings": [
   {
@@ -409,6 +409,10 @@
    "message": "Cineline India Limited FY2024: face value 0 in filing; share count must come from another year/source"
   },
   {
+   "check": "price_bhavcopy",
+   "message": "Shiva Texyarn Limited: price 145.0 has no bhavcopy row for the session (not traded / suspended?)"
+  },
+  {
    "check": "missing_inputs",
    "message": "The Andhra Sugars Limited FY2024: face value 0 in filing; share count must come from another year/source"
   },
@@ -483,13 +487,6 @@
  ],
  "quarantined": [
   {
-   "isin": "INE023M01027",
-   "name": "Setubandhan Infrastructure Limited",
-   "reasons": [
-    "Setubandhan Infrastructure Limited: published mcap Rs4.1cr diverges 1.1% from NSE official Rs4.1cr (stale share count?)"
-   ]
-  },
-  {
    "isin": "INE182A01018",
    "name": "Pfizer Limited",
    "reasons": [
@@ -532,5 +529,5 @@
    ]
   }
  ],
- "quarantined_count": 7
+ "quarantined_count": 6
 }
