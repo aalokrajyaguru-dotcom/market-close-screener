@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-29T13:58:17.639118+00:00",
+ "generated_at": "2026-12-29T19:39:32.121438+00:00",
  "as_of": "2026-12-29",
  "ok": true,
- "rows": 1137,
- "coverage_count": 1136,
- "standalone_only_count": 165,
+ "rows": 1234,
+ "coverage_count": 1233,
+ "standalone_only_count": 262,
  "checks_run": [
   "nse_mcap_parsed",
   "duplicate_isin",
@@ -25,7 +25,7 @@
   "no_fundamentals"
  ],
  "failure_count": 0,
- "warning_count": 114,
+ "warning_count": 126,
  "failures": [],
  "warnings": [
   {
@@ -365,6 +365,10 @@
    "message": "Kitex Garments Limited FY2023: cfo jumped 99x YoY (3.0cr -> 295.3cr) — unit error?"
   },
   {
+   "check": "price_bhavcopy",
+   "message": "Orient Press Limited: price 74.1 has no bhavcopy row for the session (not traded / suspended?)"
+  },
+  {
    "check": "missing_inputs",
    "message": "Religare Enterprises Limited FY2024: face value 0 in filing; share count must come from another year/source"
   },
@@ -382,11 +386,27 @@
   },
   {
    "check": "missing_inputs",
+   "message": "Rana Sugars Limited FY2023: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Shanthi Gears Limited FY2023: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
    "message": "Knr Constructions Limited FY2026: face value 0 in filing; share count must come from another year/source"
   },
   {
    "check": "missing_inputs",
    "message": "Shah Alloys Limited FY2026: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Shiva Mills Limited FY2023: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Shiva Mills Limited FY2024: face value 0 in filing; share count must come from another year/source"
   },
   {
    "check": "units_sanity",
@@ -395,6 +415,10 @@
   {
    "check": "missing_inputs",
    "message": "The State Trading Corporation Of India Limited FY2026: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Blue Chip India Limited FY2023: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
   },
   {
    "check": "missing_inputs",
@@ -414,11 +438,19 @@
   },
   {
    "check": "missing_inputs",
+   "message": "Walchandnagar Industries Limited FY2022: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
    "message": "The Andhra Sugars Limited FY2024: face value 0 in filing; share count must come from another year/source"
   },
   {
    "check": "missing_inputs",
    "message": "Oriental Hotels Limited FY2022: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Divgi Torqtransfer Systems Limited FY2023: face value 0 in filing; share count must come from another year/source"
   },
   {
    "check": "missing_inputs",
@@ -462,6 +494,10 @@
   },
   {
    "check": "missing_inputs",
+   "message": "Music Broadcast Limited FY2024: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
+  },
+  {
+   "check": "missing_inputs",
    "message": "India Shelter Finance Corporation Limited FY2024: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
   },
   {
@@ -471,6 +507,18 @@
   {
    "check": "missing_inputs",
    "message": "Lyka Labs Limited FY2024: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Lotus Eye Hospital And Institute Limited FY2022: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Raj Television Network Limited FY2025: face value 0 in filing; share count must come from another year/source"
+  },
+  {
+   "check": "missing_inputs",
+   "message": "Raj Television Network Limited FY2026: face value 0 in filing; share count must come from another year/source"
   },
   {
    "check": "missing_inputs",
