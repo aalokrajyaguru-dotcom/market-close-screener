@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": false,
  "basis": "consolidated",
- "price": 237.61,
+ "price": 230.24,
  "price_exchange": "NSE",
- "market_cap_cr": 8108.1,
+ "market_cap_cr": 7856.6,
  "shares": 341233742.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-29",
+ "shares_as_of": "2026-12-30",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -26,17 +26,17 @@
    "roce5": 4
   },
   "avg_pat_3y": 1245178666.6666667,
-  "mcap_pat_3y": 65.11559473922885,
+  "mcap_pat_3y": 63.09589046238612,
   "avg_pat_5y": -2571315400.0,
   "mcap_pat_5y": null,
   "avg_cfo_3y": 16305008333.333334,
-  "mcap_cfo_3y": 4.972738914266118,
+  "mcap_cfo_3y": 4.818498411772252,
   "avg_cfo_5y": 15986940200.0,
-  "mcap_cfo_5y": 5.071674030318823,
+  "mcap_cfo_5y": 4.914364836249279,
   "avg_fcfe_3y": 15779342000.0,
-  "mcap_fcfe_3y": 5.138398637699849,
+  "mcap_fcfe_3y": 4.979019832265503,
   "avg_fcfe_5y": 7671685600.0,
-  "mcap_fcfe_5y": 10.568805040263904,
+  "mcap_fcfe_5y": 10.240990162331471,
   "roce_3y": 0.0683624420159232,
   "pat_cagr_3y": null,
   "roce_5y": 0.09980154323246015,
@@ -158,9 +158,93 @@
  },
  "monthly": [
   {
+   "month": "2018-03",
+   "high": 59.2,
+   "low": 50.55,
+   "close": 54.0,
+   "last": "2018-03-28"
+  },
+  {
+   "month": "2018-04",
+   "high": 61.65,
+   "low": 51.5,
+   "close": 57.85,
+   "last": "2018-04-30"
+  },
+  {
+   "month": "2018-05",
+   "high": 58.7,
+   "low": 47.8,
+   "close": 50.45,
+   "last": "2018-05-31"
+  },
+  {
+   "month": "2018-06",
+   "high": 54.3,
+   "low": 43.1,
+   "close": 51.8,
+   "last": "2018-06-29"
+  },
+  {
+   "month": "2018-07",
+   "high": 53.5,
+   "low": 42.65,
+   "close": 46.45,
+   "last": "2018-07-31"
+  },
+  {
+   "month": "2018-08",
+   "high": 53.75,
+   "low": 44.3,
+   "close": 49.65,
+   "last": "2018-08-31"
+  },
+  {
+   "month": "2018-09",
+   "high": 50.4,
+   "low": 31.85,
+   "close": 32.65,
+   "last": "2018-09-28"
+  },
+  {
+   "month": "2018-10",
+   "high": 41.0,
+   "low": 30.3,
+   "close": 31.5,
+   "last": "2018-10-31"
+  },
+  {
+   "month": "2018-11",
+   "high": 36.6,
+   "low": 28.5,
+   "close": 33.95,
+   "last": "2018-11-30"
+  },
+  {
+   "month": "2018-12",
+   "high": 35.0,
+   "low": 28.5,
+   "close": 29.5,
+   "last": "2018-12-31"
+  },
+  {
+   "month": "2019-01",
+   "high": 31.0,
+   "low": 21.2,
+   "close": 21.3,
+   "last": "2019-01-31"
+  },
+  {
+   "month": "2019-02",
+   "high": 22.3,
+   "low": 17.05,
+   "close": 21.75,
+   "last": "2019-02-28"
+  },
+  {
    "month": "2019-03",
    "high": 32.5,
-   "low": 27.0,
+   "low": 22.2,
    "close": 29.4,
    "last": "2019-03-29"
   },
@@ -565,310 +649,418 @@
   },
   {
    "month": "2026-12",
-   "high": 238.9,
+   "high": 239.0,
    "low": 219.04,
-   "close": 237.61,
-   "last": "2026-12-29"
+   "close": 230.95,
+   "last": "2026-12-30"
   }
  ],
  "valuation_line": [
   {
+   "month": "2018-03",
+   "value": 79.55,
+   "pat_fy": 2025
+  },
+  {
+   "month": "2018-04",
+   "value": 79.55,
+   "pat_fy": 2025
+  },
+  {
+   "month": "2018-05",
+   "value": 79.55,
+   "pat_fy": 2025
+  },
+  {
+   "month": "2018-06",
+   "value": 79.55,
+   "pat_fy": 2025
+  },
+  {
+   "month": "2018-07",
+   "value": 79.55,
+   "pat_fy": 2025
+  },
+  {
+   "month": "2018-08",
+   "value": 79.55,
+   "pat_fy": 2025
+  },
+  {
+   "month": "2018-09",
+   "value": 79.55,
+   "pat_fy": 2025
+  },
+  {
+   "month": "2018-10",
+   "value": 79.55,
+   "pat_fy": 2025
+  },
+  {
+   "month": "2018-11",
+   "value": 79.55,
+   "pat_fy": 2025
+  },
+  {
+   "month": "2018-12",
+   "value": 79.55,
+   "pat_fy": 2025
+  },
+  {
+   "month": "2019-01",
+   "value": 79.55,
+   "pat_fy": 2025
+  },
+  {
+   "month": "2019-02",
+   "value": 79.55,
+   "pat_fy": 2025
+  },
+  {
    "month": "2019-03",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2019-04",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2019-05",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2019-06",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2019-07",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2019-08",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2019-09",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2019-10",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2019-11",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2019-12",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2020-01",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2020-02",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2020-03",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2020-04",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2020-05",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2020-06",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2020-07",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2020-08",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2020-09",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2020-10",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2020-11",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2020-12",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2021-01",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2021-02",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2021-03",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2021-04",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2021-05",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2021-06",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2021-07",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2021-08",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2021-09",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2021-10",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2021-11",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2021-12",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2022-01",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2022-02",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2022-03",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2022-04",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2022-05",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2022-06",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2022-07",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2022-08",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2022-09",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2022-10",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2022-11",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2022-12",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2023-01",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2023-02",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2023-03",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2023-04",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2023-05",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2023-06",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2023-07",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2023-08",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2023-09",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2023-10",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2023-11",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2023-12",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   },
   {
    "month": "2026-12",
-   "value": 122.05,
+   "value": 79.55,
    "pat_fy": 2025
   }
  ],
  "mcap_monthly": [
+  {
+   "month": "2018-03",
+   "market_cap_cr": 1842.7
+  },
+  {
+   "month": "2018-04",
+   "market_cap_cr": 1974.0
+  },
+  {
+   "month": "2018-05",
+   "market_cap_cr": 1721.5
+  },
+  {
+   "month": "2018-06",
+   "market_cap_cr": 1767.6
+  },
+  {
+   "month": "2018-07",
+   "market_cap_cr": 1585.0
+  },
+  {
+   "month": "2018-08",
+   "market_cap_cr": 1694.2
+  },
+  {
+   "month": "2018-09",
+   "market_cap_cr": 1114.1
+  },
+  {
+   "month": "2018-10",
+   "market_cap_cr": 1074.9
+  },
+  {
+   "month": "2018-11",
+   "market_cap_cr": 1158.5
+  },
+  {
+   "month": "2018-12",
+   "market_cap_cr": 1006.6
+  },
+  {
+   "month": "2019-01",
+   "market_cap_cr": 726.8
+  },
+  {
+   "month": "2019-02",
+   "market_cap_cr": 742.2
+  },
   {
    "month": "2019-03",
    "market_cap_cr": 1003.2
@@ -1103,10 +1295,10 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 8108.1
+   "market_cap_cr": 7880.8
   }
  ],
- "median_multiple": 22.71798021926171,
+ "median_multiple": 14.80717186761384,
  "annual_reports": [
   {
    "fy": "2026",

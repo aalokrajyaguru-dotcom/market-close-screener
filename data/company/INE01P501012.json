@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": false,
  "basis": "consolidated",
- "price": 72.14,
+ "price": 72.05,
  "price_exchange": "NSE",
- "market_cap_cr": 106.9,
+ "market_cap_cr": 106.8,
  "shares": 14822321.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-29",
+ "shares_as_of": "2026-12-30",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -157,6 +157,13 @@
   }
  },
  "monthly": [
+  {
+   "month": "2019-02",
+   "high": 99.9,
+   "low": 56.0,
+   "close": 74.4,
+   "last": "2019-02-28"
+  },
   {
    "month": "2019-03",
    "high": 76.0,
@@ -567,12 +574,16 @@
    "month": "2026-12",
    "high": 76.8,
    "low": 71.5,
-   "close": 72.14,
-   "last": "2026-12-29"
+   "close": 75.8,
+   "last": "2026-12-30"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2019-02",
+   "market_cap_cr": 110.3
+  },
   {
    "month": "2019-03",
    "market_cap_cr": 98.6
@@ -807,7 +818,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 106.9
+   "market_cap_cr": 112.4
   }
  ],
  "median_multiple": null,
