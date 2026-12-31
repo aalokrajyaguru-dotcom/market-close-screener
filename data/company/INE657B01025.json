@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": true,
  "basis": "standalone",
- "price": 1.21,
+ "price": 1.19,
  "price_exchange": "NSE",
- "market_cap_cr": 6.7,
+ "market_cap_cr": 6.6,
  "shares": 55304340.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-30",
+ "shares_as_of": "2026-12-31",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -158,8 +158,22 @@
  },
  "monthly": [
   {
+   "month": "2018-01",
+   "high": 0.21,
+   "low": 0.2,
+   "close": 0.2,
+   "last": "2018-01-31"
+  },
+  {
+   "month": "2018-02",
+   "high": 0.2,
+   "low": 0.2,
+   "close": 0.2,
+   "last": "2018-02-15"
+  },
+  {
    "month": "2018-03",
-   "high": 0.15,
+   "high": 0.21,
    "low": 0.05,
    "close": 0.05,
    "last": "2018-03-28"
@@ -622,13 +636,21 @@
   {
    "month": "2026-12",
    "high": 1.43,
-   "low": 1.23,
-   "close": 1.42,
-   "last": "2026-12-30"
+   "low": 1.19,
+   "close": 1.19,
+   "last": "2026-12-31"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2018-01",
+   "market_cap_cr": 1.1
+  },
+  {
+   "month": "2018-02",
+   "market_cap_cr": 1.1
+  },
   {
    "month": "2018-03",
    "market_cap_cr": 0.3
@@ -895,7 +917,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 7.9
+   "market_cap_cr": 6.6
   }
  ],
  "median_multiple": null,

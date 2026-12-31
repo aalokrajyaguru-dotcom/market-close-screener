@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": false,
  "basis": "consolidated",
- "price": 31.1,
+ "price": 31.66,
  "price_exchange": "NSE",
- "market_cap_cr": 127.5,
+ "market_cap_cr": 129.8,
  "shares": 41000000.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-30",
+ "shares_as_of": "2026-12-31",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -26,17 +26,17 @@
    "roce5": 4
   },
   "avg_pat_3y": 155463000.0,
-  "mcap_pat_3y": 8.20195158976734,
+  "mcap_pat_3y": 8.34963946405254,
   "avg_pat_5y": 125468200.0,
-  "mcap_pat_5y": 10.162734461799882,
+  "mcap_pat_5y": 10.345729037317822,
   "avg_cfo_3y": 233757000.0,
-  "mcap_cfo_3y": 5.454809909435867,
+  "mcap_cfo_3y": 5.553031566969118,
   "avg_cfo_5y": 148315600.0,
-  "mcap_cfo_5y": 8.597207576276535,
+  "mcap_cfo_5y": 8.752012600158041,
   "avg_fcfe_3y": 213709333.33333334,
-  "mcap_fcfe_3y": 5.96651526684219,
+  "mcap_fcfe_3y": 6.073950911518448,
   "avg_fcfe_5y": 118996000.0,
-  "mcap_fcfe_5y": 10.715486234831422,
+  "mcap_fcfe_5y": 10.908433896937712,
   "roce_3y": 0.11436388470822628,
   "pat_cagr_3y": 0.3023631332723249,
   "roce_5y": 0.10404262961010746,
@@ -141,8 +141,50 @@
  },
  "monthly": [
   {
+   "month": "2017-09",
+   "high": 28.4,
+   "low": 22.25,
+   "close": 24.0,
+   "last": "2017-09-29"
+  },
+  {
+   "month": "2017-10",
+   "high": 25.5,
+   "low": 22.55,
+   "close": 24.1,
+   "last": "2017-10-31"
+  },
+  {
+   "month": "2017-11",
+   "high": 26.65,
+   "low": 23.25,
+   "close": 24.6,
+   "last": "2017-11-30"
+  },
+  {
+   "month": "2017-12",
+   "high": 33.4,
+   "low": 24.2,
+   "close": 30.1,
+   "last": "2017-12-29"
+  },
+  {
+   "month": "2018-01",
+   "high": 35.45,
+   "low": 24.8,
+   "close": 25.55,
+   "last": "2018-01-31"
+  },
+  {
+   "month": "2018-02",
+   "high": 29.7,
+   "low": 23.3,
+   "close": 25.95,
+   "last": "2018-02-28"
+  },
+  {
    "month": "2018-03",
-   "high": 25.9,
+   "high": 27.0,
    "low": 21.05,
    "close": 22.95,
    "last": "2018-03-28"
@@ -634,11 +676,41 @@
    "month": "2026-12",
    "high": 33.98,
    "low": 30.12,
-   "close": 32.39,
-   "last": "2026-12-30"
+   "close": 31.66,
+   "last": "2026-12-31"
   }
  ],
  "valuation_line": [
+  {
+   "month": "2017-09",
+   "value": 25.3,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2017-10",
+   "value": 25.3,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2017-11",
+   "value": 25.3,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2017-12",
+   "value": 25.3,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2018-01",
+   "value": 25.3,
+   "pat_fy": 2026
+  },
+  {
+   "month": "2018-02",
+   "value": 25.3,
+   "pat_fy": 2026
+  },
   {
    "month": "2018-03",
    "value": 25.3,
@@ -997,6 +1069,30 @@
  ],
  "mcap_monthly": [
   {
+   "month": "2017-09",
+   "market_cap_cr": 98.4
+  },
+  {
+   "month": "2017-10",
+   "market_cap_cr": 98.8
+  },
+  {
+   "month": "2017-11",
+   "market_cap_cr": 100.9
+  },
+  {
+   "month": "2017-12",
+   "market_cap_cr": 123.4
+  },
+  {
+   "month": "2018-01",
+   "market_cap_cr": 104.8
+  },
+  {
+   "month": "2018-02",
+   "market_cap_cr": 106.4
+  },
+  {
    "month": "2018-03",
    "market_cap_cr": 94.1
   },
@@ -1278,7 +1374,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 132.8
+   "market_cap_cr": 129.8
   }
  ],
  "median_multiple": 7.038889303575427,

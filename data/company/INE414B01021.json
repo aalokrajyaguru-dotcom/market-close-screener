@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": true,
  "basis": "standalone",
- "price": 0.61,
+ "price": 0.6,
  "price_exchange": "NSE",
- "market_cap_cr": 9.5,
+ "market_cap_cr": 9.3,
  "shares": 155009600.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-30",
+ "shares_as_of": "2026-12-31",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -26,9 +26,9 @@
    "roce5": 4
   },
   "avg_pat_3y": 1625000.0,
-  "mcap_pat_3y": 58.188219076923076,
+  "mcap_pat_3y": 57.234313846153846,
   "avg_pat_5y": 818200.0,
-  "mcap_pat_5y": 115.56570031777072,
+  "mcap_pat_5y": 113.67118064043021,
   "avg_cfo_3y": -21075333.333333332,
   "mcap_cfo_3y": null,
   "avg_cfo_5y": -12926000.0,
@@ -140,6 +140,48 @@
   }
  },
  "monthly": [
+  {
+   "month": "2017-09",
+   "high": 1.0,
+   "low": 0.95,
+   "close": 0.95,
+   "last": "2017-09-29"
+  },
+  {
+   "month": "2017-10",
+   "high": 0.95,
+   "low": 0.8,
+   "close": 0.9,
+   "last": "2017-10-31"
+  },
+  {
+   "month": "2017-11",
+   "high": 1.0,
+   "low": 0.75,
+   "close": 0.85,
+   "last": "2017-11-30"
+  },
+  {
+   "month": "2017-12",
+   "high": 0.95,
+   "low": 0.8,
+   "close": 0.95,
+   "last": "2017-12-29"
+  },
+  {
+   "month": "2018-01",
+   "high": 1.45,
+   "low": 0.85,
+   "close": 1.0,
+   "last": "2018-01-31"
+  },
+  {
+   "month": "2018-02",
+   "high": 1.05,
+   "low": 0.85,
+   "close": 0.9,
+   "last": "2018-02-28"
+  },
   {
    "month": "2018-03",
    "high": 0.95,
@@ -523,11 +565,35 @@
    "high": 0.66,
    "low": 0.59,
    "close": 0.6,
-   "last": "2026-12-29"
+   "last": "2026-12-31"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2017-09",
+   "market_cap_cr": 14.7
+  },
+  {
+   "month": "2017-10",
+   "market_cap_cr": 14.0
+  },
+  {
+   "month": "2017-11",
+   "market_cap_cr": 13.2
+  },
+  {
+   "month": "2017-12",
+   "market_cap_cr": 14.7
+  },
+  {
+   "month": "2018-01",
+   "market_cap_cr": 15.5
+  },
+  {
+   "month": "2018-02",
+   "market_cap_cr": 14.0
+  },
   {
    "month": "2018-03",
    "market_cap_cr": 14.0

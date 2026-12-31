@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": false,
  "basis": "consolidated",
- "price": 199.37,
+ "price": 199.42,
  "price_exchange": "NSE",
- "market_cap_cr": 1642.4,
+ "market_cap_cr": 1642.8,
  "shares": 82378493.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-30",
+ "shares_as_of": "2026-12-31",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -158,8 +158,50 @@
  },
  "monthly": [
   {
+   "month": "2017-09",
+   "high": 490.0,
+   "low": 438.35,
+   "close": 444.8,
+   "last": "2017-09-29"
+  },
+  {
+   "month": "2017-10",
+   "high": 579.0,
+   "low": 448.1,
+   "close": 556.2,
+   "last": "2017-10-31"
+  },
+  {
+   "month": "2017-11",
+   "high": 580.7,
+   "low": 512.75,
+   "close": 549.35,
+   "last": "2017-11-30"
+  },
+  {
+   "month": "2017-12",
+   "high": 684.0,
+   "low": 520.55,
+   "close": 618.5,
+   "last": "2017-12-29"
+  },
+  {
+   "month": "2018-01",
+   "high": 673.75,
+   "low": 555.1,
+   "close": 613.75,
+   "last": "2018-01-31"
+  },
+  {
+   "month": "2018-02",
+   "high": 634.25,
+   "low": 502.0,
+   "close": 507.75,
+   "last": "2018-02-28"
+  },
+  {
    "month": "2018-03",
-   "high": 477.0,
+   "high": 517.4,
    "low": 406.65,
    "close": 446.7,
    "last": "2018-03-28"
@@ -651,12 +693,36 @@
    "month": "2026-12",
    "high": 206.87,
    "low": 188.1,
-   "close": 198.75,
-   "last": "2026-12-30"
+   "close": 199.42,
+   "last": "2026-12-31"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2017-09",
+   "market_cap_cr": 3664.2
+  },
+  {
+   "month": "2017-10",
+   "market_cap_cr": 4581.9
+  },
+  {
+   "month": "2017-11",
+   "market_cap_cr": 4525.5
+  },
+  {
+   "month": "2017-12",
+   "market_cap_cr": 5095.1
+  },
+  {
+   "month": "2018-01",
+   "market_cap_cr": 5056.0
+  },
+  {
+   "month": "2018-02",
+   "market_cap_cr": 4182.8
+  },
   {
    "month": "2018-03",
    "market_cap_cr": 3679.8
@@ -939,7 +1005,7 @@
   },
   {
    "month": "2026-12",
-   "market_cap_cr": 1637.3
+   "market_cap_cr": 1642.8
   }
  ],
  "median_multiple": null,

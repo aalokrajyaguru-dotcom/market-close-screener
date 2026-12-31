@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-30T19:17:48.044454+00:00",
- "as_of": "2026-12-30",
+ "generated_at": "2026-12-31T14:09:14.892206+00:00",
+ "as_of": "2026-12-31",
  "ok": true,
- "rows": 1233,
- "coverage_count": 1232,
- "standalone_only_count": 262,
+ "rows": 1232,
+ "coverage_count": 1231,
+ "standalone_only_count": 261,
  "checks_run": [
   "nse_mcap_parsed",
   "duplicate_isin",
@@ -25,7 +25,7 @@
   "no_fundamentals"
  ],
  "failure_count": 0,
- "warning_count": 126,
+ "warning_count": 125,
  "failures": [],
  "warnings": [
   {
@@ -209,6 +209,10 @@
    "message": "Nagreeka Capital & Infrastructure Limited FY2025: face value 0 in filing; share count must come from another year/source"
   },
   {
+   "check": "price_bhavcopy",
+   "message": "Abm International Limited: price 39.8 has no bhavcopy row for the session (not traded / suspended?)"
+  },
+  {
    "check": "missing_inputs",
    "message": "Hindustan Foods Limited FY2024: face value 0 in filing; share count must come from another year/source"
   },
@@ -363,14 +367,6 @@
   {
    "check": "units_sanity",
    "message": "Kitex Garments Limited FY2023: cfo jumped 99x YoY (3.0cr -> 295.3cr) — unit error?"
-  },
-  {
-   "check": "price_bhavcopy",
-   "message": "Orient Press Limited: price 74.1 has no bhavcopy row for the session (not traded / suspended?)"
-  },
-  {
-   "check": "price_bhavcopy",
-   "message": "Rajdarshan Industries Limited: price 28.75 has no bhavcopy row for the session (not traded / suspended?)"
   },
   {
    "check": "missing_inputs",
@@ -563,6 +559,16 @@
    ]
   },
   {
+   "isin": "INE534A01028",
+   "name": "Tikona Communication Limited",
+   "reasons": [
+    "Tikona Communication Limited: price x shares = Rs147.4cr but published mcap Rs152.0cr",
+    "Tikona Communication Limited: mcap_cfo_5y published 2276.098382749326 != recomputed 2206.8357292602577",
+    "Tikona Communication Limited: mcap_fcfe_3y published 382.41659677960416 != recomputed 370.7794951358605",
+    "Tikona Communication Limited: mcap_fcfe_5y published 666.5987632663802 != recomputed 646.3138759757916"
+   ]
+  },
+  {
    "isin": "INE686Y01026",
    "name": "Fine Organic Industries Limited",
    "reasons": [
@@ -584,5 +590,5 @@
    ]
   }
  ],
- "quarantined_count": 7
+ "quarantined_count": 8
 }
