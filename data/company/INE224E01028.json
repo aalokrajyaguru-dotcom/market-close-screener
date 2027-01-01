@@ -12,7 +12,7 @@
  "market_cap_cr": 75.1,
  "shares": 1597742236.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-31",
+ "shares_as_of": "2027-01-01",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -141,9 +141,44 @@
  },
  "monthly": [
   {
+   "month": "2016-10",
+   "high": 38.95,
+   "low": 29.7,
+   "close": 33.75,
+   "last": "2016-10-28"
+  },
+  {
+   "month": "2016-11",
+   "high": 37.5,
+   "low": 20.95,
+   "close": 27.2,
+   "last": "2016-11-30"
+  },
+  {
+   "month": "2016-12",
+   "high": 30.75,
+   "low": 21.0,
+   "close": 25.95,
+   "last": "2016-12-30"
+  },
+  {
+   "month": "2017-01",
+   "high": 29.5,
+   "low": 22.05,
+   "close": 24.25,
+   "last": "2017-01-31"
+  },
+  {
+   "month": "2017-02",
+   "high": 24.75,
+   "low": 19.45,
+   "close": 23.1,
+   "last": "2017-02-28"
+  },
+  {
    "month": "2017-03",
-   "high": 21.5,
-   "low": 18.8,
+   "high": 23.5,
+   "low": 17.6,
    "close": 20.25,
    "last": "2017-03-31"
   },
@@ -720,10 +755,37 @@
    "low": 0.44,
    "close": 0.47,
    "last": "2026-12-31"
+  },
+  {
+   "month": "2027-01",
+   "high": 0.48,
+   "low": 0.46,
+   "close": 0.47,
+   "last": "2027-01-01"
   }
  ],
  "valuation_line": [],
  "mcap_monthly": [
+  {
+   "month": "2016-10",
+   "market_cap_cr": 5392.4
+  },
+  {
+   "month": "2016-11",
+   "market_cap_cr": 4345.9
+  },
+  {
+   "month": "2016-12",
+   "market_cap_cr": 4146.1
+  },
+  {
+   "month": "2017-01",
+   "market_cap_cr": 3874.5
+  },
+  {
+   "month": "2017-02",
+   "market_cap_cr": 3690.8
+  },
   {
    "month": "2017-03",
    "market_cap_cr": 3235.4
@@ -1054,6 +1116,10 @@
   },
   {
    "month": "2026-12",
+   "market_cap_cr": 75.1
+  },
+  {
+   "month": "2027-01",
    "market_cap_cr": 75.1
   }
  ],

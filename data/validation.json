@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-31T19:36:14.727205+00:00",
- "as_of": "2026-12-31",
+ "generated_at": "2027-01-01T14:08:08.206506+00:00",
+ "as_of": "2027-01-01",
  "ok": true,
- "rows": 1232,
- "coverage_count": 1231,
- "standalone_only_count": 261,
+ "rows": 1234,
+ "coverage_count": 1233,
+ "standalone_only_count": 262,
  "checks_run": [
   "nse_mcap_parsed",
   "duplicate_isin",
@@ -25,7 +25,7 @@
   "no_fundamentals"
  ],
  "failure_count": 0,
- "warning_count": 125,
+ "warning_count": 126,
  "failures": [],
  "warnings": [
   {
@@ -197,6 +197,10 @@
    "message": "Williamson Magor & Company Limited: price 20.85 has no bhavcopy row for the session (not traded / suspended?)"
   },
   {
+   "check": "price_bhavcopy",
+   "message": "The Western India Plywoods Limited: price 160.35 has no bhavcopy row for the session (not traded / suspended?)"
+  },
+  {
    "check": "units_sanity",
    "message": "Zuari Industries Limited FY2026: cfo jumped -112x YoY (-1.3cr -> 143.8cr) — unit error?"
   },
@@ -207,10 +211,6 @@
   {
    "check": "missing_inputs",
    "message": "Nagreeka Capital & Infrastructure Limited FY2025: face value 0 in filing; share count must come from another year/source"
-  },
-  {
-   "check": "price_bhavcopy",
-   "message": "Abm International Limited: price 39.8 has no bhavcopy row for the session (not traded / suspended?)"
   },
   {
    "check": "missing_inputs",
@@ -461,6 +461,10 @@
    "message": "Jindal Photo Limited FY2024: equity present but debt tag missing — ROCE year must be skipped, not treated as zero debt"
   },
   {
+   "check": "price_bhavcopy",
+   "message": "Airo Lam Limited: price 102.0 has no bhavcopy row for the session (not traded / suspended?)"
+  },
+  {
    "check": "units_sanity",
    "message": "Rattanindia Enterprises Limited FY2023: cfo jumped 50x YoY (-13.5cr -> -679.1cr) — unit error?"
   },
@@ -531,13 +535,6 @@
  ],
  "quarantined": [
   {
-   "isin": "INE023M01027",
-   "name": "Setubandhan Infrastructure Limited",
-   "reasons": [
-    "Setubandhan Infrastructure Limited: published mcap Rs4.1cr diverges 1.1% from NSE official Rs4.1cr (stale share count?)"
-   ]
-  },
-  {
    "isin": "INE182A01018",
    "name": "Pfizer Limited",
    "reasons": [
@@ -556,16 +553,6 @@
    "name": "Sundram Fasteners Limited",
    "reasons": [
     "Sundram Fasteners Limited (INE387A01021) is a BSE 500 constituent"
-   ]
-  },
-  {
-   "isin": "INE534A01028",
-   "name": "Tikona Communication Limited",
-   "reasons": [
-    "Tikona Communication Limited: price x shares = Rs147.4cr but published mcap Rs152.0cr",
-    "Tikona Communication Limited: mcap_cfo_5y published 2276.098382749326 != recomputed 2206.8357292602577",
-    "Tikona Communication Limited: mcap_fcfe_3y published 382.41659677960416 != recomputed 370.7794951358605",
-    "Tikona Communication Limited: mcap_fcfe_5y published 666.5987632663802 != recomputed 646.3138759757916"
    ]
   },
   {
@@ -590,5 +577,5 @@
    ]
   }
  ],
- "quarantined_count": 8
+ "quarantined_count": 6
 }

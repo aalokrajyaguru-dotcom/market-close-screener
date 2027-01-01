@@ -7,12 +7,12 @@
  "industry": null,
  "standalone_only": false,
  "basis": "consolidated",
- "price": 39.8,
- "price_exchange": null,
- "market_cap_cr": 37.4,
+ "price": 43.75,
+ "price_exchange": "NSE",
+ "market_cap_cr": 41.2,
  "shares": 9408000.0,
  "shares_source": "nse_pr_bundle",
- "shares_as_of": "2026-12-31",
+ "shares_as_of": "2027-01-01",
  "metrics": {
   "latest_fy": 2026,
   "coverage": {
@@ -34,7 +34,7 @@
   "avg_cfo_5y": -31880600.0,
   "mcap_cfo_5y": null,
   "avg_fcfe_3y": 2566333.3333333335,
-  "mcap_fcfe_3y": 145.83072087284063,
+  "mcap_fcfe_3y": 160.38446551500195,
   "avg_fcfe_5y": -15265800.0,
   "mcap_fcfe_5y": null,
   "roce_3y": -0.11133330621308002,
@@ -342,6 +342,13 @@
    "low": 36.51,
    "close": 40.0,
    "last": "2026-12-29"
+  },
+  {
+   "month": "2027-01",
+   "high": 43.75,
+   "low": 42.0,
+   "close": 43.75,
+   "last": "2027-01-01"
   }
  ],
  "valuation_line": [],
@@ -461,6 +468,10 @@
   {
    "month": "2026-12",
    "market_cap_cr": 37.6
+  },
+  {
+   "month": "2027-01",
+   "market_cap_cr": 41.2
   }
  ],
  "median_multiple": null,
