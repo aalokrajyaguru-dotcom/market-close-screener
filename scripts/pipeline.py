@@ -163,6 +163,23 @@ def cmd_backfill(args):
         save_json(DATA / "state.json", state)
         print(f"v4 standalone fallback: reset attempts for {len(reset)} "
               "exhausted companies", flush=True)
+    # v5 BSE PDF parser (2027-01-02, Aalok-approved): basis is now
+    # read from inside the PDF and label/unit patterns widened, so
+    # BSE-only names exhausted under the subject-line filter get
+    # one fresh set of attempts. Only exhausted BSE-only names are
+    # reset (191 at approval); marker prevents repeat resets.
+    if not state.get("bse_pdf_parser_reset_v5"):
+        bse_only = {c["isin"] for c in companies
+                    if c.get("listed_on") == "BSE-only"}
+        reset = [i for i, f in failed.items()
+                 if f.get("attempts", 0) >= 3 and i in bse_only]
+        for i in reset:
+            failed[i] = {"attempts": 0, "error": "reset v5 BSE PDF parser"}
+        state["bse_pdf_parser_reset_v5"] = True
+        state["fundamentals_failed"] = failed
+        save_json(DATA / "state.json", state)
+        print(f"v5 BSE PDF parser: reset attempts for {len(reset)} "
+              "exhausted BSE-only companies", flush=True)
     def _stale(c):
         path = DATA / "fundamentals" / f"{c['isin']}.json"
         if not path.exists():
